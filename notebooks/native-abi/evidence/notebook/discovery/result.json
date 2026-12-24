@@ -1,0 +1,2106 @@
+{
+  "status": "synthetic validation only",
+  "regime": {
+    "temperature": 0.4
+  },
+  "verdict": "supports reversible",
+  "synthetic_oracle_mean": 0.5416666666666666,
+  "registered_predictions": [
+    {
+      "id": "pred:reversible:0",
+      "hypothesis_id": "reversible",
+      "intervention": {
+        "temperature": 0.4
+      },
+      "observable": "bound_fraction",
+      "expected": {
+        "low": 0.4625000000000001,
+        "high": 0.5625000000000001
+      },
+      "model_version": "mv:5575f5087b05f888",
+      "falsifier": "bound_fraction outside {'low': 0.4625000000000001, 'high': 0.5625000000000001} under {'temperature': 0.4}"
+    },
+    {
+      "id": "pred:irreversible:0",
+      "hypothesis_id": "irreversible",
+      "intervention": {
+        "temperature": 0.4
+      },
+      "observable": "bound_fraction",
+      "expected": {
+        "low": 0.8624999999999999,
+        "high": 0.9625
+      },
+      "model_version": "mv:931f0eefaf293ab4",
+      "falsifier": "bound_fraction outside {'low': 0.8624999999999999, 'high': 0.9625} under {'temperature': 0.4}"
+    }
+  ],
+  "arms": [
+    {
+      "mechanism": "reversible",
+      "mean": 0.5416666666666666
+    },
+    {
+      "mechanism": "irreversible",
+      "mean": 0.9229166666666666
+    },
+    {
+      "mechanism": "disabled",
+      "mean": 0.0
+    }
+  ],
+  "heldout": [
+    {
+      "mechanism": "reversible",
+      "seed": 401,
+      "metric": 0.5,
+      "realization_id": "sha256:9fb302ffb8e8fac1e7c36b0bc37df5dcabe18591c91a6ead1f7a8150d852e7cd",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 14,
+          "formed": 15,
+          "broken": 1,
+          "ticks": 100,
+          "temperature": 0.46436397769268906,
+          "energy": 113.54835941195051,
+          "bound_fraction": 0.4375,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 12,
+          "formed": 21,
+          "broken": 9,
+          "ticks": 200,
+          "temperature": 0.3655878951165227,
+          "energy": 110.75730473898926,
+          "bound_fraction": 0.375,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 19,
+          "formed": 34,
+          "broken": 15,
+          "ticks": 300,
+          "temperature": 0.3982975239781966,
+          "energy": 123.45044623369171,
+          "bound_fraction": 0.59375,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 19,
+          "formed": 38,
+          "broken": 19,
+          "ticks": 400,
+          "temperature": 0.38127480076401427,
+          "energy": 122.85986994854595,
+          "bound_fraction": 0.59375,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 23,
+          "formed": 46,
+          "broken": 23,
+          "ticks": 500,
+          "temperature": 0.38017458734575366,
+          "energy": 123.2857742485235,
+          "bound_fraction": 0.71875,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 14,
+          "formed": 48,
+          "broken": 34,
+          "ticks": 600,
+          "temperature": 0.44406889231213664,
+          "energy": 117.1132736171465,
+          "bound_fraction": 0.4375,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 55,
+          "broken": 40,
+          "ticks": 700,
+          "temperature": 0.3812354008218848,
+          "energy": 119.3483237822021,
+          "bound_fraction": 0.46875,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 62,
+          "broken": 44,
+          "ticks": 800,
+          "temperature": 0.39037047690275584,
+          "energy": 122.60336312713244,
+          "bound_fraction": 0.5625,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 19,
+          "formed": 67,
+          "broken": 48,
+          "ticks": 900,
+          "temperature": 0.37589648616956045,
+          "energy": 116.88348382744316,
+          "bound_fraction": 0.59375,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 72,
+          "broken": 55,
+          "ticks": 1000,
+          "temperature": 0.3636146976173857,
+          "energy": 114.24169725197189,
+          "bound_fraction": 0.53125,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 78,
+          "broken": 61,
+          "ticks": 1100,
+          "temperature": 0.3924529899968892,
+          "energy": 116.77018494130496,
+          "bound_fraction": 0.53125,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 85,
+          "broken": 67,
+          "ticks": 1200,
+          "temperature": 0.3667466410611979,
+          "energy": 117.92967119005903,
+          "bound_fraction": 0.5625,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 92,
+          "broken": 74,
+          "ticks": 1300,
+          "temperature": 0.36916943906431976,
+          "energy": 111.98542104295343,
+          "bound_fraction": 0.5625,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 97,
+          "broken": 81,
+          "ticks": 1400,
+          "temperature": 0.35285896108985076,
+          "energy": 113.64031425281118,
+          "bound_fraction": 0.5,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 19,
+          "formed": 104,
+          "broken": 85,
+          "ticks": 1500,
+          "temperature": 0.39976818429395927,
+          "energy": 118.97455243992836,
+          "bound_fraction": 0.59375,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 13,
+          "formed": 109,
+          "broken": 96,
+          "ticks": 1600,
+          "temperature": 0.32009778794689303,
+          "energy": 109.63342178110794,
+          "bound_fraction": 0.40625,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 121,
+          "broken": 103,
+          "ticks": 1700,
+          "temperature": 0.4164753032145435,
+          "energy": 116.18377913719277,
+          "bound_fraction": 0.5625,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 125,
+          "broken": 108,
+          "ticks": 1800,
+          "temperature": 0.378576850572439,
+          "energy": 115.83076578335188,
+          "bound_fraction": 0.53125,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 133,
+          "broken": 117,
+          "ticks": 1900,
+          "temperature": 0.37123231253958,
+          "energy": 117.77917175669566,
+          "bound_fraction": 0.5,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 141,
+          "broken": 125,
+          "ticks": 2000,
+          "temperature": 0.406880813144226,
+          "energy": 114.0302508957601,
+          "bound_fraction": 0.5,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "reversible",
+      "seed": 402,
+      "metric": 0.55,
+      "realization_id": "sha256:ea72accd51f94125c1443dcf5c98045d4baad028bb91406c50909ba97816f827",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 17,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4299646378084513,
+          "energy": 120.89289720976342,
+          "bound_fraction": 0.53125,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 25,
+          "broken": 7,
+          "ticks": 200,
+          "temperature": 0.36288503730514365,
+          "energy": 121.56374732253119,
+          "bound_fraction": 0.5625,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 14,
+          "formed": 31,
+          "broken": 17,
+          "ticks": 300,
+          "temperature": 0.38283790734157475,
+          "energy": 109.06207717836361,
+          "bound_fraction": 0.4375,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 39,
+          "broken": 21,
+          "ticks": 400,
+          "temperature": 0.45023842146308996,
+          "energy": 116.96323708862835,
+          "bound_fraction": 0.5625,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 44,
+          "broken": 28,
+          "ticks": 500,
+          "temperature": 0.3718217548005087,
+          "energy": 111.52332550454014,
+          "bound_fraction": 0.5,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 12,
+          "formed": 48,
+          "broken": 36,
+          "ticks": 600,
+          "temperature": 0.3414570065191899,
+          "energy": 104.39761012529019,
+          "bound_fraction": 0.375,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 14,
+          "formed": 55,
+          "broken": 41,
+          "ticks": 700,
+          "temperature": 0.40137660874454545,
+          "energy": 112.7048020080423,
+          "bound_fraction": 0.4375,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 19,
+          "formed": 67,
+          "broken": 48,
+          "ticks": 800,
+          "temperature": 0.35379637292965876,
+          "energy": 114.6007593357206,
+          "bound_fraction": 0.59375,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 20,
+          "formed": 76,
+          "broken": 56,
+          "ticks": 900,
+          "temperature": 0.454752155214011,
+          "energy": 121.89810238510553,
+          "bound_fraction": 0.625,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 81,
+          "broken": 63,
+          "ticks": 1000,
+          "temperature": 0.3567102898852702,
+          "energy": 118.35512657414174,
+          "bound_fraction": 0.5625,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 86,
+          "broken": 69,
+          "ticks": 1100,
+          "temperature": 0.36151881589858703,
+          "energy": 113.84953207892005,
+          "bound_fraction": 0.53125,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 91,
+          "broken": 74,
+          "ticks": 1200,
+          "temperature": 0.40410788045515605,
+          "energy": 113.84470489285158,
+          "bound_fraction": 0.53125,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 97,
+          "broken": 80,
+          "ticks": 1300,
+          "temperature": 0.35402783482498057,
+          "energy": 106.67860486857924,
+          "bound_fraction": 0.53125,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 102,
+          "broken": 86,
+          "ticks": 1400,
+          "temperature": 0.41419210372912757,
+          "energy": 108.80789627508389,
+          "bound_fraction": 0.5,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 110,
+          "broken": 95,
+          "ticks": 1500,
+          "temperature": 0.3982763868750965,
+          "energy": 117.54938166464994,
+          "bound_fraction": 0.46875,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 117,
+          "broken": 101,
+          "ticks": 1600,
+          "temperature": 0.35751187031317533,
+          "energy": 119.00872558728993,
+          "bound_fraction": 0.5,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 124,
+          "broken": 106,
+          "ticks": 1700,
+          "temperature": 0.4130695944012453,
+          "energy": 125.24358991262906,
+          "bound_fraction": 0.5625,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 129,
+          "broken": 112,
+          "ticks": 1800,
+          "temperature": 0.37233534318142447,
+          "energy": 110.6132320866483,
+          "bound_fraction": 0.53125,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 132,
+          "broken": 117,
+          "ticks": 1900,
+          "temperature": 0.3510716145718447,
+          "energy": 114.79756423270388,
+          "bound_fraction": 0.46875,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 22,
+          "formed": 143,
+          "broken": 121,
+          "ticks": 2000,
+          "temperature": 0.4400149946173382,
+          "energy": 121.69745337634109,
+          "bound_fraction": 0.6875,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "reversible",
+      "seed": 403,
+      "metric": 0.575,
+      "realization_id": "sha256:cd2c29edac4703bd63a82bd0762a982d6447e94e49a7f6aecd8adc7cb1e46d86",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 18,
+          "broken": 1,
+          "ticks": 100,
+          "temperature": 0.42405072541553507,
+          "energy": 114.88011257872793,
+          "bound_fraction": 0.53125,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 23,
+          "broken": 7,
+          "ticks": 200,
+          "temperature": 0.35203032380542265,
+          "energy": 110.62888911744804,
+          "bound_fraction": 0.5,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 16,
+          "formed": 28,
+          "broken": 12,
+          "ticks": 300,
+          "temperature": 0.34976115970496996,
+          "energy": 110.06211222079779,
+          "bound_fraction": 0.5,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 34,
+          "broken": 19,
+          "ticks": 400,
+          "temperature": 0.3957410496823641,
+          "energy": 118.03004879110284,
+          "bound_fraction": 0.46875,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 12,
+          "formed": 39,
+          "broken": 27,
+          "ticks": 500,
+          "temperature": 0.4061641821872065,
+          "energy": 115.21289725013504,
+          "bound_fraction": 0.375,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 48,
+          "broken": 31,
+          "ticks": 600,
+          "temperature": 0.3698059522083005,
+          "energy": 118.82045211606852,
+          "bound_fraction": 0.53125,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 14,
+          "formed": 54,
+          "broken": 40,
+          "ticks": 700,
+          "temperature": 0.5334860588970748,
+          "energy": 125.74838048026645,
+          "bound_fraction": 0.4375,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 11,
+          "formed": 59,
+          "broken": 48,
+          "ticks": 800,
+          "temperature": 0.4167062737109663,
+          "energy": 127.66419989776378,
+          "bound_fraction": 0.34375,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 12,
+          "formed": 68,
+          "broken": 56,
+          "ticks": 900,
+          "temperature": 0.4483112397423481,
+          "energy": 121.39541900350615,
+          "bound_fraction": 0.375,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 75,
+          "broken": 60,
+          "ticks": 1000,
+          "temperature": 0.41299995789644234,
+          "energy": 122.84235171195564,
+          "bound_fraction": 0.46875,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 11,
+          "formed": 81,
+          "broken": 70,
+          "ticks": 1100,
+          "temperature": 0.37066654486717165,
+          "energy": 111.8094289879896,
+          "bound_fraction": 0.34375,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 13,
+          "formed": 89,
+          "broken": 76,
+          "ticks": 1200,
+          "temperature": 0.4161694787319366,
+          "energy": 113.0473343582303,
+          "bound_fraction": 0.40625,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 13,
+          "formed": 97,
+          "broken": 84,
+          "ticks": 1300,
+          "temperature": 0.4127496072823989,
+          "energy": 114.40427915527218,
+          "bound_fraction": 0.40625,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 13,
+          "formed": 104,
+          "broken": 91,
+          "ticks": 1400,
+          "temperature": 0.42021590283221744,
+          "energy": 119.77385914772388,
+          "bound_fraction": 0.40625,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 113,
+          "broken": 96,
+          "ticks": 1500,
+          "temperature": 0.34116320426282953,
+          "energy": 117.6649955379215,
+          "bound_fraction": 0.53125,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 22,
+          "formed": 122,
+          "broken": 100,
+          "ticks": 1600,
+          "temperature": 0.371472048920341,
+          "energy": 117.77758598971027,
+          "bound_fraction": 0.6875,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 124,
+          "broken": 107,
+          "ticks": 1700,
+          "temperature": 0.3776089118608402,
+          "energy": 115.51641030253597,
+          "bound_fraction": 0.53125,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 129,
+          "broken": 114,
+          "ticks": 1800,
+          "temperature": 0.3924812351141607,
+          "energy": 114.86812323511865,
+          "bound_fraction": 0.46875,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 20,
+          "formed": 137,
+          "broken": 117,
+          "ticks": 1900,
+          "temperature": 0.3407720639992296,
+          "energy": 117.4625151297902,
+          "bound_fraction": 0.625,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 18,
+          "formed": 143,
+          "broken": 125,
+          "ticks": 2000,
+          "temperature": 0.40630947595092753,
+          "energy": 121.35317642905386,
+          "bound_fraction": 0.5625,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "irreversible",
+      "seed": 401,
+      "metric": 0.89375,
+      "realization_id": "sha256:0fa3d1030417eaf3e9269e5d950fa3885a0defc3f82fb28662df29bba8209fe3",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 15,
+          "formed": 15,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.46420837880525334,
+          "energy": 114.35331360911759,
+          "bound_fraction": 0.46875,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 21,
+          "formed": 21,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.35072052291008715,
+          "energy": 119.57295795357012,
+          "bound_fraction": 0.65625,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 24,
+          "formed": 24,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.4181356251221729,
+          "energy": 132.75419742067692,
+          "bound_fraction": 0.75,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 25,
+          "formed": 25,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.48960009863578924,
+          "energy": 138.97038205198038,
+          "bound_fraction": 0.78125,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 26,
+          "formed": 26,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.4320935370242837,
+          "energy": 134.1129935198649,
+          "bound_fraction": 0.8125,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.44537308589902147,
+          "energy": 131.09333807997544,
+          "bound_fraction": 0.84375,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.3766994591227151,
+          "energy": 125.42809873817134,
+          "bound_fraction": 0.84375,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.372252597825457,
+          "energy": 130.13622373093486,
+          "bound_fraction": 0.84375,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.41681191651480004,
+          "energy": 132.50293443322664,
+          "bound_fraction": 0.84375,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.34098136514349636,
+          "energy": 126.13816069485895,
+          "bound_fraction": 0.84375,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.39119087486864407,
+          "energy": 133.9538110124863,
+          "bound_fraction": 0.84375,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.4341766103829272,
+          "energy": 132.950943528462,
+          "bound_fraction": 0.84375,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.37750091320028867,
+          "energy": 124.11204547669524,
+          "bound_fraction": 0.875,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.39047261672762545,
+          "energy": 127.18351257324159,
+          "bound_fraction": 0.875,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.38797906951409156,
+          "energy": 131.02011703415917,
+          "bound_fraction": 0.875,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.3453827629815653,
+          "energy": 125.99582046364297,
+          "bound_fraction": 0.875,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.3798121102757489,
+          "energy": 125.22259878670522,
+          "bound_fraction": 0.875,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.37248501276770757,
+          "energy": 125.83185200140147,
+          "bound_fraction": 0.875,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 29,
+          "formed": 29,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.3831650153229184,
+          "energy": 131.041060292237,
+          "bound_fraction": 0.90625,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.3756555481554749,
+          "energy": 121.90288241341285,
+          "bound_fraction": 0.9375,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "irreversible",
+      "seed": 402,
+      "metric": 0.9375,
+      "realization_id": "sha256:e861b8db68a47d37e811e71cb1cfe086cddd1b06b78537ba799a6441d83cccfa",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 17,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4299646378084513,
+          "energy": 120.89289720976342,
+          "bound_fraction": 0.53125,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 26,
+          "formed": 26,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.3550273245409787,
+          "energy": 127.65816910985535,
+          "bound_fraction": 0.8125,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.36104297125167156,
+          "energy": 120.5679350590797,
+          "bound_fraction": 0.84375,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.4153472974513053,
+          "energy": 126.53689470687678,
+          "bound_fraction": 0.84375,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.345745764228064,
+          "energy": 118.53324500492758,
+          "bound_fraction": 0.875,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.35250355338218137,
+          "energy": 117.40765205796814,
+          "bound_fraction": 0.875,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.3733551983358991,
+          "energy": 123.64144848756499,
+          "bound_fraction": 0.875,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.36749924890998154,
+          "energy": 123.76920985944328,
+          "bound_fraction": 0.875,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.3316931073183122,
+          "energy": 120.45395587839707,
+          "bound_fraction": 0.875,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 28,
+          "formed": 28,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.309693326973477,
+          "energy": 117.30540920710699,
+          "bound_fraction": 0.875,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 29,
+          "formed": 29,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.3454262529997795,
+          "energy": 120.6221544655569,
+          "bound_fraction": 0.90625,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 29,
+          "formed": 29,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.36455914403236733,
+          "energy": 119.58329704581257,
+          "bound_fraction": 0.90625,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.37662898581635795,
+          "energy": 124.64764945081046,
+          "bound_fraction": 0.9375,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.3433641636678877,
+          "energy": 121.8549111752928,
+          "bound_fraction": 0.9375,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.4207373534868995,
+          "energy": 130.5440612276084,
+          "bound_fraction": 0.9375,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.4306405085399472,
+          "energy": 129.70747349575154,
+          "bound_fraction": 0.9375,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.40040043186126567,
+          "energy": 128.35444344799492,
+          "bound_fraction": 0.9375,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.394478897616774,
+          "energy": 127.85294857511244,
+          "bound_fraction": 0.9375,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.39164200755686834,
+          "energy": 130.18859613722134,
+          "bound_fraction": 0.9375,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.34767538851540386,
+          "energy": 132.59531284251696,
+          "bound_fraction": 0.9375,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "irreversible",
+      "seed": 403,
+      "metric": 0.9375,
+      "realization_id": "sha256:46125370e2a7a168ff57bf584357c9dac89bfffbc55b2283cb28022fddadd78f",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 17,
+          "formed": 17,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4157090605990554,
+          "energy": 115.65169243723086,
+          "bound_fraction": 0.53125,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 22,
+          "formed": 22,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.34174020558270024,
+          "energy": 118.31182592156738,
+          "bound_fraction": 0.6875,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 24,
+          "formed": 24,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.383954602909039,
+          "energy": 120.57140697163486,
+          "bound_fraction": 0.75,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 26,
+          "formed": 26,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.35451556014710917,
+          "energy": 130.35296897584524,
+          "bound_fraction": 0.8125,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 26,
+          "formed": 26,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.4459610712440453,
+          "energy": 130.94220840171243,
+          "bound_fraction": 0.8125,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 26,
+          "formed": 26,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.37923640686298177,
+          "energy": 121.85701314541228,
+          "bound_fraction": 0.8125,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.38734988193203773,
+          "energy": 125.00029974973022,
+          "bound_fraction": 0.84375,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 27,
+          "formed": 27,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.3548290440382505,
+          "energy": 127.33470957057034,
+          "bound_fraction": 0.84375,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.33830832264094046,
+          "energy": 124.20543530975772,
+          "bound_fraction": 0.9375,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.4395100703018052,
+          "energy": 130.6416186772763,
+          "bound_fraction": 0.9375,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.43910631432080716,
+          "energy": 131.01394831508327,
+          "bound_fraction": 0.9375,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.39805583899357777,
+          "energy": 130.71073529647006,
+          "bound_fraction": 0.9375,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.37503925226695395,
+          "energy": 130.8090337000842,
+          "bound_fraction": 0.9375,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.384838502235733,
+          "energy": 132.25030758115713,
+          "bound_fraction": 0.9375,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.3521781917580631,
+          "energy": 128.99320424042082,
+          "bound_fraction": 0.9375,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.39888624338081186,
+          "energy": 133.30844116583262,
+          "bound_fraction": 0.9375,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.45776402486720036,
+          "energy": 137.2094646795553,
+          "bound_fraction": 0.9375,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.39092439534447676,
+          "energy": 129.92439269124378,
+          "bound_fraction": 0.9375,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.39985284170332763,
+          "energy": 130.9766072052292,
+          "bound_fraction": 0.9375,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 30,
+          "formed": 30,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.4446787694466094,
+          "energy": 140.8463823368191,
+          "bound_fraction": 0.9375,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "disabled",
+      "seed": 401,
+      "metric": 0.0,
+      "realization_id": "sha256:86d682bc3b6b8cf0454bec4e72249c3ec3ebbdb45b1511ddcac21bfaa6d7e603",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4782120408033978,
+          "energy": 104.45270907581093,
+          "bound_fraction": 0.0,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.40005635433776016,
+          "energy": 104.4386726353876,
+          "bound_fraction": 0.0,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.43147068709199016,
+          "energy": 112.43636113760954,
+          "bound_fraction": 0.0,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.40094020159098365,
+          "energy": 112.16970422720358,
+          "bound_fraction": 0.0,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.45337364029644145,
+          "energy": 112.36777063676075,
+          "bound_fraction": 0.0,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.4254411605203484,
+          "energy": 113.49798147743257,
+          "bound_fraction": 0.0,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.4537648394561444,
+          "energy": 119.16389846383224,
+          "bound_fraction": 0.0,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.47569961968489893,
+          "energy": 112.36580428469284,
+          "bound_fraction": 0.0,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.42336210500346666,
+          "energy": 114.60008439657554,
+          "bound_fraction": 0.0,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.423175164606513,
+          "energy": 109.58231523250842,
+          "bound_fraction": 0.0,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.3949262155885185,
+          "energy": 105.193907650393,
+          "bound_fraction": 0.0,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.37512060396164626,
+          "energy": 98.77939828905393,
+          "bound_fraction": 0.0,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.3577074561796353,
+          "energy": 97.93892142085693,
+          "bound_fraction": 0.0,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.39716771291019226,
+          "energy": 103.1703109078354,
+          "bound_fraction": 0.0,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.3852742912328649,
+          "energy": 106.97442397662417,
+          "bound_fraction": 0.0,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.3631100919933367,
+          "energy": 101.3332233497243,
+          "bound_fraction": 0.0,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.3117476695553281,
+          "energy": 97.63411405323423,
+          "bound_fraction": 0.0,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.35980734898564765,
+          "energy": 100.9323741388279,
+          "bound_fraction": 0.0,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.44774853201074866,
+          "energy": 109.3366817509107,
+          "bound_fraction": 0.0,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.3203857752315706,
+          "energy": 106.22465731344045,
+          "bound_fraction": 0.0,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "disabled",
+      "seed": 402,
+      "metric": 0.0,
+      "realization_id": "sha256:4c634e7a6d9fc113ae573fc1dda438f68bb154b30d68634a9c591c3e921fc9c4",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4375335648291473,
+          "energy": 111.82675076297093,
+          "bound_fraction": 0.0,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.3670510219204744,
+          "energy": 109.6896474743375,
+          "bound_fraction": 0.0,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.3344668114956132,
+          "energy": 108.52317403509781,
+          "bound_fraction": 0.0,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.38077479717220614,
+          "energy": 107.30597588301328,
+          "bound_fraction": 0.0,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.3360257119117342,
+          "energy": 98.79991223233704,
+          "bound_fraction": 0.0,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.39086127405207305,
+          "energy": 103.51224413128277,
+          "bound_fraction": 0.0,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.45460450397630003,
+          "energy": 107.91034903548776,
+          "bound_fraction": 0.0,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.45107089163621955,
+          "energy": 103.01681613097777,
+          "bound_fraction": 0.0,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.4610983380375468,
+          "energy": 106.20464705923438,
+          "bound_fraction": 0.0,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.3752509949666378,
+          "energy": 105.0772385992304,
+          "bound_fraction": 0.0,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.3887228265279462,
+          "energy": 104.96262603119354,
+          "bound_fraction": 0.0,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.3517201312636552,
+          "energy": 98.10598140689424,
+          "bound_fraction": 0.0,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.4192287802095915,
+          "energy": 102.63759055179631,
+          "bound_fraction": 0.0,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.3509794206379439,
+          "energy": 99.74016635869603,
+          "bound_fraction": 0.0,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.49088758742473293,
+          "energy": 114.02268604011697,
+          "bound_fraction": 0.0,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.3857366818911603,
+          "energy": 112.18246705008104,
+          "bound_fraction": 0.0,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.4299679220281711,
+          "energy": 120.04890528235279,
+          "bound_fraction": 0.0,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.42802034263604327,
+          "energy": 114.2625610635899,
+          "bound_fraction": 0.0,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.46387295308515214,
+          "energy": 113.65770375648343,
+          "bound_fraction": 0.0,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.4579494518339441,
+          "energy": 116.93139599035008,
+          "bound_fraction": 0.0,
+          "time": 10.0
+        }
+      ]
+    },
+    {
+      "mechanism": "disabled",
+      "seed": 403,
+      "metric": 0.0,
+      "realization_id": "sha256:0b2455ef3bc50432a12979ff18ca9662cb1de3efd65f9dfef18ae6d9279d7d39",
+      "rows": [
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 100,
+          "temperature": 0.4385646970238409,
+          "energy": 106.68631673033812,
+          "bound_fraction": 0.0,
+          "time": 0.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 200,
+          "temperature": 0.4053922522780495,
+          "energy": 104.56056965027909,
+          "bound_fraction": 0.0,
+          "time": 1.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 300,
+          "temperature": 0.3684998256914472,
+          "energy": 103.38490027281676,
+          "bound_fraction": 0.0,
+          "time": 1.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 400,
+          "temperature": 0.441731574046183,
+          "energy": 115.66784487890814,
+          "bound_fraction": 0.0,
+          "time": 2.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 500,
+          "temperature": 0.4271650027115731,
+          "energy": 113.05333407341075,
+          "bound_fraction": 0.0,
+          "time": 2.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 600,
+          "temperature": 0.3677550625430794,
+          "energy": 104.72066024150419,
+          "bound_fraction": 0.0,
+          "time": 3.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 700,
+          "temperature": 0.35868267574599655,
+          "energy": 105.14594435403836,
+          "bound_fraction": 0.0,
+          "time": 3.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 800,
+          "temperature": 0.4450195170245779,
+          "energy": 109.17549320469368,
+          "bound_fraction": 0.0,
+          "time": 4.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 900,
+          "temperature": 0.35341817966690137,
+          "energy": 104.27583317777561,
+          "bound_fraction": 0.0,
+          "time": 4.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1000,
+          "temperature": 0.3351070678804206,
+          "energy": 103.41161416599726,
+          "bound_fraction": 0.0,
+          "time": 5.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1100,
+          "temperature": 0.3472930606458357,
+          "energy": 100.22576670780307,
+          "bound_fraction": 0.0,
+          "time": 5.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1200,
+          "temperature": 0.41361581589973134,
+          "energy": 102.09103882156492,
+          "bound_fraction": 0.0,
+          "time": 6.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1300,
+          "temperature": 0.42658178521066803,
+          "energy": 106.0888228410315,
+          "bound_fraction": 0.0,
+          "time": 6.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1400,
+          "temperature": 0.3889924136832202,
+          "energy": 113.73847195280322,
+          "bound_fraction": 0.0,
+          "time": 7.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1500,
+          "temperature": 0.4146743564427787,
+          "energy": 103.46903978276168,
+          "bound_fraction": 0.0,
+          "time": 7.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1600,
+          "temperature": 0.3844853338675483,
+          "energy": 103.72259187980652,
+          "bound_fraction": 0.0,
+          "time": 8.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1700,
+          "temperature": 0.3857209918257671,
+          "energy": 105.17336977617745,
+          "bound_fraction": 0.0,
+          "time": 8.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1800,
+          "temperature": 0.32966541320466963,
+          "energy": 102.12584487324456,
+          "bound_fraction": 0.0,
+          "time": 9.0
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 1900,
+          "temperature": 0.39819528135754606,
+          "energy": 106.32719159895795,
+          "bound_fraction": 0.0,
+          "time": 9.5
+        },
+        {
+          "atoms": 64,
+          "bonds": 0,
+          "formed": 0,
+          "broken": 0,
+          "ticks": 2000,
+          "temperature": 0.42864315924598895,
+          "energy": 110.82222926337319,
+          "bound_fraction": 0.0,
+          "time": 10.0
+        }
+      ]
+    }
+  ]
+}

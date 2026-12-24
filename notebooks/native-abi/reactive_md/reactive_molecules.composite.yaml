@@ -1,0 +1,22 @@
+id: reactive_md.reactive_molecules
+name: Reactive molecular dynamics
+description: Coarse-grained binary particles with reversible or irreversible contact binding in LAMMPS; reduced LJ units.
+tags: [molecular-dynamics, reactions, particle-model]
+methods: [LAMMPS velocity-Verlet, template-based forward and reverse topology reactions]
+fidelity: reproduction
+builder: reactive_md.model:build_document
+parameters:
+  side: {type: integer, default: 6, description: Particles per lattice axis}
+  density: {type: float, default: 0.45, description: Number density in reduced units}
+  temperature: {type: float, default: 0.8}
+  dt: {type: float, default: 0.005}
+  block: {type: integer, default: 100, description: Native timesteps per bigraph update}
+  seed: {type: integer, default: 137}
+  capture_radius: {type: float, default: 1.35}
+  create_probability: {type: float, default: 0.15}
+  break_radius: {type: float, default: 1.22}
+  break_probability: {type: float, default: 0.25}
+  mechanism: {type: string, default: reversible}
+  reaction_stride: {type: integer, default: 10}
+default_n_steps: 50
+global_time_precision: 9

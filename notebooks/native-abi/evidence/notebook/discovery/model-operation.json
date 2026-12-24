@@ -1,0 +1,75 @@
+{
+  "request": {
+    "question_id": "q-binding-reversibility",
+    "required_mechanisms": [
+      "molecular_dynamics",
+      "topology_reaction"
+    ],
+    "required_observables": [
+      "bound_fraction",
+      "formed",
+      "broken",
+      "atoms"
+    ],
+    "candidate_formalisms": [
+      "classical MD",
+      "stochastic topology transformation"
+    ],
+    "acquisition_policy": [
+      "reuse",
+      "wrap",
+      "build"
+    ],
+    "validation": [
+      "atom conservation",
+      "bond event ledger",
+      "native/Python parity",
+      "held-out seeds"
+    ],
+    "alternatives_required": 2
+  },
+  "routes": {
+    "molecular_dynamics": {
+      "route": "wrap",
+      "component": "reactive_md.reactive_molecules",
+      "acquire": null,
+      "rationale": "partial match (reactive-md-local); wrap behind a shared observables/ports contract"
+    },
+    "topology_reaction": {
+      "route": "wrap",
+      "component": "reactive_md.reactive_molecules",
+      "acquire": null,
+      "rationale": "partial match (reactive-md-local); wrap behind a shared observables/ports contract"
+    }
+  },
+  "model_versions": {
+    "reversible": {
+      "id": "mv:5575f5087b05f888",
+      "composite": "reactive_md.reactive_molecules",
+      "params": {
+        "mechanism": "reversible",
+        "side": 4,
+        "model_source": "checked-template-bond-react",
+        "spec_sha256": "1c4b320c0fa49707bcf7b8d5f47871fb75a34d126a69f61344ecb01cff308f89"
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored"
+      }
+    },
+    "irreversible": {
+      "id": "mv:931f0eefaf293ab4",
+      "composite": "reactive_md.reactive_molecules",
+      "params": {
+        "mechanism": "irreversible",
+        "side": 4,
+        "model_source": "checked-template-bond-react",
+        "spec_sha256": "1c4b320c0fa49707bcf7b8d5f47871fb75a34d126a69f61344ecb01cff308f89"
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored"
+      }
+    }
+  }
+}

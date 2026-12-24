@@ -1,0 +1,199 @@
+{
+  "search_space": {
+    "interventions": [
+      {
+        "parameter": "temperature",
+        "values": [
+          0.4,
+          0.8,
+          1.4
+        ]
+      }
+    ],
+    "observables": [
+      "bound_fraction"
+    ],
+    "controls": [
+      {
+        "name": "irreversible",
+        "role": "matched_baseline"
+      },
+      {
+        "name": "reaction-disabled",
+        "role": "negative_control"
+      }
+    ],
+    "model_versions": [
+      {
+        "id": "mv:5575f5087b05f888",
+        "composite": "reactive_md.reactive_molecules",
+        "params": {
+          "mechanism": "reversible",
+          "side": 4,
+          "model_source": "checked-template-bond-react",
+          "spec_sha256": "1c4b320c0fa49707bcf7b8d5f47871fb75a34d126a69f61344ecb01cff308f89"
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored"
+        }
+      },
+      {
+        "id": "mv:931f0eefaf293ab4",
+        "composite": "reactive_md.reactive_molecules",
+        "params": {
+          "mechanism": "irreversible",
+          "side": 4,
+          "model_source": "checked-template-bond-react",
+          "spec_sha256": "1c4b320c0fa49707bcf7b8d5f47871fb75a34d126a69f61344ecb01cff308f89"
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored"
+        }
+      }
+    ],
+    "replicates": 3,
+    "constraints": [],
+    "cost": null
+  },
+  "design": {
+    "id": "design:reactive-binding:invented",
+    "study": "reactive-binding",
+    "method": "perturbation-search",
+    "invented_regime": {
+      "temperature": 0.4
+    },
+    "score": 0.8888888888888888,
+    "n_candidates": 3,
+    "hypothesis_contrast": [
+      "reversible",
+      "irreversible"
+    ],
+    "interventions": [
+      {
+        "hypothesis": "reversible",
+        "when": {
+          "temperature": 0.4
+        }
+      },
+      {
+        "hypothesis": "irreversible",
+        "when": {
+          "temperature": 0.4
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "irreversible",
+        "role": "matched_baseline"
+      },
+      {
+        "name": "reaction-disabled",
+        "role": "negative_control"
+      }
+    ],
+    "predictions": [
+      {
+        "hypothesis_id": "reversible",
+        "intervention": {
+          "temperature": 0.4
+        },
+        "predicted": {
+          "value": 0.5125000000000001,
+          "uncertainty": 0.025
+        }
+      },
+      {
+        "hypothesis_id": "irreversible",
+        "intervention": {
+          "temperature": 0.4
+        },
+        "predicted": {
+          "value": 0.9125,
+          "uncertainty": 0.025
+        }
+      }
+    ],
+    "control_issues": [],
+    "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'temperature': 0.4} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.889)."
+  },
+  "predictions": [
+    {
+      "id": "pred:reversible:0",
+      "hypothesis_id": "reversible",
+      "intervention": {
+        "temperature": 0.4
+      },
+      "observable": "bound_fraction",
+      "expected": {
+        "low": 0.4625000000000001,
+        "high": 0.5625000000000001
+      },
+      "model_version": "mv:5575f5087b05f888",
+      "falsifier": "bound_fraction outside {'low': 0.4625000000000001, 'high': 0.5625000000000001} under {'temperature': 0.4}"
+    },
+    {
+      "id": "pred:irreversible:0",
+      "hypothesis_id": "irreversible",
+      "intervention": {
+        "temperature": 0.4
+      },
+      "observable": "bound_fraction",
+      "expected": {
+        "low": 0.8624999999999999,
+        "high": 0.9625
+      },
+      "model_version": "mv:931f0eefaf293ab4",
+      "falsifier": "bound_fraction outside {'low': 0.8624999999999999, 'high': 0.9625} under {'temperature': 0.4}"
+    }
+  ],
+  "decision_criterion": {
+    "observable": "bound_fraction",
+    "arms": [
+      {
+        "hypothesis": "reversible",
+        "intervention": {
+          "temperature": 0.4
+        },
+        "supports_if": {
+          "low": 0.4625000000000001,
+          "high": 0.5625000000000001
+        }
+      },
+      {
+        "hypothesis": "irreversible",
+        "intervention": {
+          "temperature": 0.4
+        },
+        "supports_if": {
+          "low": 0.8624999999999999,
+          "high": 0.9625
+        }
+      }
+    ],
+    "rule": "Under each intervention, the hypothesis whose expected band the measured bound_fraction satisfies is supported for that regime; a competing hypothesis whose band is violated is weakened. A value outside EVERY predicted band is an anomaly \u2014 neither hypothesis anticipated it; generate a new hypothesis.",
+    "precommitted": true
+  },
+  "control_roles": [
+    {
+      "name": "reversible",
+      "role": "treatment"
+    },
+    {
+      "name": "irreversible",
+      "role": "matched_baseline"
+    },
+    {
+      "name": "reaction-disabled",
+      "role": "negative_control"
+    }
+  ],
+  "heldout_seeds": [
+    401,
+    402,
+    403
+  ],
+  "observable_definition": "mean bound_fraction of final five macro barriers"
+}
