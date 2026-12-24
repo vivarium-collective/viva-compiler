@@ -1,0 +1,21 @@
+{
+  "grid": [
+    16,
+    16
+  ],
+  "native_edges": 6,
+  "time": 10.0,
+  "snapshots": 51,
+  "checked_predicates": 150,
+  "skipped_predicates": 0,
+  "violations": 0,
+  "max_ledger_error": 5.684341886080802e-14,
+  "max_scheduler_difference": 0.0,
+  "min_state": 0.0,
+  "epithelial_feedback_final": 47.60670744851922,
+  "epithelial_no_feedback_final": 48.0812408437499,
+  "scan_wall_s": 0.6828742229999989,
+  "heap_wall_s": 0.08893086199998379,
+  "realization_id": "sha256:51a7f1b3e8883381a26d2288aa4ef0dd415a1e051ebbd126894ba43c033d8451",
+  "control_id": "sha256:e5cced15a3ee1036e7828435d1a2fc0d654f02261b2154e75ee5a34b4e2a75c6"
+}

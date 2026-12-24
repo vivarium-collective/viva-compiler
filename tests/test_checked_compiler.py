@@ -1,0 +1,83 @@
+from copy import deepcopy
+import pytest
+from process_bigraph import Process, DraftProcess, draft_process, allocate_core
+from bigraph_schema.contract import ProcessContract
+from viva_compiler import build,plan,materialize,Compiler,CompileError
+from process_bigraph.document_audit import wiring_interface
+
+@draft_process(name="Signal", inputs={"x":"float"}, outputs={"y":"float"},contract={"summary":"test"})
+class Signal(DraftProcess): pass
+
+@draft_process(name="Signal2",inputs={"x":"float"},outputs={"y":"float"},contract={"summary":"test"})
+class Signal2(DraftProcess): pass
+
+class Handler(Process):
+    contract=ProcessContract(face={"inputs":{"x":"float"},"outputs":{"y":"float"}})
+    def inputs(self): return {"x":"float"}
+    def outputs(self): return {"y":"float"}
+    def update(self,state,interval): return {"y":2*state["x"]*interval}
+class Extra(Handler):
+    contract=None
+    def outputs(self):return {"y":"float","z":"float"}
+class Broken(Handler):
+    contract=None
+    def inputs(self):return self.config["oops"]
+
+@pytest.fixture
+def core():
+    c=allocate_core(strict=True)
+    for cls in (Signal,Signal2,Handler,Extra,Broken):c.register_link(cls.__name__,cls)
+    return c
+
+def model():
+    return {"cell":{"x":{"_type":"float","_default":1.0},"y":{"_type":"float","_default":0.0},
+                    "p":{"_type":"process","address":"local:Signal","inputs":{"x":["x"]},"outputs":{"y":["y"]}}}}
+def env():return {"Signal":{"handler":"Handler"}}
+
+def test_binding_and_materialization(core):
+    src=model(); r=build(src,env(),core)
+    assert r.receipt.status=="realized",r.receipt.findings
+    assert src["cell"]["p"]["address"]=="local:Signal"
+    assert wiring_interface(src)==wiring_interface(r.realization.document)
+    assert build(src,env(),core).realization.id==r.realization.id
+    d=r.realization.document; d["cell"]["x"]["_default"]=100.
+    assert r.realization.document["cell"]["x"]["_default"]==1.
+    comp=materialize(r.realization,plan(r.realization),core);comp.run(3)
+    assert comp.state["cell"]["y"]==6.
+
+@pytest.mark.parametrize("handler,code",[("Extra","PORT_SET_MISMATCH"),("Broken","SIGNATURE_UNRESOLVED"),("Unknown","UNKNOWN_HANDLER")])
+def test_block_invalid_handler(core,handler,code):
+    r=build(model(),{"Signal":{"handler":handler}},core)
+    assert r.realization is None and code in str(r.receipt.findings)
+
+def test_missing_draft(core):
+    r=build(model(),{},core)
+    assert r.realization is None and "UNBOUND_DRAFT" in str(r.receipt.findings)
+
+def test_override_is_scoped(core):
+    e=env();e["Signal"]["init"]={"cell/x":3.}
+    r=build(model(),e,core)
+    assert r.realization.document["cell"]["x"]["_default"]==3.
+    e["Signal"]["init"]={"missing":3.}
+    assert build(model(),e,core).realization is None
+
+def test_conflict(core):
+    d=model();d["cell"]["q"]=deepcopy(d["cell"]["p"]);d["cell"]["q"]["address"]="local:Signal2"
+    e=env();e["Signal"]["init"]={"cell/x":2.}
+    e["Signal2"]={"handler":"Handler","init":{"cell/x":3.}}
+    r=build(d,e,core)
+    assert r.realization is None and "CONFLICTING_OVERRIDE" in str(r.receipt.findings)
+
+def test_legacy_api_kept(core):
+    checked,trace=Compiler(core).compile_checked(model(),env())
+    assert checked["cell"]["p"]["address"]=="local:Handler" and len(trace)==1
+
+
+def test_contract_sorted_address_hole(core):
+    d=model()
+    core.register_contract("SignalFace",Handler.contract)
+    d["cell"]["p"]["address"]={"_type":"site","_sort":"SignalFace"}
+    r=build(d,{"cell/p":{"handler":"Handler"}},core)
+    assert r.realization, r.receipt.findings
+    assert r.receipt.trace[-1]["signature"]=="site:cell/p"
+    assert build(d,{},core).realization is None

@@ -1,0 +1,53 @@
+format: native-build-request/v0.1
+rules:
+- id: epithelial_uptake
+  feedback: 8.0
+- id: immune_uptake
+  feedback: 0.0
+abstract_types:
+- epithelial_uptake
+- immune_uptake
+handler_env:
+  tissue/epithelial/uptake:
+    handler: MonodUptake
+  tissue/immune/uptake:
+    handler: MonodUptake
+store_semantics:
+- path:
+  - tissue
+  - nutrient
+  basis: amount_per_bin
+  frame: periodic_16x16
+  axes: &id001
+  - y
+  - x
+  quantity: nutrient
+- path:
+  - tissue
+  - signal
+  basis: amount_per_bin
+  frame: periodic_16x16
+  axes: *id001
+  quantity: mediator
+- path:
+  - tissue
+  - epithelial
+  - biomass
+  basis: amount_per_bin
+  frame: periodic_16x16
+  axes: *id001
+  quantity: biomass
+- path:
+  - tissue
+  - immune
+  - biomass
+  basis: amount_per_bin
+  frame: periodic_16x16
+  axes: *id001
+  quantity: biomass
+source_pins:
+  bigraph-schema: f37c0b1e56e817ba0c753ad7dbcda4fd5c08d542
+  process-bigraph: f8114a0f21f0d3a47f763f4c96475e0399a7ede0
+  viva-compiler: 62cb188f47dbb90fe78ff30c894535bdae8c305c
+  migration: local-core-pilot-v0.1
+max_steps: 8

@@ -313,6 +313,11 @@ class Compiler:
         return compile_composite(semantic_state, handler_env, self.core,
                                  type_compatible=self.type_compatible)
 
+    def compile_checked(self, semantic_state, handler_env):
+        """Opt-in strict binding; returns native state and trace."""
+        from .checked import bind_checked
+        return bind_checked(semantic_state, handler_env, self.core)
+
     @staticmethod
     def interface_of(state: dict) -> dict:
         return interface_of(state)

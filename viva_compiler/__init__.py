@@ -53,3 +53,5 @@ __all__ = [
 ]
 
 __version__ = "0.1.0"
+
+from .checked import build, plan, materialize, bind_checked, Realization, BuildResult, BuildReceipt, ExecutionPlan

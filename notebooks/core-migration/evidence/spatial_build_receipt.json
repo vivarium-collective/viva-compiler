@@ -1,0 +1,93 @@
+{
+  "status": "realized",
+  "source_digest": "sha256:72bbe5143759052230365003300999903686e0299b8750ad29eb73c72bb9bf98",
+  "trace": [
+    {
+      "operation": "rewrite",
+      "rule": "elaborate epithelial_uptake",
+      "path": [
+        "tissue",
+        "epithelial"
+      ],
+      "key_map": {
+        "cap": "cap",
+        "rate": "rate"
+      },
+      "before": "sha256:72bbe5143759052230365003300999903686e0299b8750ad29eb73c72bb9bf98",
+      "after": "sha256:54b2ab03cd578057ed93f3f2341b9379cd49ec4c21b68a10b7ca44d417695ffe"
+    },
+    {
+      "operation": "rewrite",
+      "rule": "elaborate immune_uptake",
+      "path": [
+        "tissue",
+        "immune"
+      ],
+      "key_map": {
+        "cap": "cap",
+        "rate": "rate"
+      },
+      "before": "sha256:54b2ab03cd578057ed93f3f2341b9379cd49ec4c21b68a10b7ca44d417695ffe",
+      "after": "sha256:9d752ba1a565d03ea33e578deb2e161e84441a3ad52d3c927d3da296c4749392"
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "tissue",
+        "epithelial",
+        "uptake"
+      ],
+      "signature": "site:tissue/epithelial/uptake",
+      "handler": "local:MonodUptake",
+      "config": {
+        "rate": 0.46,
+        "signal_sensitivity": 8.0
+      }
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "tissue",
+        "immune",
+        "uptake"
+      ],
+      "signature": "site:tissue/immune/uptake",
+      "handler": "local:MonodUptake",
+      "config": {
+        "rate": 0.28,
+        "signal_sensitivity": 0.0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "tissue",
+        "signal_transport"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    },
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "tissue",
+        "immune",
+        "secrete"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    },
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "tissue",
+        "ledger"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    }
+  ],
+  "realization_id": "sha256:51a7f1b3e8883381a26d2288aa4ef0dd415a1e051ebbd126894ba43c033d8451"
+}
