@@ -1,0 +1,626 @@
+{
+  "copasi/irreversible-2": {
+    "status": "realized",
+    "source_digest": "sha256:5d691d4d06dc544375e72e5d0f0a9c30d95da2bf70830c690ea475546588b5fd",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:5d691d4d06dc544375e72e5d0f0a9c30d95da2bf70830c690ea475546588b5fd",
+        "after": "sha256:3a378f6e1f85c57f8f97d5859e7af21bc5854aee2cebf69a66ed4a184317050a"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 2.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:64363c55f5bb3d0147a015225d4b2a8fa20a2189060a47bf39db248bd5f19b0d"
+  },
+  "copasi/irreversible-4": {
+    "status": "realized",
+    "source_digest": "sha256:ebf1bef86406e353da7a46e462e131158502099fce2e877c760f9bdfde5a5687",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:ebf1bef86406e353da7a46e462e131158502099fce2e877c760f9bdfde5a5687",
+        "after": "sha256:1ae17170a45f3da0bb59301937306b3cb0d4aaf2f9fbba05dfbb06bd88826fd5"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 4.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:986d470af60ff3cb2ce3b90936c4afb68b8d71b8ae54430c614bfda2eea57b36"
+  },
+  "copasi/irreversible-8": {
+    "status": "realized",
+    "source_digest": "sha256:b8440c8f1757278685c50578dc67ac0b857177490af7269878b903f03983317a",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:b8440c8f1757278685c50578dc67ac0b857177490af7269878b903f03983317a",
+        "after": "sha256:49c5b7c693369078efd9832b6e1593c1962b7dcc446a26b8f2a8c6c6eaee4b9f"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 8.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:d390cef36b7fdd07366596889dd8e3ae8a5794dd15cd7673522fa23fde6985ea"
+  },
+  "copasi/reversible-2": {
+    "status": "realized",
+    "source_digest": "sha256:fb81645bb14ec329fd93e2558af1078ab29b3181640cd4071bb75500a083aca1",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:fb81645bb14ec329fd93e2558af1078ab29b3181640cd4071bb75500a083aca1",
+        "after": "sha256:f013b94dbb75d33caa5af48e7890fd96fe9dbd772dd06974eca94adc4b53e280"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 2.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:a5ce50bedbfd9dfc15a7a9d157e68e1e5ac08a0c16606a0345deea0a7e4129aa"
+  },
+  "copasi/reversible-4": {
+    "status": "realized",
+    "source_digest": "sha256:81b7ba7490d25fe718e0e454bcb0052c9105b3c8d293525ae28043631f3434e3",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:81b7ba7490d25fe718e0e454bcb0052c9105b3c8d293525ae28043631f3434e3",
+        "after": "sha256:bb59ffa3e0748da6ba29407e65bcb926101e4456f41a64a3f7feba610ae022a9"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 4.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:6f92c4d95d13e6ce823aaa3057ee189d916396306b452d6628db9f0d0dd190d2"
+  },
+  "copasi/reversible-8": {
+    "status": "realized",
+    "source_digest": "sha256:d63a9c2e79db2ef7d4cec5f7f614cf6ba8c0be04ad2b7a1aff503960dd0262d2",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:d63a9c2e79db2ef7d4cec5f7f614cf6ba8c0be04ad2b7a1aff503960dd0262d2",
+        "after": "sha256:892ac5c5a387b18424a725462b90d685f6410e1c80acc408caee100b3a25f49b"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:CopasiUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 8.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:799f9b7bc26bccd9f44ae608d89513c2bc345d3a1128c1ae0262bf837c09b92e"
+  },
+  "tellurium/irreversible-2": {
+    "status": "realized",
+    "source_digest": "sha256:5d691d4d06dc544375e72e5d0f0a9c30d95da2bf70830c690ea475546588b5fd",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:5d691d4d06dc544375e72e5d0f0a9c30d95da2bf70830c690ea475546588b5fd",
+        "after": "sha256:3a378f6e1f85c57f8f97d5859e7af21bc5854aee2cebf69a66ed4a184317050a"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 2.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:98c0ec568568cf385bc009202c11fe99d0cbb1b8bd039e83ae20a62f4c657b36"
+  },
+  "tellurium/irreversible-4": {
+    "status": "realized",
+    "source_digest": "sha256:ebf1bef86406e353da7a46e462e131158502099fce2e877c760f9bdfde5a5687",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:ebf1bef86406e353da7a46e462e131158502099fce2e877c760f9bdfde5a5687",
+        "after": "sha256:1ae17170a45f3da0bb59301937306b3cb0d4aaf2f9fbba05dfbb06bd88826fd5"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 4.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:705a9c85327ff1d72d0afe1a8cd14867fa881f0ccbbf09d8b1f58adebe329e4f"
+  },
+  "tellurium/irreversible-8": {
+    "status": "realized",
+    "source_digest": "sha256:b8440c8f1757278685c50578dc67ac0b857177490af7269878b903f03983317a",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:b8440c8f1757278685c50578dc67ac0b857177490af7269878b903f03983317a",
+        "after": "sha256:49c5b7c693369078efd9832b6e1593c1962b7dcc446a26b8f2a8c6c6eaee4b9f"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 8.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:cacd5d6679d3bd921b742a356cb8c3390c1da98d879c99748fef7604aa1210c4"
+  },
+  "tellurium/reversible-2": {
+    "status": "realized",
+    "source_digest": "sha256:fb81645bb14ec329fd93e2558af1078ab29b3181640cd4071bb75500a083aca1",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:fb81645bb14ec329fd93e2558af1078ab29b3181640cd4071bb75500a083aca1",
+        "after": "sha256:f013b94dbb75d33caa5af48e7890fd96fe9dbd772dd06974eca94adc4b53e280"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 2.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:1301ff2d4e5eac24230b22f9ab520994393b240ccfe62874bf7c3fb90abc82a6"
+  },
+  "tellurium/reversible-4": {
+    "status": "realized",
+    "source_digest": "sha256:81b7ba7490d25fe718e0e454bcb0052c9105b3c8d293525ae28043631f3434e3",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:81b7ba7490d25fe718e0e454bcb0052c9105b3c8d293525ae28043631f3434e3",
+        "after": "sha256:bb59ffa3e0748da6ba29407e65bcb926101e4456f41a64a3f7feba610ae022a9"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 4.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:3276e0934845c984c1b6bd88490a9ed75ca2944936d3781e32177365b2874a2f"
+  },
+  "tellurium/reversible-8": {
+    "status": "realized",
+    "source_digest": "sha256:d63a9c2e79db2ef7d4cec5f7f614cf6ba8c0be04ad2b7a1aff503960dd0262d2",
+    "trace": [
+      {
+        "operation": "rewrite",
+        "rule": "elaborate kinetic network as a contract-sorted UTC capability",
+        "path": [
+          "reactor"
+        ],
+        "key_map": {
+          "mechanism": "mechanism"
+        },
+        "before": "sha256:d63a9c2e79db2ef7d4cec5f7f614cf6ba8c0be04ad2b7a1aff503960dd0262d2",
+        "after": "sha256:892ac5c5a387b18424a725462b90d685f6410e1c80acc408caee100b3a25f49b"
+      },
+      {
+        "operation": "bind",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "signature": "site:reactor/trajectory",
+        "handler": "local:TelluriumUTC",
+        "config": {
+          "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+          "duration": 8.0
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "ledger"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      },
+      {
+        "code": "BEHAVIOR_UNPROVEN",
+        "path": [
+          "reactor",
+          "trajectory"
+        ],
+        "message": "no executable guarantees declared",
+        "severity": "warning"
+      }
+    ],
+    "realization_id": "sha256:09fa51643fe56e92b20b06ebaadd55a2b32ef4335a60d3c8aa741b322e64bf08"
+  }
+}

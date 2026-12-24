@@ -1,0 +1,215 @@
+{
+  "request": {
+    "question_id": "q-reversibility",
+    "required_mechanisms": [
+      "mass_action_reaction",
+      "uniform_time_course"
+    ],
+    "required_observables": [
+      "A",
+      "B"
+    ],
+    "candidate_formalisms": [
+      "SBML deterministic reaction network"
+    ],
+    "acquisition_policy": [
+      "reuse",
+      "wrap",
+      "build"
+    ],
+    "validation": [
+      "analytic trajectory",
+      "mass conservation",
+      "independent simulator parity"
+    ],
+    "alternatives_required": 2
+  },
+  "routes": {
+    "mass_action_reaction": {
+      "route": "wrap",
+      "component": "checked-sbml-utc",
+      "acquire": null,
+      "rationale": "partial match (viva-copasi); wrap behind a shared observables/ports contract"
+    },
+    "uniform_time_course": {
+      "route": "wrap",
+      "component": "checked-sbml-utc",
+      "acquire": null,
+      "rationale": "partial match (viva-copasi); wrap behind a shared observables/ports contract"
+    }
+  },
+  "models": {
+    "reversible": {
+      "id": "mv:2a91574ebe6bea67",
+      "composite": "checked-sbml-utc",
+      "params": {
+        "mechanism": "reversible",
+        "kf": 0.5,
+        "kr": 0.3
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored"
+      }
+    },
+    "irreversible": {
+      "id": "mv:54dab5d655093abd",
+      "composite": "checked-sbml-utc",
+      "params": {
+        "mechanism": "irreversible",
+        "kf": 0.5,
+        "kr": 0.0
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored"
+      }
+    }
+  },
+  "realizations": [
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "tellurium",
+      "duration": 2.0,
+      "realization_id": "sha256:1301ff2d4e5eac24230b22f9ab520994393b240ccfe62874bf7c3fb90abc82a6",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "tellurium",
+      "duration": 2.0,
+      "realization_id": "sha256:98c0ec568568cf385bc009202c11fe99d0cbb1b8bd039e83ae20a62f4c657b36",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    },
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "tellurium",
+      "duration": 4.0,
+      "realization_id": "sha256:3276e0934845c984c1b6bd88490a9ed75ca2944936d3781e32177365b2874a2f",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "tellurium",
+      "duration": 4.0,
+      "realization_id": "sha256:705a9c85327ff1d72d0afe1a8cd14867fa881f0ccbbf09d8b1f58adebe329e4f",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    },
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "tellurium",
+      "duration": 8.0,
+      "realization_id": "sha256:09fa51643fe56e92b20b06ebaadd55a2b32ef4335a60d3c8aa741b322e64bf08",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "tellurium",
+      "duration": 8.0,
+      "realization_id": "sha256:cacd5d6679d3bd921b742a356cb8c3390c1da98d879c99748fef7604aa1210c4",
+      "package_pin": {
+        "distribution": "viva-tellurium",
+        "version": "0.2.4",
+        "solver": "2.12.0",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    },
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "copasi",
+      "duration": 2.0,
+      "realization_id": "sha256:a5ce50bedbfd9dfc15a7a9d157e68e1e5ac08a0c16606a0345deea0a7e4129aa",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "copasi",
+      "duration": 2.0,
+      "realization_id": "sha256:64363c55f5bb3d0147a015225d4b2a8fa20a2189060a47bf39db248bd5f19b0d",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    },
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "copasi",
+      "duration": 4.0,
+      "realization_id": "sha256:6f92c4d95d13e6ce823aaa3057ee189d916396306b452d6628db9f0d0dd190d2",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "copasi",
+      "duration": 4.0,
+      "realization_id": "sha256:986d470af60ff3cb2ce3b90936c4afb68b8d71b8ae54430c614bfda2eea57b36",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    },
+    {
+      "model_version": "mv:2a91574ebe6bea67",
+      "backend": "copasi",
+      "duration": 8.0,
+      "realization_id": "sha256:799f9b7bc26bccd9f44ae608d89513c2bc345d3a1128c1ae0262bf837c09b92e",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+      }
+    },
+    {
+      "model_version": "mv:54dab5d655093abd",
+      "backend": "copasi",
+      "duration": 8.0,
+      "realization_id": "sha256:d390cef36b7fdd07366596889dd8e3ae8a5794dd15cd7673522fa23fde6985ea",
+      "package_pin": {
+        "distribution": "viva-copasi",
+        "version": "0.3.0",
+        "solver": "4.49.313",
+        "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+      }
+    }
+  ]
+}

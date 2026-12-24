@@ -1,0 +1,1778 @@
+{
+  "copasi/irreversible-2": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 2.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "copasi/irreversible-4": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 4.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "copasi/irreversible-8": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 8.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "copasi/reversible-2": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 2.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  },
+  "copasi/reversible-4": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 4.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  },
+  "copasi/reversible-8": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:CopasiUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 8.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:CopasiUTC": {
+        "symbol": "__main__.CopasiUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-copasi",
+      "version": "0.3.0",
+      "solver": "4.49.313",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  },
+  "tellurium/irreversible-2": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 2.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "tellurium/irreversible-4": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 4.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "tellurium/irreversible-8": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.0\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 8.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "ff2262ebb52102f8ae5a1a8dcc77e984af527b33e729550c2cee98faa7a7056b"
+    },
+    "require_contract": true
+  },
+  "tellurium/reversible-2": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 2.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  },
+  "tellurium/reversible-4": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 4.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  },
+  "tellurium/reversible-8": {
+    "format": "native-realization/v0.1",
+    "state": {
+      "reactor": {
+        "obs": {
+          "time": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "A": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "B": {
+            "_type": "overwrite[array[(21),float]]"
+          },
+          "mass_error": {
+            "_type": "overwrite[float]"
+          },
+          "end_fraction": {
+            "_type": "overwrite[float]"
+          }
+        },
+        "ledger": {
+          "_type": "step",
+          "address": "local:ConservationLedger",
+          "config": {},
+          "inputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          },
+          "outputs": {
+            "mass_error": [
+              "obs",
+              "mass_error"
+            ],
+            "end_fraction": [
+              "obs",
+              "end_fraction"
+            ]
+          }
+        },
+        "trajectory": {
+          "_type": "step",
+          "address": "local:TelluriumUTC",
+          "config": {
+            "model": "<sbml xmlns=\"http://www.sbml.org/sbml/level3/version2/core\" level=\"3\" version=\"2\"><model id=\"binding\" timeUnits=\"second\" extentUnits=\"mole\" substanceUnits=\"mole\"><listOfCompartments><compartment id=\"c\" size=\"1\" constant=\"true\" spatialDimensions=\"3\"/></listOfCompartments><listOfSpecies><species id=\"A\" name=\"A\" compartment=\"c\" initialConcentration=\"1\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/><species id=\"B\" name=\"B\" compartment=\"c\" initialConcentration=\"0\" hasOnlySubstanceUnits=\"false\" boundaryCondition=\"false\" constant=\"false\"/></listOfSpecies><listOfParameters><parameter id=\"kf\" value=\"0.5\" constant=\"true\"/><parameter id=\"kr\" value=\"0.3\" constant=\"true\"/></listOfParameters><listOfReactions><reaction id=\"forward\" reversible=\"false\"><listOfReactants><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kf</ci><ci>A</ci></apply></math></kineticLaw></reaction><reaction id=\"reverse\" reversible=\"false\"><listOfReactants><speciesReference species=\"B\" stoichiometry=\"1\" constant=\"true\"/></listOfReactants><listOfProducts><speciesReference species=\"A\" stoichiometry=\"1\" constant=\"true\"/></listOfProducts><kineticLaw><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><apply><times/><ci>c</ci><ci>kr</ci><ci>B</ci></apply></math></kineticLaw></reaction></listOfReactions></model></sbml>",
+            "duration": 8.0
+          },
+          "inputs": {},
+          "outputs": {
+            "time": [
+              "obs",
+              "time"
+            ],
+            "A": [
+              "obs",
+              "A"
+            ],
+            "B": [
+              "obs",
+              "B"
+            ]
+          }
+        }
+      }
+    },
+    "store_semantics": [
+      [
+        [
+          "reactor",
+          "obs",
+          "A"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "B"
+        ],
+        {
+          "quantity": "concentration",
+          "basis": "mole_per_model_volume"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "end_fraction"
+        ],
+        {
+          "quantity": "end_fraction"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "mass_error"
+        ],
+        {
+          "quantity": "mass_error"
+        }
+      ],
+      [
+        [
+          "reactor",
+          "obs",
+          "time"
+        ],
+        {
+          "quantity": "time",
+          "basis": "seconds"
+        }
+      ]
+    ],
+    "providers": {
+      "local:ConservationLedger": {
+        "symbol": "__main__.ConservationLedger",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      },
+      "local:TelluriumUTC": {
+        "symbol": "__main__.TelluriumUTC",
+        "file_sha256": "e412d388888ec130e5b37cc400525db6a0b21c9edefbb6d839dfa8fbea9cc4a2"
+      }
+    },
+    "source_pins": {
+      "distribution": "viva-tellurium",
+      "version": "0.2.4",
+      "solver": "2.12.0",
+      "sbml_sha256": "0372d592139c2f35f3cee80d59862718bd46d6b9d5b7de1d301836454459ff19"
+    },
+    "require_contract": true
+  }
+}

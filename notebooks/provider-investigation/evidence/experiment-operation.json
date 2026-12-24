@@ -1,0 +1,169 @@
+{
+  "search": {
+    "interventions": [
+      {
+        "parameter": "duration",
+        "values": [
+          2.0,
+          4.0,
+          8.0
+        ]
+      }
+    ],
+    "observables": [
+      "end_fraction"
+    ],
+    "controls": [
+      {
+        "name": "irreversible",
+        "role": "matched_baseline"
+      }
+    ],
+    "model_versions": [
+      {
+        "id": "mv:2a91574ebe6bea67",
+        "composite": "checked-sbml-utc",
+        "params": {
+          "mechanism": "reversible",
+          "kf": 0.5,
+          "kr": 0.3
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored"
+        }
+      },
+      {
+        "id": "mv:54dab5d655093abd",
+        "composite": "checked-sbml-utc",
+        "params": {
+          "mechanism": "irreversible",
+          "kf": 0.5,
+          "kr": 0.0
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored"
+        }
+      }
+    ],
+    "replicates": 3,
+    "constraints": [],
+    "cost": null
+  },
+  "design": {
+    "id": "design:discriminate-reverse-reaction:invented",
+    "study": "discriminate-reverse-reaction",
+    "method": "perturbation-search",
+    "invented_regime": {
+      "duration": 8.0
+    },
+    "score": 0.877367673905635,
+    "n_candidates": 3,
+    "hypothesis_contrast": [
+      "reversible",
+      "irreversible"
+    ],
+    "interventions": [
+      {
+        "hypothesis": "reversible",
+        "when": {
+          "duration": 8.0
+        }
+      },
+      {
+        "hypothesis": "irreversible",
+        "when": {
+          "duration": 8.0
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "irreversible",
+        "role": "matched_baseline"
+      }
+    ],
+    "predictions": [
+      {
+        "hypothesis_id": "reversible",
+        "intervention": {
+          "duration": 8.0
+        },
+        "predicted": {
+          "value": 0.6239615228693978,
+          "uncertainty": 0.025
+        }
+      },
+      {
+        "hypothesis_id": "irreversible",
+        "intervention": {
+          "duration": 8.0
+        },
+        "predicted": {
+          "value": 0.9816843606595349,
+          "uncertainty": 0.025
+        }
+      }
+    ],
+    "control_issues": [],
+    "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'duration': 8.0} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.877)."
+  },
+  "predictions": [
+    {
+      "id": "pred:reversible:0",
+      "hypothesis_id": "reversible",
+      "intervention": {
+        "duration": 8.0
+      },
+      "observable": "end_fraction",
+      "expected": {
+        "low": 0.5739615228693977,
+        "high": 0.6739615228693978
+      },
+      "model_version": "mv:2a91574ebe6bea67",
+      "falsifier": "end_fraction outside {'low': 0.5739615228693977, 'high': 0.6739615228693978} under {'duration': 8.0}"
+    },
+    {
+      "id": "pred:irreversible:0",
+      "hypothesis_id": "irreversible",
+      "intervention": {
+        "duration": 8.0
+      },
+      "observable": "end_fraction",
+      "expected": {
+        "low": 0.9316843606595349,
+        "high": 1
+      },
+      "model_version": "mv:54dab5d655093abd",
+      "falsifier": "end_fraction outside {'low': 0.9316843606595349, 'high': 1} under {'duration': 8.0}"
+    }
+  ],
+  "decision": {
+    "observable": "end_fraction",
+    "arms": [
+      {
+        "hypothesis": "reversible",
+        "intervention": {
+          "duration": 8.0
+        },
+        "supports_if": {
+          "low": 0.5739615228693977,
+          "high": 0.6739615228693978
+        }
+      },
+      {
+        "hypothesis": "irreversible",
+        "intervention": {
+          "duration": 8.0
+        },
+        "supports_if": {
+          "low": 0.9316843606595349,
+          "high": 1
+        }
+      }
+    ],
+    "rule": "Under each intervention, the hypothesis whose expected band the measured end_fraction satisfies is supported for that regime; a competing hypothesis whose band is violated is weakened. A value outside EVERY predicted band is an anomaly \u2014 neither hypothesis anticipated it; generate a new hypothesis.",
+    "precommitted": true
+  }
+}

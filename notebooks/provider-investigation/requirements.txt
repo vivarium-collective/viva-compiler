@@ -1,0 +1,17 @@
+# Verified pilot commits; install together into one fresh Python 3.12 environment.
+bigraph-schema @ git+https://github.com/vivarium-collective/bigraph-schema.git@175dda94e5e40704c2b24f640d94a3dfb9ff399a
+process-bigraph @ git+https://github.com/vivarium-collective/process-bigraph.git@2fbebf2106aa5bdf5a8960dd82e20b8b5e43b106
+viva-compiler @ git+https://github.com/vivarium-collective/viva-compiler.git@c628f3c59eabba02222e63c5ba1d1c22a26d7906
+viva-tellurium==0.2.4
+viva-copasi==0.3.0
+viva-engine-core==0.2.0
+viva-discovery-engine==0.9.10
+viva-emitters==0.4.8
+tellurium==2.2.13.1
+libroadrunner==2.12.0
+python-copasi==4.49.313
+copasi-basico==0.93
+numpy==2.3.5
+matplotlib==3.10.8
+nbformat==5.11.1
+jupyter
