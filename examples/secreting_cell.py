@@ -1,18 +1,22 @@
-"""End-to-end PBML example: a declarative model TEXT that compiles AND runs.
+"""End-to-end PBML example: a declarative model FILE that compiles AND runs.
 
     python examples/secreting_cell.py
 
-A cell secretes into a field store. The PBML document names *what* to run (``kind`` /
-``handler``) and *how it is wired*; ``load_model`` lowers it to the native BuildRequest,
-``build`` binds the draft to the real process and audits it, and the resolved native graph
-runs as an ordinary process-bigraph Composite — the field accumulates over time.
+The model itself is text — ``examples/secreting_cell.pbml.json`` — not Python. This script
+only *loads* it: a cell secretes into a field store. The PBML document names *what* to run
+(``kind`` / ``handler``) and *how it is wired*; ``load_model`` lowers it to the native
+BuildRequest, ``build`` binds the draft to the real process and audits it, and the resolved
+native graph runs as an ordinary process-bigraph Composite — the field accumulates over time.
 """
 import json
 import warnings
+from pathlib import Path
 
 from process_bigraph import Composite, DraftProcess, Process, allocate_core, draft_process
 
 from viva_compiler import build, load_model
+
+PBML_FILE = Path(__file__).with_name("secreting_cell.pbml.json")
 
 
 # A real process: adds `rate * interval` to whatever store its output is wired to.
@@ -36,26 +40,17 @@ with warnings.catch_warnings():
         pass
 
 
-# The PBML model document — the declarative source a user writes.
-PBML = {
-    "pbml_model": "0.1",
-    "name": "secreting-cell",
-    "stores":    {"field": {"type": "float", "default": 0.0}},
-    "processes": {"cell": {"kind": "Cell", "handler": "Secretor",
-                           "config": {"rate": 2.0}, "interval": 1.0,
-                           "inputs":  {"level": "field"},
-                           "outputs": {"level": "field"}}},
-    "expose":    {"outputs": {"field": "field"}},
-}
-
-
 def main():
     core = allocate_core()
     core.register_link("Cell", Cell)
     core.register_link("Secretor", Secretor)
 
+    # The model is TEXT on disk — read and parse it.
+    pbml = json.loads(PBML_FILE.read_text())
+    print(f"loaded PBML model {pbml['name']!r} from {PBML_FILE.name}\n")
+
     # Lower (front end) + build (bind -> audit -> receipt).
-    loaded = load_model(PBML)
+    loaded = load_model(pbml)
     receipt = build(loaded.request, core)
     print("build status :", receipt.status)
     print("source map   :", receipt.source_map["cell"])
