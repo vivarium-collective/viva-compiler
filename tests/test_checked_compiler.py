@@ -81,3 +81,25 @@ def test_contract_sorted_address_hole(core):
     assert r.realization, r.receipt.findings
     assert r.receipt.trace[-1]["signature"]=="site:cell/p"
     assert build(d,{},core).realization is None
+
+def test_compile_feedback_initial_snapshot(core,tmp_path):
+    from viva_compiler.native import Provider,compile_native
+    class Loop(Process):
+        contract=ProcessContract(face={"inputs":{"x":"overwrite[float]"},"outputs":{"y":"overwrite[float]"}})
+        def inputs(self):return {"x":"overwrite[float]"}
+        def outputs(self):return {"y":"overwrite[float]"}
+        def update(self,state,interval):return {"y":state["x"]}
+    core.register_link("Loop",Loop)
+    # Provider fingerprint needs source file. No native load during compilation.
+    d={"x":{"_type":"overwrite[float]","_default":3.0},
+       "p":{"_type":"process","interval":1.,"address":"local:Loop","inputs":{"x":["x"]},"outputs":{"y":["x"]}}}
+    r=build(d,{},core);assert r.realization,r.receipt.findings
+    lib=tmp_path/"mock.so";lib.touch()
+    p=Provider(str(lib),"",{"x":("f64",())},{"y":("f64",())},.1)
+    plan=compile_native(r.realization,core,{"local:Loop":p},blocks=2,observables={("x",):"x"},snapshots={("x",):"x"})
+    assert plan.wires[0].epoch=="previous" and plan.initials[0].values==(3.0,)
+    assert plan.block_ticks==10 and plan.snapshots[0].label=="x"
+    del d["x"]["_default"]
+    r=build(d,{},core);assert r.realization
+    with pytest.raises(CompileError,match="missing explicit generation-zero"):
+        compile_native(r.realization,core,{"local:Loop":p},blocks=2,observables={})
