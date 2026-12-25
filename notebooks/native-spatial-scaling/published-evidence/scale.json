@@ -1,0 +1,2242 @@
+{
+  "design": {
+    "blocks": 16,
+    "md_steps": 800,
+    "trial_seeds": [
+      201,
+      202,
+      203
+    ],
+    "scope": "same exact native provider libraries; Python uses real Composite with ABI bridge, C++ native host; scalar output per barrier, final full snapshot; warm-up excluded; common compile time separate",
+    "order": "alternating paired trials",
+    "threads": 1
+  },
+  "scales": [
+    {
+      "side": 16,
+      "particles": 256,
+      "grid_cells": 256,
+      "field_values": 768,
+      "replicates": 3,
+      "native_seconds": 0.0762712,
+      "python_seconds": 0.10864563900003077,
+      "median_paired_speedup": 1.3947811267566188,
+      "native_total_seconds": 0.16067787299999736,
+      "python_total_seconds": 0.12870853700002272,
+      "compile_seconds": 0.09503124699995169,
+      "max_relative_mass_error": 2.510069446978615e-15,
+      "max_array_error": 0.0,
+      "conversion": 0.23134524361517492
+    },
+    {
+      "side": 32,
+      "particles": 1024,
+      "grid_cells": 1024,
+      "field_values": 3072,
+      "replicates": 3,
+      "native_seconds": 0.293806,
+      "python_seconds": 0.29968815899997026,
+      "median_paired_speedup": 1.020020554379319,
+      "native_total_seconds": 0.38824197100001356,
+      "python_total_seconds": 0.3266175489999341,
+      "compile_seconds": 0.3385221440000237,
+      "max_relative_mass_error": 3.8616453030440225e-15,
+      "max_array_error": 0.0,
+      "conversion": 0.273361690404788
+    },
+    {
+      "side": 64,
+      "particles": 4096,
+      "grid_cells": 4096,
+      "field_values": 12288,
+      "replicates": 3,
+      "native_seconds": 1.29221,
+      "python_seconds": 1.1916328479999834,
+      "median_paired_speedup": 0.9969211804607431,
+      "native_total_seconds": 1.4870976770000084,
+      "python_total_seconds": 1.4586604250000619,
+      "compile_seconds": 1.8030413230000022,
+      "max_relative_mass_error": 8.881784197001252e-15,
+      "max_array_error": 0.0,
+      "conversion": 0.27391475337631865
+    },
+    {
+      "side": 128,
+      "particles": 16384,
+      "grid_cells": 16384,
+      "field_values": 49152,
+      "replicates": 3,
+      "native_seconds": 4.79659,
+      "python_seconds": 4.681573234000041,
+      "median_paired_speedup": 0.9691857413287401,
+      "native_total_seconds": 5.200555249999979,
+      "python_total_seconds": 4.917606518000014,
+      "compile_seconds": 7.56816553699997,
+      "max_relative_mass_error": 2.992775109859118e-14,
+      "max_array_error": 0.0,
+      "conversion": 0.268185767256123
+    }
+  ],
+  "runs": [
+    {
+      "parameters": {
+        "side": 16,
+        "grid": 16,
+        "seed": 201,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 256,
+      "grid_cells": 256,
+      "field_values": 768,
+      "realization_id": "sha256:fd04dd104631282e140da275dc5f328b094595a6f809c846f3932cb00d277ba6",
+      "order": "native-first",
+      "compile_seconds": 0.09503124699995169,
+      "native_seconds": 0.0778944,
+      "python_seconds": 0.10864563900003077,
+      "speedup": 1.3947811267566188,
+      "native_total_seconds": 0.16067787299999736,
+      "python_total_seconds": 0.12287859999997863,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 5.115907697472721e-13,
+      "relative_mass_error": 1.7377403863698105e-15,
+      "conversion": 0.2671960148356685,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.010780523053139725,
+          "mass_error": 5.115907697472721e-13,
+          "particle_count": 256,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.020080866615813618,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.02866296710447677,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03808503851986872,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.05025298814531764,
+          "mass_error": 3.979039320256561e-13,
+          "particle_count": 256,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06769654802379384,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.08504941483597521,
+          "mass_error": 1.1368683772161603e-13,
+          "particle_count": 256,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.1022019592398588,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.12069905629707019,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 256,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.14159848410133316,
+          "mass_error": 3.979039320256561e-13,
+          "particle_count": 256,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.16335888618621622,
+          "mass_error": 3.410605131648481e-13,
+          "particle_count": 256,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.183100291435972,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20355229271656347,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.223743357718254,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.24755872086006847,
+          "mass_error": 1.1368683772161603e-13,
+          "particle_count": 256,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2671960148356685,
+          "mass_error": 1.1368683772161603e-13,
+          "particle_count": 256,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 16,
+        "grid": 16,
+        "seed": 202,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 256,
+      "grid_cells": 256,
+      "field_values": 768,
+      "realization_id": "sha256:f8725d762e21b81dfc45a8a7e72a94a096e5ca0b60f95f917aa0b528a267b3a4",
+      "order": "python-first",
+      "compile_seconds": 0.32954465900002106,
+      "native_seconds": 0.0762712,
+      "python_seconds": 0.11428096299999879,
+      "speedup": 1.4983501374044041,
+      "native_total_seconds": 0.162003894999998,
+      "python_total_seconds": 0.12870853700002272,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 7.389644451905042e-13,
+      "relative_mass_error": 2.510069446978615e-15,
+      "conversion": 0.23032205955712973,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.010148594173527594,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.018878118352839493,
+          "mass_error": 3.410605131648481e-13,
+          "particle_count": 256,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.026698229001397837,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03427507687799203,
+          "mass_error": 2.8421709430404007e-13,
+          "particle_count": 256,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.04370977954464908,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.054942244175209966,
+          "mass_error": 1.7053025658242404e-13,
+          "particle_count": 256,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07000747407165411,
+          "mass_error": 1.7053025658242404e-13,
+          "particle_count": 256,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.08936206329759624,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.10769908028824277,
+          "mass_error": 1.1368683772161603e-13,
+          "particle_count": 256,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.12539473695143047,
+          "mass_error": 7.389644451905042e-13,
+          "particle_count": 256,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.14150250659176003,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 256,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.15882012806429394,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.17584427236351474,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.1947300221823582,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 256,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.2115218213945867,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.23032205955712973,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 16,
+        "grid": 16,
+        "seed": 203,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 256,
+      "grid_cells": 256,
+      "field_values": 768,
+      "realization_id": "sha256:a9802e53bf3b6be3627a756ac991a3ee8baabf8ae71ab805bcdd16a5fd505091",
+      "order": "native-first",
+      "compile_seconds": 0.08404826499997853,
+      "native_seconds": 0.0754,
+      "python_seconds": 0.09865175400000226,
+      "speedup": 1.308378700265282,
+      "native_total_seconds": 0.1586816889999909,
+      "python_total_seconds": 0.13193938500000968,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 6.252776074688882e-13,
+      "relative_mass_error": 2.123904916674213e-15,
+      "conversion": 0.23134524361517492,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011862623216168471,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.021988039132311628,
+          "mass_error": 3.410605131648481e-13,
+          "particle_count": 256,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.030926637744867796,
+          "mass_error": 2.8421709430404007e-13,
+          "particle_count": 256,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03953797308340027,
+          "mass_error": 2.8421709430404007e-13,
+          "particle_count": 256,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.05158554563143517,
+          "mass_error": 3.979039320256561e-13,
+          "particle_count": 256,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06447770203262675,
+          "mass_error": 3.410605131648481e-13,
+          "particle_count": 256,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07851953846770846,
+          "mass_error": 1.7053025658242404e-13,
+          "particle_count": 256,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09229934842347219,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.10594950463336224,
+          "mass_error": 3.979039320256561e-13,
+          "particle_count": 256,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.12183369373121969,
+          "mass_error": 6.252776074688882e-13,
+          "particle_count": 256,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.13904201232088076,
+          "mass_error": 5.684341886080802e-14,
+          "particle_count": 256,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.15512886964210798,
+          "mass_error": 6.252776074688882e-13,
+          "particle_count": 256,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.17542514725216504,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.19257637758272403,
+          "mass_error": 0.0,
+          "particle_count": 256,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.21173277903777268,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.23134524361517492,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 256,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 32,
+        "grid": 32,
+        "seed": 201,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 1024,
+      "grid_cells": 1024,
+      "field_values": 3072,
+      "realization_id": "sha256:d7315a557f44d5f09259dd4a634337051d03a3a4a37729284ced3f60c298803c",
+      "order": "native-first",
+      "compile_seconds": 0.3385221440000237,
+      "native_seconds": 0.287745,
+      "python_seconds": 0.295661468999981,
+      "speedup": 1.0275120992544824,
+      "native_total_seconds": 0.3880681190000246,
+      "python_total_seconds": 0.3255815549999852,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 4.092726157978177e-12,
+      "relative_mass_error": 3.47548077273962e-15,
+      "conversion": 0.2931192293938693,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.012172003114918208,
+          "mass_error": 6.821210263296962e-13,
+          "particle_count": 1024,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.022595144875320897,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 1024,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.0318782874512814,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.04241209954492276,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.055676016945865575,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.07230863755553421,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.09087875100841455,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.11117887249065034,
+          "mass_error": 4.092726157978177e-12,
+          "particle_count": 1024,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.1332977073957777,
+          "mass_error": 1.5916157281026244e-12,
+          "particle_count": 1024,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.15471333661048683,
+          "mass_error": 0.0,
+          "particle_count": 1024,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.1775294627243186,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.2008614999992278,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.22419456128345086,
+          "mass_error": 1.5916157281026244e-12,
+          "particle_count": 1024,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.24648638627571132,
+          "mass_error": 6.821210263296962e-13,
+          "particle_count": 1024,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.2691683606317673,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2931192293938693,
+          "mass_error": 2.2737367544323206e-12,
+          "particle_count": 1024,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 32,
+        "grid": 32,
+        "seed": 202,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 1024,
+      "grid_cells": 1024,
+      "field_values": 3072,
+      "realization_id": "sha256:87eb3973a8ba3dc59a6d65da13d9b8e30d64f1c617d8f172f5711fd8b1296b00",
+      "order": "python-first",
+      "compile_seconds": 0.3346992370000521,
+      "native_seconds": 0.295159,
+      "python_seconds": 0.3001500709999618,
+      "speedup": 1.0169097706658508,
+      "native_total_seconds": 0.38824197100001356,
+      "python_total_seconds": 0.3304227599999763,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 4.547473508864641e-12,
+      "relative_mass_error": 3.8616453030440225e-15,
+      "conversion": 0.2650488970386026,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.010832232337528454,
+          "mass_error": 4.320099833421409e-12,
+          "particle_count": 1024,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.020133254944577413,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.028453366812544567,
+          "mass_error": 2.9558577807620168e-12,
+          "particle_count": 1024,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03653696234051373,
+          "mass_error": 2.0463630789890885e-12,
+          "particle_count": 1024,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.04654981323681727,
+          "mass_error": 4.547473508864641e-12,
+          "particle_count": 1024,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.058755884284445836,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07381479417931998,
+          "mass_error": 1.5916157281026244e-12,
+          "particle_count": 1024,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09172053761458906,
+          "mass_error": 0.0,
+          "particle_count": 1024,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.11092565565991898,
+          "mass_error": 6.821210263296962e-13,
+          "particle_count": 1024,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.13162991494545606,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.15275221317716067,
+          "mass_error": 4.092726157978177e-12,
+          "particle_count": 1024,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.17436100862236306,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.1967321291753512,
+          "mass_error": 2.2737367544323206e-13,
+          "particle_count": 1024,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.21952293594817915,
+          "mass_error": 2.9558577807620168e-12,
+          "particle_count": 1024,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.24286801008615908,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2650488970386026,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 32,
+        "grid": 32,
+        "seed": 203,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 1024,
+      "grid_cells": 1024,
+      "field_values": 3072,
+      "realization_id": "sha256:d8d5691da6783d87bc3f367a55d0924976c146ebcfd60f3312f1568934e27a87",
+      "order": "native-first",
+      "compile_seconds": 0.6075573549999831,
+      "native_seconds": 0.293806,
+      "python_seconds": 0.29968815899997026,
+      "speedup": 1.020020554379319,
+      "native_total_seconds": 0.3890866599999754,
+      "python_total_seconds": 0.3266175489999341,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 4.547473508864641e-12,
+      "relative_mass_error": 3.8616453030440225e-15,
+      "conversion": 0.273361690404788,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.01170969177296414,
+          "mass_error": 1.5916157281026244e-12,
+          "particle_count": 1024,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.02173342004842726,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.030776352429573158,
+          "mass_error": 2.7284841053187847e-12,
+          "particle_count": 1024,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.04018558120657085,
+          "mass_error": 2.2737367544323206e-12,
+          "particle_count": 1024,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.05099534740930067,
+          "mass_error": 4.547473508864641e-12,
+          "particle_count": 1024,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06596255822368294,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.08172669770854028,
+          "mass_error": 2.9558577807620168e-12,
+          "particle_count": 1024,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.10062439380503328,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.12058479619094468,
+          "mass_error": 1.8189894035458565e-12,
+          "particle_count": 1024,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.14201145785185726,
+          "mass_error": 9.094947017729282e-13,
+          "particle_count": 1024,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.16406762575920003,
+          "mass_error": 4.547473508864641e-13,
+          "particle_count": 1024,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.18647876654449105,
+          "mass_error": 2.2737367544323206e-12,
+          "particle_count": 1024,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20704571723063211,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.22952743858101998,
+          "mass_error": 1.1368683772161603e-12,
+          "particle_count": 1024,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.25140134816532334,
+          "mass_error": 2.7284841053187847e-12,
+          "particle_count": 1024,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.273361690404788,
+          "mass_error": 1.3642420526593924e-12,
+          "particle_count": 1024,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 64,
+        "grid": 64,
+        "seed": 201,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 4096,
+      "grid_cells": 4096,
+      "field_values": 12288,
+      "realization_id": "sha256:df6133c888bb8d863ab7e124464c37901536041e0b7bda0897886bfdc5ce88fd",
+      "order": "native-first",
+      "compile_seconds": 1.635365671000045,
+      "native_seconds": 1.29221,
+      "python_seconds": 1.1195235190000403,
+      "speedup": 0.8663634540825719,
+      "native_total_seconds": 1.4870976770000084,
+      "python_total_seconds": 1.4586604250000619,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 4.18367562815547e-11,
+      "relative_mass_error": 8.881784197001252e-15,
+      "conversion": 0.28316801129157576,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011588326747663271,
+          "mass_error": 3.637978807091713e-11,
+          "particle_count": 4096,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.02154433023485505,
+          "mass_error": 3.54702933691442e-11,
+          "particle_count": 4096,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.03052547049868845,
+          "mass_error": 3.637978807091713e-12,
+          "particle_count": 4096,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03975712415373885,
+          "mass_error": 1.000444171950221e-11,
+          "particle_count": 4096,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.05160990426493252,
+          "mass_error": 2.091837814077735e-11,
+          "particle_count": 4096,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06605158108358657,
+          "mass_error": 4.18367562815547e-11,
+          "particle_count": 4096,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.08274912019988381,
+          "mass_error": 2.637534635141492e-11,
+          "particle_count": 4096,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.10073431730125017,
+          "mass_error": 9.094947017729282e-12,
+          "particle_count": 4096,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.1208925141980355,
+          "mass_error": 1.6370904631912708e-11,
+          "particle_count": 4096,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.1429418535712956,
+          "mass_error": 9.094947017729282e-12,
+          "particle_count": 4096,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.16567154220197858,
+          "mass_error": 7.275957614183426e-12,
+          "particle_count": 4096,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.18867080993788646,
+          "mass_error": 7.275957614183426e-12,
+          "particle_count": 4096,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.21192136377628804,
+          "mass_error": 3.637978807091713e-12,
+          "particle_count": 4096,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.23594885253811726,
+          "mass_error": 1.000444171950221e-11,
+          "particle_count": 4096,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.2595467254824514,
+          "mass_error": 2.091837814077735e-11,
+          "particle_count": 4096,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.28316801129157576,
+          "mass_error": 5.4569682106375694e-12,
+          "particle_count": 4096,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 64,
+        "grid": 64,
+        "seed": 202,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 4096,
+      "grid_cells": 4096,
+      "field_values": 12288,
+      "realization_id": "sha256:7cff435d40cff5e7d0ee70f64b128a9f0e39852753f8d5f6bc116341bca84318",
+      "order": "python-first",
+      "compile_seconds": 1.8030413230000022,
+      "native_seconds": 1.39166,
+      "python_seconds": 1.3873753299999976,
+      "speedup": 0.9969211804607431,
+      "native_total_seconds": 1.5808598250000045,
+      "python_total_seconds": 1.4700931250000053,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 3.9108272176235914e-11,
+      "relative_mass_error": 8.30253740154465e-15,
+      "conversion": 0.2673639142503982,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.010926051834416875,
+          "mass_error": 6.366462912410498e-12,
+          "particle_count": 4096,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.020314058731971018,
+          "mass_error": 1.9099388737231493e-11,
+          "particle_count": 4096,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.028828563235793477,
+          "mass_error": 1.8189894035458565e-12,
+          "particle_count": 4096,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03758279274914925,
+          "mass_error": 1.3642420526593924e-11,
+          "particle_count": 4096,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.04851844213382237,
+          "mass_error": 2.091837814077735e-11,
+          "particle_count": 4096,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.062054747051392585,
+          "mass_error": 8.185452315956354e-12,
+          "particle_count": 4096,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07871324761553827,
+          "mass_error": 3.2741809263825417e-11,
+          "particle_count": 4096,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09691616179761864,
+          "mass_error": 0.0,
+          "particle_count": 4096,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.11573956666559986,
+          "mass_error": 6.366462912410498e-12,
+          "particle_count": 4096,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.1363497436881245,
+          "mass_error": 2.1827872842550278e-11,
+          "particle_count": 4096,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.15736959367815606,
+          "mass_error": 8.185452315956354e-12,
+          "particle_count": 4096,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.17978991487174642,
+          "mass_error": 1.000444171950221e-11,
+          "particle_count": 4096,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20200482024605027,
+          "mass_error": 5.4569682106375694e-12,
+          "particle_count": 4096,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.2238456979510254,
+          "mass_error": 1.2732925824820995e-11,
+          "particle_count": 4096,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.2454921511280751,
+          "mass_error": 1.8189894035458565e-12,
+          "particle_count": 4096,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2673639142503982,
+          "mass_error": 3.9108272176235914e-11,
+          "particle_count": 4096,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 64,
+        "grid": 64,
+        "seed": 203,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 4096,
+      "grid_cells": 4096,
+      "field_values": 12288,
+      "realization_id": "sha256:b153a7016106c3a2cc2a2789a42a2df6d6d2b20a7e94cc651931f16ac84999b6",
+      "order": "native-first",
+      "compile_seconds": 2.163906892,
+      "native_seconds": 1.14814,
+      "python_seconds": 1.1916328479999834,
+      "speedup": 1.0378811364467604,
+      "native_total_seconds": 1.310354010000026,
+      "python_total_seconds": 1.254774915999974,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 3.637978807091713e-11,
+      "relative_mass_error": 7.723290606088047e-15,
+      "conversion": 0.27391475337631865,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011268009287462624,
+          "mass_error": 5.4569682106375694e-12,
+          "particle_count": 4096,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.02094994245387463,
+          "mass_error": 2.546585164964199e-11,
+          "particle_count": 4096,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.029731843596627817,
+          "mass_error": 3.637978807091713e-11,
+          "particle_count": 4096,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03878031099786314,
+          "mass_error": 9.094947017729282e-13,
+          "particle_count": 4096,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.050136482041434394,
+          "mass_error": 4.547473508864641e-12,
+          "particle_count": 4096,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06431528792780798,
+          "mass_error": 2.2737367544323206e-11,
+          "particle_count": 4096,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.08130516942738643,
+          "mass_error": 2.7284841053187847e-11,
+          "particle_count": 4096,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.0995322103558527,
+          "mass_error": 2.2737367544323206e-11,
+          "particle_count": 4096,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.11877319111106004,
+          "mass_error": 0.0,
+          "particle_count": 4096,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.14023702586675202,
+          "mass_error": 2.091837814077735e-11,
+          "particle_count": 4096,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.1615070192077108,
+          "mass_error": 5.4569682106375694e-12,
+          "particle_count": 4096,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.18306714478270783,
+          "mass_error": 1.0913936421275139e-11,
+          "particle_count": 4096,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20557867023968468,
+          "mass_error": 8.185452315956354e-12,
+          "particle_count": 4096,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.22818674555066018,
+          "mass_error": 6.366462912410498e-12,
+          "particle_count": 4096,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.25130585423422064,
+          "mass_error": 1.000444171950221e-11,
+          "particle_count": 4096,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.27391475337631865,
+          "mass_error": 7.275957614183426e-12,
+          "particle_count": 4096,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 128,
+        "grid": 128,
+        "seed": 201,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 16384,
+      "grid_cells": 16384,
+      "field_values": 49152,
+      "realization_id": "sha256:983605d73e2b1174ffda2689ed41c5802dc39b543dd2db56153b5d8e982ff2ba",
+      "order": "native-first",
+      "compile_seconds": 7.56816553699997,
+      "native_seconds": 4.15908,
+      "python_seconds": 4.688816144999976,
+      "speedup": 1.1273685875241581,
+      "native_total_seconds": 4.481414393000023,
+      "python_total_seconds": 4.917606518000014,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 3.4924596548080444e-10,
+      "relative_mass_error": 1.853589745461131e-14,
+      "conversion": 0.268185767256123,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011062562026286471,
+          "mass_error": 2.1827872842550278e-10,
+          "particle_count": 16384,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.020575007340722415,
+          "mass_error": 1.2005330063402653e-10,
+          "particle_count": 16384,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.02914452613905295,
+          "mass_error": 3.637978807091713e-12,
+          "particle_count": 16384,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.038120345535266296,
+          "mass_error": 8.36735125631094e-11,
+          "particle_count": 16384,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.049005369657837486,
+          "mass_error": 1.2369127944111824e-10,
+          "particle_count": 16384,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06255054715385285,
+          "mass_error": 1.5643308870494366e-10,
+          "particle_count": 16384,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07873928595460349,
+          "mass_error": 2.6193447411060333e-10,
+          "particle_count": 16384,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09661355784429916,
+          "mass_error": 1.0550138540565968e-10,
+          "particle_count": 16384,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.11582357304498037,
+          "mass_error": 1.382431946694851e-10,
+          "particle_count": 16384,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.13628925179662707,
+          "mass_error": 9.458744898438454e-11,
+          "particle_count": 16384,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.15757795659297857,
+          "mass_error": 3.4924596548080444e-10,
+          "particle_count": 16384,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.17935702345135507,
+          "mass_error": 9.822542779147625e-11,
+          "particle_count": 16384,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20125749223591008,
+          "mass_error": 3.637978807091713e-12,
+          "particle_count": 16384,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.22336876008971426,
+          "mass_error": 1.5279510989785194e-10,
+          "particle_count": 16384,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.245543760447311,
+          "mass_error": 8.003553375601768e-11,
+          "particle_count": 16384,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.268185767256123,
+          "mass_error": 1.0186340659856796e-10,
+          "particle_count": 16384,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 128,
+        "grid": 128,
+        "seed": 202,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 16384,
+      "grid_cells": 16384,
+      "field_values": 49152,
+      "realization_id": "sha256:f27bc7d949684053828f5f53c94466a03424341e27b5a01ee82b3a272d84fece",
+      "order": "python-first",
+      "compile_seconds": 8.223366917000021,
+      "native_seconds": 4.79659,
+      "python_seconds": 4.648786635000022,
+      "speedup": 0.9691857413287401,
+      "native_total_seconds": 5.200555249999979,
+      "python_total_seconds": 4.878770006000025,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 5.638867150992155e-10,
+      "relative_mass_error": 2.992775109859118e-14,
+      "conversion": 0.2679954017431412,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011335288126230596,
+          "mass_error": 1.5279510989785194e-10,
+          "particle_count": 16384,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.021068534204854543,
+          "mass_error": 1.382431946694851e-10,
+          "particle_count": 16384,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.029827397914222432,
+          "mass_error": 5.638867150992155e-10,
+          "particle_count": 16384,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.0389547530645621,
+          "mass_error": 1.709850039333105e-10,
+          "particle_count": 16384,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.05020470159806182,
+          "mass_error": 2.546585164964199e-10,
+          "particle_count": 16384,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06380712651902132,
+          "mass_error": 7.275957614183426e-12,
+          "particle_count": 16384,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.07997191842953494,
+          "mass_error": 2.9103830456733704e-11,
+          "particle_count": 16384,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09779898603735858,
+          "mass_error": 2.9831426218152046e-10,
+          "particle_count": 16384,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.1171967401593834,
+          "mass_error": 1.2369127944111824e-10,
+          "particle_count": 16384,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.1375924563646318,
+          "mass_error": 1.0913936421275139e-11,
+          "particle_count": 16384,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.15871148101592758,
+          "mass_error": 9.822542779147625e-11,
+          "particle_count": 16384,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.1801522017549416,
+          "mass_error": 1.3096723705530167e-10,
+          "particle_count": 16384,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.2018489097123355,
+          "mass_error": 1.2369127944111824e-10,
+          "particle_count": 16384,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.22393843433015503,
+          "mass_error": 1.8553691916167736e-10,
+          "particle_count": 16384,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.2458922363372545,
+          "mass_error": 7.275957614183426e-11,
+          "particle_count": 16384,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2679954017431412,
+          "mass_error": 8.36735125631094e-11,
+          "particle_count": 16384,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "side": 128,
+        "grid": 128,
+        "seed": 203,
+        "blocks": 16,
+        "gain": 3.0,
+        "diffusion": 0.08,
+        "rate1": 0.3,
+        "rate2": 0.38,
+        "block": 50
+      },
+      "particles": 16384,
+      "grid_cells": 16384,
+      "field_values": 49152,
+      "realization_id": "sha256:b39da4f172e33a3d7e68dfbfbb2acb5fa13ec86fb45464d6ff8247226e973b7a",
+      "order": "native-first",
+      "compile_seconds": 7.253315065999971,
+      "native_seconds": 5.04513,
+      "python_seconds": 4.681573234000041,
+      "speedup": 0.9279390687653323,
+      "native_total_seconds": 5.409230778999984,
+      "python_total_seconds": 4.928233782999996,
+      "max_array_error": {
+        "fields": 0.0,
+        "positions": 0.0,
+        "types": 0.0,
+        "occupancy": 0.0,
+        "control": 0.0
+      },
+      "max_mass_error": 3.4560798667371273e-10,
+      "relative_mass_error": 1.834281518945911e-14,
+      "conversion": 0.2695474365485834,
+      "trajectory": [
+        {
+          "ticks": 50,
+          "conversion": 0.011492556949418094,
+          "mass_error": 3.4560798667371273e-10,
+          "particle_count": 16384,
+          "md_tick": 50,
+          "reaction_tick": 50,
+          "diff_tick": 50
+        },
+        {
+          "ticks": 100,
+          "conversion": 0.021360939234741333,
+          "mass_error": 1.382431946694851e-10,
+          "particle_count": 16384,
+          "md_tick": 100,
+          "reaction_tick": 100,
+          "diff_tick": 100
+        },
+        {
+          "ticks": 150,
+          "conversion": 0.03028281591767233,
+          "mass_error": 2.9103830456733704e-11,
+          "particle_count": 16384,
+          "md_tick": 150,
+          "reaction_tick": 150,
+          "diff_tick": 150
+        },
+        {
+          "ticks": 200,
+          "conversion": 0.03958380887551229,
+          "mass_error": 7.639755494892597e-11,
+          "particle_count": 16384,
+          "md_tick": 200,
+          "reaction_tick": 200,
+          "diff_tick": 200
+        },
+        {
+          "ticks": 250,
+          "conversion": 0.050802743811510905,
+          "mass_error": 1.4551915228366852e-11,
+          "particle_count": 16384,
+          "md_tick": 250,
+          "reaction_tick": 250,
+          "diff_tick": 250
+        },
+        {
+          "ticks": 300,
+          "conversion": 0.06462071172495956,
+          "mass_error": 7.275957614183426e-12,
+          "particle_count": 16384,
+          "md_tick": 300,
+          "reaction_tick": 300,
+          "diff_tick": 300
+        },
+        {
+          "ticks": 350,
+          "conversion": 0.08057302600208073,
+          "mass_error": 2.0372681319713593e-10,
+          "particle_count": 16384,
+          "md_tick": 350,
+          "reaction_tick": 350,
+          "diff_tick": 350
+        },
+        {
+          "ticks": 400,
+          "conversion": 0.09858136939323074,
+          "mass_error": 1.382431946694851e-10,
+          "particle_count": 16384,
+          "md_tick": 400,
+          "reaction_tick": 400,
+          "diff_tick": 400
+        },
+        {
+          "ticks": 450,
+          "conversion": 0.11795986386250894,
+          "mass_error": 3.2741809263825417e-11,
+          "particle_count": 16384,
+          "md_tick": 450,
+          "reaction_tick": 450,
+          "diff_tick": 450
+        },
+        {
+          "ticks": 500,
+          "conversion": 0.13826087538795767,
+          "mass_error": 3.128661774098873e-10,
+          "particle_count": 16384,
+          "md_tick": 500,
+          "reaction_tick": 500,
+          "diff_tick": 500
+        },
+        {
+          "ticks": 550,
+          "conversion": 0.15945406025836928,
+          "mass_error": 9.458744898438454e-11,
+          "particle_count": 16384,
+          "md_tick": 550,
+          "reaction_tick": 550,
+          "diff_tick": 550
+        },
+        {
+          "ticks": 600,
+          "conversion": 0.18090324404502053,
+          "mass_error": 5.4569682106375694e-11,
+          "particle_count": 16384,
+          "md_tick": 600,
+          "reaction_tick": 600,
+          "diff_tick": 600
+        },
+        {
+          "ticks": 650,
+          "conversion": 0.20260181356823095,
+          "mass_error": 3.637978807091713e-11,
+          "particle_count": 16384,
+          "md_tick": 650,
+          "reaction_tick": 650,
+          "diff_tick": 650
+        },
+        {
+          "ticks": 700,
+          "conversion": 0.2248157452817658,
+          "mass_error": 2.3646862246096134e-10,
+          "particle_count": 16384,
+          "md_tick": 700,
+          "reaction_tick": 700,
+          "diff_tick": 700
+        },
+        {
+          "ticks": 750,
+          "conversion": 0.24712974316866193,
+          "mass_error": 1.418811734765768e-10,
+          "particle_count": 16384,
+          "md_tick": 750,
+          "reaction_tick": 750,
+          "diff_tick": 750
+        },
+        {
+          "ticks": 800,
+          "conversion": 0.2695474365485834,
+          "mass_error": 8.003553375601768e-11,
+          "particle_count": 16384,
+          "md_tick": 800,
+          "reaction_tick": 800,
+          "diff_tick": 800
+        }
+      ]
+    }
+  ]
+}
