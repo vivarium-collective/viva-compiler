@@ -1,0 +1,10 @@
+{
+  "reader_columns": [
+    "generation",
+    "time",
+    "abs_time",
+    "value"
+  ],
+  "metric": 0.5,
+  "realization_id": "sha256:9fb302ffb8e8fac1e7c36b0bc37df5dcabe18591c91a6ead1f7a8150d852e7cd"
+}

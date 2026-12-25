@@ -1,0 +1,44 @@
+{
+  "status": "realized",
+  "source_digest": "sha256:db1a4b93db805f9f71730683e967ccedc06735ed36497675056a25efec0857b5",
+  "trace": [
+    {
+      "operation": "rewrite",
+      "rule": "fuse compatible molecular motion and contact reaction into resident LAMMPS",
+      "path": [
+        "world"
+      ],
+      "key_map": {
+        "mechanics": "mechanics",
+        "reactions": "reactions"
+      },
+      "before": "sha256:db1a4b93db805f9f71730683e967ccedc06735ed36497675056a25efec0857b5",
+      "after": "sha256:42847648837cdad9c0f484e0f7c3692ee2beb7e36d17f5fff781a64a76612e0c"
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "world",
+        "engine"
+      ],
+      "signature": "site:world/engine",
+      "handler": "local:LammpsReactiveMD",
+      "config": {
+        "side": 6,
+        "density": 0.45,
+        "temperature": 0.8,
+        "dt": 0.005,
+        "block": 100,
+        "seed": 137,
+        "capture_radius": 1.35,
+        "create_probability": 0.15,
+        "break_radius": 1.22,
+        "break_probability": 0.25,
+        "mechanism": "reversible",
+        "reaction_stride": 10
+      }
+    }
+  ],
+  "findings": [],
+  "realization_id": "sha256:d7d03845ed470cefed34158922d5b5280c1fd0f8cfd1413de3f079bae25ebfa2"
+}

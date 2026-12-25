@@ -1,0 +1,54 @@
+[
+  {
+    "atoms": 64,
+    "block": 10,
+    "total_steps": 1000,
+    "barriers": 100,
+    "native_seconds": 0.0449465,
+    "direct_python_lammps_seconds": 0.039782315000138624,
+    "python_composite_seconds": 0.1224840109998695,
+    "max_native_direct_error": 0.0,
+    "max_native_pbg_error": 0.0,
+    "native_vs_python_composite": 2.725106760256516,
+    "direct_vs_native": 0.8851037344429182
+  },
+  {
+    "atoms": 64,
+    "block": 100,
+    "total_steps": 1000,
+    "barriers": 10,
+    "native_seconds": 0.0412027,
+    "direct_python_lammps_seconds": 0.03309378199992352,
+    "python_composite_seconds": 0.05044289099987509,
+    "max_native_direct_error": 0.0,
+    "max_native_pbg_error": 0.0,
+    "native_vs_python_composite": 1.2242617838121066,
+    "direct_vs_native": 0.8031944993877469
+  },
+  {
+    "atoms": 216,
+    "block": 100,
+    "total_steps": 1000,
+    "barriers": 10,
+    "native_seconds": 0.10127,
+    "direct_python_lammps_seconds": 0.12114758300003814,
+    "python_composite_seconds": 0.11124208199998975,
+    "max_native_direct_error": 0.0,
+    "max_native_pbg_error": 0.0,
+    "native_vs_python_composite": 1.0984702478521748,
+    "direct_vs_native": 1.1962830354501643
+  },
+  {
+    "atoms": 1000,
+    "block": 100,
+    "total_steps": 1000,
+    "barriers": 10,
+    "native_seconds": 0.602862,
+    "direct_python_lammps_seconds": 0.5215196619997187,
+    "python_composite_seconds": 0.5587339879998581,
+    "max_native_direct_error": 0.0,
+    "max_native_pbg_error": 0.0,
+    "native_vs_python_composite": 0.9268024655723168,
+    "direct_vs_native": 0.8650730382736326
+  }
+]

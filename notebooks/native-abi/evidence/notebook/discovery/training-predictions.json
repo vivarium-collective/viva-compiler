@@ -1,0 +1,128 @@
+[
+  {
+    "mechanism": "reversible",
+    "temperature": 0.4,
+    "seed": 101,
+    "metric": 0.4875,
+    "realization_id": "sha256:a5e68b9050c548e6de481a3b1f1e7ec12f935698dd763fb524efa1e759313b5c"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 0.4,
+    "seed": 102,
+    "metric": 0.51875,
+    "realization_id": "sha256:88a7f16216d505c4889c439fa467bdcd3c40a6de85d1074f7f72ee9662d20bba"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 0.4,
+    "seed": 103,
+    "metric": 0.53125,
+    "realization_id": "sha256:09f8e485ad0731f3a4afa072b4655f9f5e41fb0dcd4c7473e1e500eb842bc803"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.4,
+    "seed": 101,
+    "metric": 0.90625,
+    "realization_id": "sha256:fab5f4770a89aeb518c6ed02eec4de0aff9cd71ae95a0dcbc1fdb75ce6a1097a"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.4,
+    "seed": 102,
+    "metric": 0.90625,
+    "realization_id": "sha256:80c24b84d403e0fbb5d75ddf112c2cedf76e64b10c2ed6c006488109636631dd"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.4,
+    "seed": 103,
+    "metric": 0.925,
+    "realization_id": "sha256:693e3408a559e1cbec283cc89c43932e42e27b8e56ede4586f4ba9e4bd07077e"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 0.8,
+    "seed": 101,
+    "metric": 0.43125,
+    "realization_id": "sha256:309af6804f798bb28f18f7dc9dd5ec69414332fe6a97ec7ac34be7c938750bf3"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 0.8,
+    "seed": 102,
+    "metric": 0.49375,
+    "realization_id": "sha256:99d3fa72dd4365754cc74717bdff2e0708fe8889c3feaf918ca749db1a2e077d"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 0.8,
+    "seed": 103,
+    "metric": 0.5625,
+    "realization_id": "sha256:53d6edde84dd00d421e8433bd8a36ac2bcd1da4302715249bf7a9e3080a36491"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.8,
+    "seed": 101,
+    "metric": 0.96875,
+    "realization_id": "sha256:306b7b5289d8e67606ec204cbdec2fe3dda5057d3d315c21a1a7cd8f954d6766"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.8,
+    "seed": 102,
+    "metric": 0.90625,
+    "realization_id": "sha256:858c5a62d1231351bff40bd5331fa868aca45ebc21f84a5405b1dbfc127791fd"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 0.8,
+    "seed": 103,
+    "metric": 0.9125,
+    "realization_id": "sha256:fa7f03409ff74be098445e950a870b58f4021bc55c595bde0317765c89c835d5"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 1.4,
+    "seed": 101,
+    "metric": 0.4125,
+    "realization_id": "sha256:fe2a5d8b054fd13c665fffd9065e2b74c68cf32de242b0e0e3ecf04af7b7a720"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 1.4,
+    "seed": 102,
+    "metric": 0.3625,
+    "realization_id": "sha256:22eeb982eece3d7e261b164e3c8ba1cd56af82391382eca3b837f111f77b0f63"
+  },
+  {
+    "mechanism": "reversible",
+    "temperature": 1.4,
+    "seed": 103,
+    "metric": 0.48125,
+    "realization_id": "sha256:54d803139f187280e4a32aae8f1cf8abefd139e5edb0ee33e6196ce9028943c0"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 1.4,
+    "seed": 101,
+    "metric": 0.96875,
+    "realization_id": "sha256:f316c512b285b9b0823e84b5d22bc9cec3d37652289c1b08522821e4c5fd14cf"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 1.4,
+    "seed": 102,
+    "metric": 0.96875,
+    "realization_id": "sha256:1e88651b984742f7ffbe9738ccbf53b47e8c21731079f2a08153f1904f5bd79c"
+  },
+  {
+    "mechanism": "irreversible",
+    "temperature": 1.4,
+    "seed": 103,
+    "metric": 0.96875,
+    "realization_id": "sha256:f2d20e87b55b369fa3f8ea5a9e7e1feccaae09e308193e407a31d9a1b2872cc8"
+  }
+]
