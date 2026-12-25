@@ -25,12 +25,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
 
-      # No uv.lock is committed, so resolve against the current released
-      # bigraph-schema / process-bigraph rather than a frozen lock.
-      - name: Create venv and install
-        run: |
-          uv venv
-          uv pip install -e ".[dev]"
-
+      # No uv.lock is committed, so uv resolves against the current released
+      # bigraph-schema / process-bigraph each run rather than a frozen lock.
+      # `uv run` manages the environment idempotently (a stray .venv from the
+      # setup step no longer aborts the job, as a bare `uv venv` did).
       - name: Run pytest
-        run: uv run pytest
+        run: uv run --extra dev pytest
