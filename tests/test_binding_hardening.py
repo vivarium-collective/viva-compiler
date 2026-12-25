@@ -182,6 +182,26 @@ def test_override_into_missing_nested_segment_is_rejected(core):
                           {"Widget": {"handler": "Doubler", "init": {"outer.inner": 3.0}}}, core)
 
 
+def test_override_onto_branch_store_is_rejected(core):
+    # A branch store (a dict of sub-stores, no _type) is a dict, but it is NOT a leaf —
+    # injecting a _default into it would be the fail-open this validation closes.
+    sem = {
+        "outer": {"inner": {"_type": "float", "_default": 0.0}},
+        "y": {"_type": "float", "_default": 0.0},
+        "widget": {"_type": "process", "address": "local:Widget", "config": {}, "interval": 1.0,
+                   "inputs": {"x": ["outer", "inner"]}, "outputs": {"y": ["y"]}},
+    }
+    with pytest.raises(CompileError, match="store leaf"):
+        compile_composite(sem, {"Widget": {"handler": "Doubler", "init": {"outer": 5.0}}}, core)
+
+
+def test_override_onto_process_node_is_rejected(core):
+    # The process node itself is a dict too; an override must not silently land on it.
+    with pytest.raises(CompileError, match="store leaf"):
+        compile_composite(_widget_composite(),
+                          {"Widget": {"handler": "Doubler", "init": {"widget": 5.0}}}, core)
+
+
 # ── config-dependent contracts ────────────────────────────────────────────────
 
 def test_config_dependent_contract_handler_binds(core):

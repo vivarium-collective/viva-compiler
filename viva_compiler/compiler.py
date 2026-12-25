@@ -74,12 +74,17 @@ def _ports(cls, kind: str) -> dict:
         raise IntrospectionError(
             f"{getattr(cls, '__name__', cls)!r} has no callable '{kind}' port method")
     errors = []
-    for receiver in (cls, _throwaway(cls)):
-        if receiver is _MISSING:
-            continue
+    # Try the class-level call first; only build a throwaway instance if it fails, so a
+    # class with a side-effecting / expensive __new__ is not constructed on every call.
+    try:
+        return dict(fn(cls))
+    except Exception as exc:  # noqa: BLE001 - recorded; re-raised below if all fail
+        errors.append(exc)
+    receiver = _throwaway(cls)
+    if receiver is not _MISSING:
         try:
             return dict(fn(receiver))
-        except Exception as exc:  # noqa: BLE001 - recorded; re-raised below if all fail
+        except Exception as exc:  # noqa: BLE001
             errors.append(exc)
     raise IntrospectionError(
         f"could not introspect '{kind}' ports of {getattr(cls, '__name__', cls)!r}: "
@@ -243,7 +248,10 @@ def _compile_node(node, handler_env, core, refine_ports_by_draft, type_compatibl
     if draft is None or draft not in handler_env:
         # Strict required-handler resolution: a draft process left unbound is a hard
         # error (it has no dynamics and would silently survive into the executable),
-        # whereas an already-executable node is legitimately left untouched.
+        # whereas an already-executable node is legitimately left untouched. This fires
+        # for a node that resolves to a registered DraftProcess; a `local:` address that
+        # resolves to nothing (or a non-`local:` draft) is left for Composite build to
+        # reject on the unresolvable address, rather than guessed at here.
         if _is_draft(draft, core):
             raise CompileError(
                 f"draft process '{draft}' has no handler in the environment "
@@ -342,10 +350,14 @@ def _set_leaf(state, path, patch, path_str=None) -> None:
                 f"'{key}' (strict override-path validation)")
         node = nxt
     leaf = node.get(path[-1]) if isinstance(node, dict) else None
-    if not isinstance(leaf, dict):
+    # A store leaf is a TYPED store (has ``_type``) that is not a process edge. A branch
+    # store (a dict of sub-stores, no ``_type``) and a process node are also dicts, so an
+    # ``isinstance(dict)`` check alone would inject a spurious ``_default`` into them —
+    # exactly the fail-open this validation closes.
+    if not (isinstance(leaf, dict) and "_type" in leaf and leaf.get("_type") != "process"):
         raise CompileError(
             f"override path '{path_str}' does not resolve to a store leaf "
-            f"(strict override-path validation)")
+            f"(a typed, non-process store); strict override-path validation")
     leaf.update(patch)
 
 
