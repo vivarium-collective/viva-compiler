@@ -1,0 +1,101 @@
+{
+  "request": {
+    "question_id": "q-catalyst-feedback",
+    "required_mechanisms": [
+      "molecular_dynamics",
+      "mass_action",
+      "diffusion",
+      "feedback_coupling"
+    ],
+    "required_observables": [
+      "conversion",
+      "positions",
+      "A",
+      "B",
+      "occupancy"
+    ],
+    "candidate_formalisms": [
+      "MD",
+      "ODE",
+      "PDE finite difference"
+    ],
+    "acquisition_policy": [
+      "reuse",
+      "wrap",
+      "build"
+    ],
+    "validation": [
+      "clock synchronization",
+      "mass conservation",
+      "negative control",
+      "native provider parity",
+      "held-out seeds"
+    ],
+    "alternatives_required": 2
+  },
+  "routes": {
+    "molecular_dynamics": {
+      "route": "wrap",
+      "component": "pbg_lammps.model.LammpsModelProcess",
+      "acquire": null,
+      "rationale": "partial match (viva-lammps); wrap behind a shared observables/ports contract"
+    },
+    "mass_action": {
+      "route": "wrap",
+      "component": "viva_tellurium.TelluriumProcess",
+      "acquire": null,
+      "rationale": "partial match (viva-tellurium); wrap behind a shared observables/ports contract"
+    },
+    "diffusion": {
+      "route": "wrap",
+      "component": "spatio_flux.processes.diffusion_advection.DiffusionAdvection",
+      "acquire": null,
+      "rationale": "partial match (spatio-flux); wrap behind a shared observables/ports contract"
+    },
+    "feedback_coupling": {
+      "route": "wrap",
+      "component": "model.FieldChemistry",
+      "acquire": null,
+      "rationale": "partial match (local-feedback); wrap behind a shared observables/ports contract"
+    }
+  },
+  "model_versions": {
+    "hp:56054789352d": {
+      "id": "mv:0cd75dc3f63fc8a9",
+      "composite": "spatial-catalyst",
+      "params": {
+        "feedback": 4.0,
+        "diffusion": 0.06,
+        "contrast": 0.85,
+        "grid": 6,
+        "particles": 64,
+        "intervention": "contrast",
+        "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored",
+        "question": "q-catalyst-feedback"
+      }
+    },
+    "hp:3d66642ae8e4": {
+      "id": "mv:f2cc36bdf3938fd2",
+      "composite": "spatial-catalyst",
+      "params": {
+        "feedback": 0.0,
+        "diffusion": 0.06,
+        "contrast": 0.85,
+        "grid": 6,
+        "particles": 64,
+        "intervention": "contrast",
+        "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+      },
+      "parent_ids": [],
+      "origin": {
+        "kind": "authored",
+        "question": "q-catalyst-feedback"
+      }
+    }
+  },
+  "execution_policy": "trusted provider catalog -> checked source -> compiler -> actual Composite; callback below binds each candidate intervention"
+}

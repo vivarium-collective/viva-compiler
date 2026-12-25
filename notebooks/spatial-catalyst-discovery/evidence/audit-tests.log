@@ -1,0 +1,35 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: discovery_engine.card_criteria moved to discovery_engine.reporting.card_criteria (reorg #45); the flat path is a back-compat shim.
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: discovery_engine.card_grade moved to discovery_engine.reporting.card_grade (reorg #45); the flat path is a back-compat shim.
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: discovery_engine.post_sim moved to discovery_engine.integration.post_sim (reorg #45); the flat path is a back-compat shim and may be removed in a future major release.
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: pbg_copasi is renamed to viva_copasi; update your imports (the pbg_copasi alias is removed in a future major release).
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: pbg_tellurium is renamed to viva_tellurium; update your imports (the pbg_tellurium alias is removed in a future major release).
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+tests/test_document_audit.py::test_static_parity_and_no_constructor
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: pbg_emitters is renamed to viva_emitters; update your imports (the pbg_emitters alias is removed in a future major release).
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 7 warnings in 8.85s

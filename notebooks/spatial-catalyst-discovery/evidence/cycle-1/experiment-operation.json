@@ -1,0 +1,131 @@
+{
+  "design": {
+    "id": "design:cycle-1:invented",
+    "study": "cycle-1",
+    "method": "perturbation-search",
+    "invented_regime": {
+      "contrast": 0.9
+    },
+    "score": 0.8863857561959461,
+    "n_candidates": 3,
+    "hypothesis_contrast": [
+      "hp:56054789352d",
+      "hp:3d66642ae8e4"
+    ],
+    "interventions": [
+      {
+        "hypothesis": "hp:56054789352d",
+        "when": {
+          "contrast": 0.9
+        }
+      },
+      {
+        "hypothesis": "hp:3d66642ae8e4",
+        "when": {
+          "contrast": 0.9
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "passive",
+        "role": "matched_baseline"
+      },
+      {
+        "name": "no-reaction",
+        "role": "negative_control"
+      }
+    ],
+    "predictions": [
+      {
+        "hypothesis_id": "hp:56054789352d",
+        "intervention": {
+          "contrast": 0.9
+        },
+        "predicted": {
+          "value": 0.7334716614892981,
+          "uncertainty": 0.007
+        }
+      },
+      {
+        "hypothesis_id": "hp:3d66642ae8e4",
+        "intervention": {
+          "contrast": 0.9
+        },
+        "predicted": {
+          "value": 0.6177446122078806,
+          "uncertainty": 0.007833542957876853
+        }
+      }
+    ],
+    "control_issues": [],
+    "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'contrast': 0.9} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.886)."
+  },
+  "decision_rule": {
+    "observable": "conversion",
+    "arms": [
+      {
+        "hypothesis": "hp:56054789352d",
+        "intervention": {
+          "contrast": 0.9
+        },
+        "supports_if": {
+          "low": 0.7184716614892981,
+          "high": 0.7484716614892981
+        }
+      },
+      {
+        "hypothesis": "hp:3d66642ae8e4",
+        "intervention": {
+          "contrast": 0.9
+        },
+        "supports_if": {
+          "low": 0.6020775262921269,
+          "high": 0.6334116981236343
+        }
+      }
+    ],
+    "rule": "Under each intervention, the hypothesis whose expected band the measured conversion satisfies is supported for that regime; a competing hypothesis whose band is violated is weakened. A value outside EVERY predicted band is an anomaly \u2014 neither hypothesis anticipated it; generate a new hypothesis.",
+    "precommitted": true
+  },
+  "registered_predictions": [
+    {
+      "id": "pred:hp:56054789352d:0",
+      "hypothesis_id": "hp:56054789352d",
+      "intervention": {
+        "contrast": 0.9
+      },
+      "observable": "conversion",
+      "expected": {
+        "low": 0.7184716614892981,
+        "high": 0.7484716614892981
+      },
+      "model_version": "mv:0cd75dc3f63fc8a9",
+      "falsifier": "conversion outside {'low': 0.7184716614892981, 'high': 0.7484716614892981} under {'contrast': 0.9}",
+      "label": "feedback"
+    },
+    {
+      "id": "pred:hp:3d66642ae8e4:0",
+      "hypothesis_id": "hp:3d66642ae8e4",
+      "intervention": {
+        "contrast": 0.9
+      },
+      "observable": "conversion",
+      "expected": {
+        "low": 0.6020775262921269,
+        "high": 0.6334116981236343
+      },
+      "model_version": "mv:f2cc36bdf3938fd2",
+      "falsifier": "conversion outside {'low': 0.6020775262921269, 'high': 0.6334116981236343} under {'contrast': 0.9}",
+      "label": "passive"
+    }
+  ],
+  "replicate_seeds": [
+    601,
+    602,
+    603
+  ],
+  "synthetic_oracle": "feedback arm on independent held-out seeds using existing viva-lammps package provider",
+  "observable": "product fraction B at 4 reduced time units",
+  "prediction_bands": "heuristic +/- max(2 sample SD, .015), not confidence intervals"
+}

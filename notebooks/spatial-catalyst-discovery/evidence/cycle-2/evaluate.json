@@ -1,0 +1,36 @@
+{
+  "synthetic_observations": [
+    0.7063096594820565,
+    0.7016813493787377,
+    0.7066906554018746
+  ],
+  "synthetic_mean": 0.7048938880875563,
+  "heldout_arms": {
+    "feedback": [
+      0.7063096594820565,
+      0.7016813493787377,
+      0.7066906554018746
+    ],
+    "passive": [
+      0.6299849343228634,
+      0.6169429504145626,
+      0.6157989569385859
+    ],
+    "no-reaction": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "verdicts": {
+    "feedback": "provisionally-supported",
+    "passive": "contested"
+  },
+  "feedback_minus_passive": 0.08398494086221897,
+  "emitter_readback": {
+    "rows": 8,
+    "last_conversion": 0.7063096594820565,
+    "realization_id": "sha256:10478e27675967c226b8cbbe8c20faf5f943b118857a2addb1a2f80e5b80c04d"
+  },
+  "scope": "synthetic software validation only"
+}

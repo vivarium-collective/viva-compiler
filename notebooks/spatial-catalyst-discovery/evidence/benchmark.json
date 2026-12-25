@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "seed": 801,
+      "backend": "abi",
+      "order": 0,
+      "execution_seconds": 0.09926771600004258,
+      "total_seconds": 0.3082502529999829,
+      "conversion": 0.7088794266593712
+    },
+    {
+      "seed": 801,
+      "backend": "package",
+      "order": 0,
+      "execution_seconds": 0.09960667600000761,
+      "total_seconds": 0.16228684999998677,
+      "conversion": 0.7088794266593712
+    },
+    {
+      "seed": 802,
+      "backend": "package",
+      "order": 1,
+      "execution_seconds": 0.08247084299995322,
+      "total_seconds": 0.11474787399998831,
+      "conversion": 0.7142536001089037
+    },
+    {
+      "seed": 802,
+      "backend": "abi",
+      "order": 1,
+      "execution_seconds": 0.09091687199997978,
+      "total_seconds": 0.1155717450000111,
+      "conversion": 0.7142536001089037
+    },
+    {
+      "seed": 803,
+      "backend": "abi",
+      "order": 2,
+      "execution_seconds": 0.0951281270000095,
+      "total_seconds": 0.13177358300004016,
+      "conversion": 0.706936280970932
+    },
+    {
+      "seed": 803,
+      "backend": "package",
+      "order": 2,
+      "execution_seconds": 0.0933166639999854,
+      "total_seconds": 0.12060939899998857,
+      "conversion": 0.706936280970932
+    }
+  ],
+  "median": {
+    "abi": {
+      "execution_seconds": 0.0951281270000095,
+      "total_seconds": 0.13177358300004016
+    },
+    "package": {
+      "execution_seconds": 0.0933166639999854,
+      "total_seconds": 0.12060939899998857
+    }
+  },
+  "scope": "Warm-up excluded; 3 paired trials, same 8 barriers and full readout; Python scheduler and RR/Spatio on both paths; no production speedup claim."
+}

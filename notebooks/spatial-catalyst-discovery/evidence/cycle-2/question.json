@@ -1,0 +1,9 @@
+{
+  "id": "q-diffusion-feedback",
+  "question": "Does diffusion alter the contribution of substrate-dependent catalyst motion?",
+  "source": "ev:7e49f0cbf800c07b",
+  "prior_verdicts": {
+    "feedback": "provisionally-supported",
+    "passive": "contested"
+  }
+}

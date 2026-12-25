@@ -1,0 +1,184 @@
+{
+  "space": {
+    "interventions": [
+      {
+        "parameter": "diffusion",
+        "values": [
+          0.02,
+          0.25
+        ]
+      }
+    ],
+    "observables": [
+      "conversion"
+    ],
+    "controls": [
+      {
+        "name": "passive",
+        "role": "matched_baseline"
+      },
+      {
+        "name": "no-reaction",
+        "role": "negative_control"
+      }
+    ],
+    "model_versions": [
+      {
+        "id": "mv:45b4260c55aa21e0",
+        "composite": "spatial-catalyst",
+        "params": {
+          "feedback": 4.0,
+          "diffusion": 0.06,
+          "contrast": 0.9,
+          "grid": 6,
+          "particles": 64,
+          "intervention": "diffusion",
+          "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+        },
+        "parent_ids": [
+          "mv:0cd75dc3f63fc8a9",
+          "mv:f2cc36bdf3938fd2"
+        ],
+        "origin": {
+          "kind": "authored",
+          "question": "q-diffusion-feedback"
+        }
+      },
+      {
+        "id": "mv:9f3392103e426038",
+        "composite": "spatial-catalyst",
+        "params": {
+          "feedback": 0.0,
+          "diffusion": 0.06,
+          "contrast": 0.9,
+          "grid": 6,
+          "particles": 64,
+          "intervention": "diffusion",
+          "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+        },
+        "parent_ids": [
+          "mv:0cd75dc3f63fc8a9",
+          "mv:f2cc36bdf3938fd2"
+        ],
+        "origin": {
+          "kind": "authored",
+          "question": "q-diffusion-feedback"
+        }
+      }
+    ],
+    "replicates": 3,
+    "constraints": [],
+    "cost": null
+  },
+  "prediction_table": [
+    {
+      "hypothesis": "feedback",
+      "diffusion": 0.02,
+      "value": 0.7392537872467608,
+      "uncertainty": 0.016443178813598427,
+      "samples": [
+        0.7390611392820778,
+        0.7229077788347231,
+        0.7557924436234814
+      ]
+    },
+    {
+      "hypothesis": "feedback",
+      "diffusion": 0.25,
+      "value": 0.7089030882926534,
+      "uncertainty": 0.007,
+      "samples": [
+        0.7091559862688368,
+        0.7025147126407855,
+        0.7150385659683379
+      ]
+    },
+    {
+      "hypothesis": "passive",
+      "diffusion": 0.02,
+      "value": 0.6163711536093471,
+      "uncertainty": 0.009588179779183217,
+      "samples": [
+        0.6194896785439978,
+        0.605611929557759,
+        0.6240118527262843
+      ]
+    },
+    {
+      "hypothesis": "passive",
+      "diffusion": 0.25,
+      "value": 0.6217559684816142,
+      "uncertainty": 0.007,
+      "samples": [
+        0.6224099822717539,
+        0.6179537000809529,
+        0.6249042230921359
+      ]
+    }
+  ],
+  "result": {
+    "design": {
+      "id": "design:cycle-2:invented",
+      "study": "cycle-2",
+      "method": "perturbation-search",
+      "invented_regime": {
+        "diffusion": 0.25
+      },
+      "score": 0.8615877542914273,
+      "n_candidates": 2,
+      "hypothesis_contrast": [
+        "hp:2e919f77e62f",
+        "hp:4a8ebf2c4487"
+      ],
+      "interventions": [
+        {
+          "hypothesis": "hp:2e919f77e62f",
+          "when": {
+            "diffusion": 0.25
+          }
+        },
+        {
+          "hypothesis": "hp:4a8ebf2c4487",
+          "when": {
+            "diffusion": 0.25
+          }
+        }
+      ],
+      "controls": [
+        {
+          "name": "passive",
+          "role": "matched_baseline"
+        },
+        {
+          "name": "no-reaction",
+          "role": "negative_control"
+        }
+      ],
+      "predictions": [
+        {
+          "hypothesis_id": "hp:2e919f77e62f",
+          "intervention": {
+            "diffusion": 0.25
+          },
+          "predicted": {
+            "value": 0.7089030882926534,
+            "uncertainty": 0.007
+          }
+        },
+        {
+          "hypothesis_id": "hp:4a8ebf2c4487",
+          "intervention": {
+            "diffusion": 0.25
+          },
+          "predicted": {
+            "value": 0.6217559684816142,
+            "uncertainty": 0.007
+          }
+        }
+      ],
+      "control_issues": [],
+      "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'diffusion': 0.25} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.862)."
+    },
+    "abstention": null
+  }
+}

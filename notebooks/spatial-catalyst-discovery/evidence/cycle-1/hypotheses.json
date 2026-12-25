@@ -1,0 +1,113 @@
+{
+  "proposals": [
+    {
+      "id": "hp:56054789352d",
+      "statement": "Substrate-directed catalyst motion accelerates conversion.",
+      "mechanism": "A gradient steers catalyst trajectories; occupancy controls rate.",
+      "assumptions": [
+        "coarse-grained periodic system",
+        "fixed catalyst count",
+        "mass-conserving A->B"
+      ],
+      "predictions": [
+        {
+          "observable": "conversion",
+          "expected": {
+            "low": 0.0,
+            "high": 1.0
+          },
+          "falsifier": "Held-out conversion outside the registered regime-specific prediction interval."
+        }
+      ],
+      "alternatives": [
+        "unmodeled adsorption",
+        "different catalyst activity"
+      ],
+      "status": "proposed",
+      "provenance": {
+        "trigger": "q-catalyst-feedback",
+        "by": "authored deterministic policy",
+        "source": "coupled model"
+      },
+      "at": "2026-12-25T05:23:54+00:00",
+      "study": "cycle-1"
+    },
+    {
+      "id": "hp:3d66642ae8e4",
+      "statement": "Thermal motion alone explains conversion.",
+      "mechanism": "Catalyst motion is independent of substrate; occupancy controls rate.",
+      "assumptions": [
+        "coarse-grained periodic system",
+        "fixed catalyst count",
+        "mass-conserving A->B"
+      ],
+      "predictions": [
+        {
+          "observable": "conversion",
+          "expected": {
+            "low": 0.0,
+            "high": 1.0
+          },
+          "falsifier": "Held-out conversion outside the registered regime-specific prediction interval."
+        }
+      ],
+      "alternatives": [
+        "unmodeled adsorption",
+        "different catalyst activity"
+      ],
+      "status": "proposed",
+      "provenance": {
+        "trigger": "q-catalyst-feedback",
+        "by": "authored deterministic policy",
+        "source": "coupled model"
+      },
+      "at": "2026-12-25T05:23:54+00:00",
+      "study": "cycle-1"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hp:56054789352d",
+      "statement": "Substrate-directed catalyst motion accelerates conversion.",
+      "mechanism": "A gradient steers catalyst trajectories; occupancy controls rate.",
+      "study": "cycle-1",
+      "predictions": [
+        {
+          "observable": "conversion",
+          "expected": {
+            "low": 0.0,
+            "high": 1.0
+          },
+          "falsifier": "Held-out conversion outside the registered regime-specific prediction interval."
+        }
+      ],
+      "status": "open",
+      "origin": {
+        "kind": "proposed",
+        "from": "hp:56054789352d"
+      }
+    },
+    {
+      "id": "hp:3d66642ae8e4",
+      "statement": "Thermal motion alone explains conversion.",
+      "mechanism": "Catalyst motion is independent of substrate; occupancy controls rate.",
+      "study": "cycle-1",
+      "predictions": [
+        {
+          "observable": "conversion",
+          "expected": {
+            "low": 0.0,
+            "high": 1.0
+          },
+          "falsifier": "Held-out conversion outside the registered regime-specific prediction interval."
+        }
+      ],
+      "status": "open",
+      "origin": {
+        "kind": "proposed",
+        "from": "hp:3d66642ae8e4"
+      }
+    }
+  ],
+  "note": "Initial [0,1] is a feasibility bound, not a discriminating prediction; numerical predictions follow simulation."
+}

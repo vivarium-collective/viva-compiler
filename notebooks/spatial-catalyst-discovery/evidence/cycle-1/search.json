@@ -1,0 +1,201 @@
+{
+  "space": {
+    "interventions": [
+      {
+        "parameter": "contrast",
+        "values": [
+          0.0,
+          0.45,
+          0.9
+        ]
+      }
+    ],
+    "observables": [
+      "conversion"
+    ],
+    "controls": [
+      {
+        "name": "passive",
+        "role": "matched_baseline"
+      },
+      {
+        "name": "no-reaction",
+        "role": "negative_control"
+      }
+    ],
+    "model_versions": [
+      {
+        "id": "mv:0cd75dc3f63fc8a9",
+        "composite": "spatial-catalyst",
+        "params": {
+          "feedback": 4.0,
+          "diffusion": 0.06,
+          "contrast": 0.85,
+          "grid": 6,
+          "particles": 64,
+          "intervention": "contrast",
+          "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored",
+          "question": "q-catalyst-feedback"
+        }
+      },
+      {
+        "id": "mv:f2cc36bdf3938fd2",
+        "composite": "spatial-catalyst",
+        "params": {
+          "feedback": 0.0,
+          "diffusion": 0.06,
+          "contrast": 0.85,
+          "grid": 6,
+          "particles": 64,
+          "intervention": "contrast",
+          "model_source_sha256": "3e9f7947c710b1586a6ad8098952c3dd709d8973ffe20957fb2c2bf33c6942e8"
+        },
+        "parent_ids": [],
+        "origin": {
+          "kind": "authored",
+          "question": "q-catalyst-feedback"
+        }
+      }
+    ],
+    "replicates": 3,
+    "constraints": [],
+    "cost": null
+  },
+  "prediction_table": [
+    {
+      "hypothesis": "feedback",
+      "contrast": 0.0,
+      "value": 0.6236747434170037,
+      "uncertainty": 0.007,
+      "samples": [
+        0.6244103260097877,
+        0.6226350208014186,
+        0.6239788834398046
+      ]
+    },
+    {
+      "hypothesis": "feedback",
+      "contrast": 0.45,
+      "value": 0.647080777963903,
+      "uncertainty": 0.007,
+      "samples": [
+        0.6452749105273101,
+        0.6460806968712592,
+        0.6498867264931394
+      ]
+    },
+    {
+      "hypothesis": "feedback",
+      "contrast": 0.9,
+      "value": 0.7334716614892981,
+      "uncertainty": 0.007,
+      "samples": [
+        0.7307675453459634,
+        0.7286110570293074,
+        0.7410363820926233
+      ]
+    },
+    {
+      "hypothesis": "passive",
+      "contrast": 0.0,
+      "value": 0.623326856609276,
+      "uncertainty": 0.007,
+      "samples": [
+        0.6243794716059798,
+        0.6221121403418013,
+        0.623488957880047
+      ]
+    },
+    {
+      "hypothesis": "passive",
+      "contrast": 0.45,
+      "value": 0.6205357338771599,
+      "uncertainty": 0.007,
+      "samples": [
+        0.6221210729355467,
+        0.6155909813506597,
+        0.6238951473452732
+      ]
+    },
+    {
+      "hypothesis": "passive",
+      "contrast": 0.9,
+      "value": 0.6177446122078806,
+      "uncertainty": 0.007833542957876853,
+      "samples": [
+        0.6198626749234153,
+        0.6090698239591209,
+        0.6243013377411057
+      ]
+    }
+  ],
+  "result": {
+    "design": {
+      "id": "design:cycle-1:invented",
+      "study": "cycle-1",
+      "method": "perturbation-search",
+      "invented_regime": {
+        "contrast": 0.9
+      },
+      "score": 0.8863857561959461,
+      "n_candidates": 3,
+      "hypothesis_contrast": [
+        "hp:56054789352d",
+        "hp:3d66642ae8e4"
+      ],
+      "interventions": [
+        {
+          "hypothesis": "hp:56054789352d",
+          "when": {
+            "contrast": 0.9
+          }
+        },
+        {
+          "hypothesis": "hp:3d66642ae8e4",
+          "when": {
+            "contrast": 0.9
+          }
+        }
+      ],
+      "controls": [
+        {
+          "name": "passive",
+          "role": "matched_baseline"
+        },
+        {
+          "name": "no-reaction",
+          "role": "negative_control"
+        }
+      ],
+      "predictions": [
+        {
+          "hypothesis_id": "hp:56054789352d",
+          "intervention": {
+            "contrast": 0.9
+          },
+          "predicted": {
+            "value": 0.7334716614892981,
+            "uncertainty": 0.007
+          }
+        },
+        {
+          "hypothesis_id": "hp:3d66642ae8e4",
+          "intervention": {
+            "contrast": 0.9
+          },
+          "predicted": {
+            "value": 0.6177446122078806,
+            "uncertainty": 0.007833542957876853
+          }
+        }
+      ],
+      "control_issues": [],
+      "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'contrast': 0.9} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.886)."
+    },
+    "abstention": null
+  }
+}
