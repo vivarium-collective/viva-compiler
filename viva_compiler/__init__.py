@@ -46,6 +46,13 @@ from .build_request import (
     check_drift,
     parse_build_request,
 )
+from .model_frontend import (
+    SUPPORTED_MODEL_VERSIONS,
+    LoadedModel,
+    PBMLModelError,
+    build_model,
+    load_model,
+)
 from .reactions import ReactionRule, reaction_step_node, run_reactions
 from .rewrite import RewriteHandler
 
@@ -67,6 +74,11 @@ __all__ = [
     "BuildRequestError",
     "BuildPin",
     "DriftReport",
+    "load_model",
+    "build_model",
+    "LoadedModel",
+    "PBMLModelError",
+    "SUPPORTED_MODEL_VERSIONS",
     "SUPPORTED_VERSIONS",
     "RESOLVED",
     "BLOCKED",
