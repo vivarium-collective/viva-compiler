@@ -32,6 +32,17 @@ from .compiler import (
     is_rewrite,
     signature_of,
 )
+from .build_request import (
+    BLOCKED,
+    REJECTED,
+    RESOLVED,
+    SUPPORTED_VERSIONS,
+    BuildReceipt,
+    BuildRequest,
+    BuildRequestError,
+    build,
+    parse_build_request,
+)
 from .reactions import ReactionRule, reaction_step_node, run_reactions
 from .rewrite import RewriteHandler
 
@@ -45,6 +56,15 @@ __all__ = [
     "ReactionRule",
     "reaction_step_node",
     "run_reactions",
+    "build",
+    "parse_build_request",
+    "BuildRequest",
+    "BuildReceipt",
+    "BuildRequestError",
+    "SUPPORTED_VERSIONS",
+    "RESOLVED",
+    "BLOCKED",
+    "REJECTED",
     "check_conformance",
     "check_wiring_conformance",
     "compile_composite",

@@ -16,8 +16,8 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-    "bigraph-schema>=1.11.2",
-    "process-bigraph>=1.13.2",
+    "bigraph-schema>=1.12.0",
+    "process-bigraph>=1.14.0",
 ]
 
 [project.optional-dependencies]
