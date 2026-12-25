@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A semantic→executable compiler for process-bigraph: install conforming handlers for draft-process signatures while preserving the interface."
 readme = "README.md"
 license = {text = "Apache-2.0"}
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{name = "Eran Agmon", email = "agmon.eran@gmail.com"}]
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
