@@ -36,8 +36,11 @@ unsatisfied) — a surfaced incompleteness, not a guess.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from dataclasses import dataclass
+from importlib import metadata as _ilmd
 from typing import Optional
 
 from bigraph_schema.normal_form import (
@@ -50,6 +53,9 @@ from .compiler import (
 )
 
 SUPPORTED_VERSIONS = frozenset({"0.1"})
+
+#: The packages whose versions a build is pinned against (dependency-drift surface).
+_PINNED_PACKAGES = ("bigraph-schema", "process-bigraph", "viva-compiler")
 
 RESOLVED = "resolved"
 BLOCKED = "blocked"
@@ -104,6 +110,117 @@ def parse_build_request(doc) -> BuildRequest:
     return BuildRequest(version, model, handlers, open_interface)
 
 
+# ── serialization + build pin (the realization interface, C04-C05) ─────────────
+
+def _jsonify(obj):
+    """Recursively coerce to a JSON-safe value: tuples become lists, dict keys become
+    strings. Used so a receipt and its pin round-trip through JSON losslessly."""
+    if isinstance(obj, dict):
+        return {str(k): _jsonify(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_jsonify(x) for x in obj]
+    return obj
+
+
+def _canonical_json(obj) -> str:
+    return json.dumps(_jsonify(obj), sort_keys=True, separators=(",", ":"))
+
+
+def _digest(obj) -> str:
+    return hashlib.sha256(_canonical_json(obj).encode("utf-8")).hexdigest()
+
+
+def _rules_digest(rules) -> str:
+    """A content digest over the elaboration rule set. Rules are code objects; we hash a
+    stable structural view (label + redex/reactum/instantiation/rate reprs)."""
+    if not rules:
+        return _digest([])
+    return _digest([
+        {"label": getattr(r, "label", None),
+         "redex": repr(getattr(r, "redex", None)),
+         "reactum": repr(getattr(r, "reactum", None)),
+         "instantiation": repr(getattr(r, "instantiation", None)),
+         "rate": repr(getattr(r, "rate", None))}
+        for r in rules])
+
+
+def _handler_identities(handlers, core) -> dict:
+    """Map each draft to the *identity* (``module:qualname``) of the class its handler name
+    resolves to in ``core`` — the dependency a rebuild is pinned against. If the name
+    resolves to a different class later (re-registration), the identity changes and drift
+    is caught; an unresolved name records ``None``."""
+    out = {}
+    for draft, spec in (handlers or {}).items():
+        name = (spec or {}).get("handler") if isinstance(spec, dict) else None
+        cls = core.link_registry.get(name) if (core is not None and name) else None
+        out[str(draft)] = (f"{cls.__module__}:{cls.__qualname__}"
+                           if cls is not None else None)
+    return out
+
+
+def _tool_versions() -> dict:
+    out = {}
+    for pkg in _PINNED_PACKAGES:
+        try:
+            out[pkg] = _ilmd.version(pkg)
+        except _ilmd.PackageNotFoundError:
+            out[pkg] = None
+    return out
+
+
+@dataclass(frozen=True)
+class BuildPin:
+    """The content fingerprint a build is pinned to — the inputs and dependencies that
+    determine the realization. Comparing a stored pin against a fresh one catches
+    *dependency / authorization drift* (:func:`check_drift`) without re-running the build;
+    ``graph_digest`` additionally fingerprints the deterministic output for rebuild checks.
+
+    - ``pbml_version``: the request's version.
+    - ``request_digest``: sha256 over the canonical ``{model, handlers, open}``.
+    - ``rules_digest``: sha256 over the elaboration rule set.
+    - ``handler_identities``: ``{draft: "module:qualname"}`` the handlers resolve to.
+    - ``tool_versions``: the pinned packages' installed versions.
+    - ``graph_digest``: sha256 over the built graph (``None`` if nothing was built).
+    """
+    pbml_version: Optional[str]
+    request_digest: str
+    rules_digest: str
+    handler_identities: dict
+    tool_versions: dict
+    graph_digest: Optional[str]
+
+    def to_dict(self) -> dict:
+        return _jsonify({
+            "pbml_version": self.pbml_version,
+            "request_digest": self.request_digest,
+            "rules_digest": self.rules_digest,
+            "handler_identities": self.handler_identities,
+            "tool_versions": self.tool_versions,
+            "graph_digest": self.graph_digest,
+        })
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "BuildPin":
+        return cls(
+            pbml_version=d.get("pbml_version"),
+            request_digest=d["request_digest"],
+            rules_digest=d["rules_digest"],
+            handler_identities=d.get("handler_identities") or {},
+            tool_versions=d.get("tool_versions") or {},
+            graph_digest=d.get("graph_digest"))
+
+
+def _compute_pin(req, rules, graph, core) -> BuildPin:
+    return BuildPin(
+        pbml_version=req.version,
+        request_digest=_digest(
+            {"model": req.model, "handlers": req.handlers, "open": req.open_interface}),
+        rules_digest=_rules_digest(rules),
+        handler_identities=_handler_identities(req.handlers, core),
+        tool_versions=_tool_versions(),
+        graph_digest=_digest(graph) if graph is not None else None)
+
+
 @dataclass(frozen=True)
 class BuildReceipt:
     """The outcome of :func:`build`.
@@ -120,6 +237,8 @@ class BuildReceipt:
     - ``version``: the request's ``pbml_version`` (``None`` if it never parsed).
     - ``counterexample``: the reducer's rejected-selection witness when an ambiguous
       elaboration blocked the build; otherwise ``None``.
+    - ``pin``: the build's :class:`BuildPin` fingerprint (``None`` only when the request
+      never parsed).
     """
     status: str
     graph: Optional[dict]
@@ -129,10 +248,38 @@ class BuildReceipt:
     detail: str
     version: Optional[str]
     counterexample: object = None
+    pin: Optional[BuildPin] = None
 
     @property
     def ok(self) -> bool:
         return self.status == RESOLVED
+
+    def to_dict(self) -> dict:
+        """A JSON-safe dict of the whole receipt (every compiler outcome is serializable)."""
+        return _jsonify({
+            "status": self.status,
+            "graph": self.graph,
+            "source_map": self.source_map,
+            "open_interface": self.open_interface,
+            "trace": list(self.trace),
+            "detail": self.detail,
+            "version": self.version,
+            "counterexample": self.counterexample,
+            "pin": self.pin.to_dict() if self.pin is not None else None,
+        })
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "BuildReceipt":
+        return cls(
+            status=d["status"],
+            graph=d.get("graph"),
+            source_map=d.get("source_map") or {},
+            open_interface=d.get("open_interface") or {},
+            trace=tuple(d.get("trace") or ()),
+            detail=d.get("detail", ""),
+            version=d.get("version"),
+            counterexample=d.get("counterexample"),
+            pin=BuildPin.from_dict(d["pin"]) if d.get("pin") else None)
 
 
 def _collect_fresh_edges(node, names):
@@ -242,6 +389,13 @@ def build(request, core, *, rules=None) -> BuildReceipt:
 
     model_paths = _process_paths(req.model)
 
+    def finish(status, graph, source_map, detail, *, counterexample=None, trace=()):
+        # Every outcome carries a pin fingerprinting its inputs + dependencies (and the
+        # built graph, when there is one), so a realization is a serializable artifact.
+        return BuildReceipt(
+            status, graph, source_map, req.open_interface, trace, detail, req.version,
+            counterexample=counterexample, pin=_compute_pin(req, rules, graph, core))
+
     # 1. Elaborate (optional) through the checked reducer; canonicalize minted edges.
     state = req.model
     trace: tuple = ()
@@ -249,28 +403,28 @@ def build(request, core, *, rules=None) -> BuildReceipt:
         nf = reduce_to_normal_form(req.model, rules)
         trace = _trace(nf)
         if nf.stopping not in (QUIESCENCE, NO_MATCH):
-            return BuildReceipt(
-                BLOCKED, nf.state, {}, req.open_interface, trace,
-                f"elaboration did not resolve ({nf.stopping}): {nf.detail}", req.version,
-                counterexample=nf.counterexample)
+            return finish(
+                BLOCKED, nf.state, {},
+                f"elaboration did not resolve ({nf.stopping}): {nf.detail}",
+                counterexample=nf.counterexample, trace=trace)
         state = _canonicalize_fresh_edges(nf.state)
 
     # 2. Bind through the hardened compiler (fail closed on non-conformance).
     try:
         graph = compile_composite(state, req.handlers, core)
     except CompileError as exc:
-        return BuildReceipt(
+        return finish(
             REJECTED, None, _source_map(state, req.handlers, model_paths),
-            req.open_interface, trace, f"binding rejected: {exc}", req.version)
+            f"binding rejected: {exc}", trace=trace)
 
     source_map = _source_map(state, req.handlers, model_paths)
 
     # 3. The open interface must expose stores that actually exist in the graph.
     bad_open = _invalid_open_paths(graph, req.open_interface)
     if bad_open:
-        return BuildReceipt(
-            REJECTED, graph, source_map, req.open_interface, trace,
-            f"open interface references stores not in the graph: {bad_open}", req.version)
+        return finish(
+            REJECTED, graph, source_map,
+            f"open interface references stores not in the graph: {bad_open}", trace=trace)
 
     # 4. Static contract audit; the open interface is the composite's bridge.
     audit_doc = {"state": graph, "bridge": {
@@ -278,17 +432,57 @@ def build(request, core, *, rules=None) -> BuildReceipt:
         "outputs": req.open_interface.get("outputs") or {}}}
     audit = static_audit(audit_doc, core)
     if audit.unresolved_addresses:
-        return BuildReceipt(
-            REJECTED, graph, source_map, req.open_interface, trace,
-            f"unresolved addresses: {list(audit.unresolved_addresses)}", req.version)
+        return finish(
+            REJECTED, graph, source_map,
+            f"unresolved addresses: {list(audit.unresolved_addresses)}", trace=trace)
     if not audit.wiring_report.ok:
         bad = [(f.get("store"), f.get("outcome"))
                for f in audit.wiring_report.findings if f.get("severity") == "error"]
-        return BuildReceipt(
-            BLOCKED, graph, source_map, req.open_interface, trace,
-            f"static contract audit unsatisfied: {bad}", req.version)
+        return finish(
+            BLOCKED, graph, source_map,
+            f"static contract audit unsatisfied: {bad}", trace=trace)
 
     # 5. Resolved: an open native graph with provenance.
-    return BuildReceipt(
-        RESOLVED, graph, source_map, req.open_interface, trace,
-        "resolved to an open native graph", req.version)
+    return finish(
+        RESOLVED, graph, source_map, "resolved to an open native graph", trace=trace)
+
+
+@dataclass(frozen=True)
+class DriftReport:
+    """The result of :func:`check_drift`: whether anything a build was pinned to has
+    changed, and exactly which fields drifted (``(field, pinned, current)`` triples)."""
+    drifted: bool
+    changes: tuple
+
+    @property
+    def ok(self) -> bool:
+        return not self.drifted
+
+
+def check_drift(pin, request, core, *, rules=None) -> DriftReport:
+    """Compare a stored :class:`BuildPin` against the current request, handler registry and
+    installed dependencies — *without* rebuilding — and report any drift. Catches a changed
+    request, a changed rule set, a handler name now resolving to a different class
+    (authorization/dependency drift), or a bumped tool version. The output ``graph_digest``
+    is not recomputed here (that needs a rebuild); use it to verify a replay reproduces the
+    same graph."""
+    if not isinstance(pin, BuildPin):
+        pin = BuildPin.from_dict(pin)
+    try:
+        req = parse_build_request(request)
+    except BuildRequestError as exc:
+        return DriftReport(True, (("request", "parsed", f"invalid: {exc}"),))
+    current = {
+        "pbml_version": req.version,
+        "request_digest": _digest(
+            {"model": req.model, "handlers": req.handlers, "open": req.open_interface}),
+        "rules_digest": _rules_digest(rules),
+        "handler_identities": _handler_identities(req.handlers, core),
+        "tool_versions": _tool_versions(),
+    }
+    changes = tuple(
+        (field, getattr(pin, field), current[field])
+        for field in ("pbml_version", "request_digest", "rules_digest",
+                      "handler_identities", "tool_versions")
+        if getattr(pin, field) != current[field])
+    return DriftReport(bool(changes), changes)
