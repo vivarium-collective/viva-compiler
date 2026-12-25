@@ -49,7 +49,7 @@ from bigraph_schema.normal_form import (
 from process_bigraph.contract_static import static_audit
 
 from .compiler import (
-    CompileError, _draft_name, _iter_processes_with_paths, compile_composite,
+    CompileError, _draft_name, _is_draft, _iter_processes_with_paths, compile_composite,
 )
 
 SUPPORTED_VERSIONS = frozenset({"0.1"})
@@ -114,16 +114,21 @@ def parse_build_request(doc) -> BuildRequest:
 
 def _jsonify(obj):
     """Recursively coerce to a JSON-safe value: tuples become lists, dict keys become
-    strings. Used so a receipt and its pin round-trip through JSON losslessly."""
+    strings, scalars pass through, and any other object becomes its ``repr()`` (so the
+    result is always serializable). This is a canonical, lossy-by-design normalization —
+    a receipt is normalized to this form at construction, so it then round-trips through
+    JSON object-equal; tuple-vs-list identity is NOT preserved by design."""
     if isinstance(obj, dict):
         return {str(k): _jsonify(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
         return [_jsonify(x) for x in obj]
-    return obj
+    if isinstance(obj, (str, int, float, bool)) or obj is None:
+        return obj
+    return repr(obj)
 
 
 def _canonical_json(obj) -> str:
-    return json.dumps(_jsonify(obj), sort_keys=True, separators=(",", ":"))
+    return json.dumps(_jsonify(obj), sort_keys=True, separators=(",", ":"), default=str)
 
 
 def _digest(obj) -> str:
@@ -144,17 +149,31 @@ def _rules_digest(rules) -> str:
         for r in rules])
 
 
-def _handler_identities(handlers, core) -> dict:
-    """Map each draft to the *identity* (``module:qualname``) of the class its handler name
-    resolves to in ``core`` — the dependency a rebuild is pinned against. If the name
-    resolves to a different class later (re-registration), the identity changes and drift
-    is caught; an unresolved name records ``None``."""
+def _class_identity(core, name) -> Optional[str]:
+    cls = core.link_registry.get(name) if (core is not None and name) else None
+    return f"{cls.__module__}:{cls.__qualname__}" if cls is not None else None
+
+
+def _dependency_identities(model, handlers, core) -> dict:
+    """Map every registered class a rebuild would bind — the dependency/authorization
+    surface — to its identity (``module:qualname``). Two kinds are pinned: each draft's
+    handler (``handler:<draft>``), and each *directly-addressed* ``local:<X>`` process node
+    in the model that is not itself a draft (``address:<path>:<X>``). If any such name later
+    resolves to a different class (re-registration), the identity changes and drift is
+    caught. Computed from the request alone, so :func:`check_drift` needs no rebuild.
+
+    Scope: a process class a rule *mints* at an address not in ``handlers`` is covered only
+    through ``rules_digest`` (the rule text), not by class identity — a documented gap."""
     out = {}
     for draft, spec in (handlers or {}).items():
         name = (spec or {}).get("handler") if isinstance(spec, dict) else None
-        cls = core.link_registry.get(name) if (core is not None and name) else None
-        out[str(draft)] = (f"{cls.__module__}:{cls.__qualname__}"
-                           if cls is not None else None)
+        out[f"handler:{draft}"] = _class_identity(core, name)
+    for path, node in _iter_processes_with_paths(model):
+        addr = str(node.get("address", ""))
+        if addr.startswith("local:"):
+            name = addr.split(":", 1)[1]
+            if core is not None and not _is_draft(name, core):
+                out[f"address:{'.'.join(path)}:{name}"] = _class_identity(core, name)
     return out
 
 
@@ -178,14 +197,15 @@ class BuildPin:
     - ``pbml_version``: the request's version.
     - ``request_digest``: sha256 over the canonical ``{model, handlers, open}``.
     - ``rules_digest``: sha256 over the elaboration rule set.
-    - ``handler_identities``: ``{draft: "module:qualname"}`` the handlers resolve to.
+    - ``dependency_identities``: ``{key: "module:qualname"}`` for each class the build binds
+      — draft handlers and directly-addressed process nodes (see :func:`_dependency_identities`).
     - ``tool_versions``: the pinned packages' installed versions.
     - ``graph_digest``: sha256 over the built graph (``None`` if nothing was built).
     """
     pbml_version: Optional[str]
     request_digest: str
     rules_digest: str
-    handler_identities: dict
+    dependency_identities: dict
     tool_versions: dict
     graph_digest: Optional[str]
 
@@ -194,7 +214,7 @@ class BuildPin:
             "pbml_version": self.pbml_version,
             "request_digest": self.request_digest,
             "rules_digest": self.rules_digest,
-            "handler_identities": self.handler_identities,
+            "dependency_identities": self.dependency_identities,
             "tool_versions": self.tool_versions,
             "graph_digest": self.graph_digest,
         })
@@ -205,7 +225,7 @@ class BuildPin:
             pbml_version=d.get("pbml_version"),
             request_digest=d["request_digest"],
             rules_digest=d["rules_digest"],
-            handler_identities=d.get("handler_identities") or {},
+            dependency_identities=d.get("dependency_identities") or {},
             tool_versions=d.get("tool_versions") or {},
             graph_digest=d.get("graph_digest"))
 
@@ -216,7 +236,7 @@ def _compute_pin(req, rules, graph, core) -> BuildPin:
         request_digest=_digest(
             {"model": req.model, "handlers": req.handlers, "open": req.open_interface}),
         rules_digest=_rules_digest(rules),
-        handler_identities=_handler_identities(req.handlers, core),
+        dependency_identities=_dependency_identities(req.model, req.handlers, core),
         tool_versions=_tool_versions(),
         graph_digest=_digest(graph) if graph is not None else None)
 
@@ -396,18 +416,19 @@ def build(request, core, *, rules=None) -> BuildReceipt:
             status, graph, source_map, req.open_interface, trace, detail, req.version,
             counterexample=counterexample, pin=_compute_pin(req, rules, graph, core))
 
-    # 1. Elaborate (optional) through the checked reducer; canonicalize minted edges.
+    # 1. Elaborate (optional) through the checked reducer; canonicalize minted edges so the
+    #    pinned graph_digest is stable on EVERY path, blocked included.
     state = req.model
     trace: tuple = ()
     if rules:
         nf = reduce_to_normal_form(req.model, rules)
         trace = _trace(nf)
+        state = _canonicalize_fresh_edges(nf.state)
         if nf.stopping not in (QUIESCENCE, NO_MATCH):
             return finish(
-                BLOCKED, nf.state, {},
+                BLOCKED, state, {},
                 f"elaboration did not resolve ({nf.stopping}): {nf.detail}",
-                counterexample=nf.counterexample, trace=trace)
-        state = _canonicalize_fresh_edges(nf.state)
+                counterexample=_jsonify(nf.counterexample), trace=trace)
 
     # 2. Bind through the hardened compiler (fail closed on non-conformance).
     try:
@@ -462,10 +483,11 @@ class DriftReport:
 def check_drift(pin, request, core, *, rules=None) -> DriftReport:
     """Compare a stored :class:`BuildPin` against the current request, handler registry and
     installed dependencies — *without* rebuilding — and report any drift. Catches a changed
-    request, a changed rule set, a handler name now resolving to a different class
-    (authorization/dependency drift), or a bumped tool version. The output ``graph_digest``
-    is not recomputed here (that needs a rebuild); use it to verify a replay reproduces the
-    same graph."""
+    request, a changed rule set, a bound class (draft handler or directly-addressed process)
+    now resolving to a different class (authorization/dependency drift), or a bumped tool
+    version. The pin does not store the rules, so pass the SAME ``rules`` the build used, or
+    ``rules_digest`` will spuriously differ. ``graph_digest`` is not recomputed here (that
+    needs a rebuild); use it to verify a replay reproduces the same graph."""
     if not isinstance(pin, BuildPin):
         pin = BuildPin.from_dict(pin)
     try:
@@ -477,12 +499,12 @@ def check_drift(pin, request, core, *, rules=None) -> DriftReport:
         "request_digest": _digest(
             {"model": req.model, "handlers": req.handlers, "open": req.open_interface}),
         "rules_digest": _rules_digest(rules),
-        "handler_identities": _handler_identities(req.handlers, core),
+        "dependency_identities": _dependency_identities(req.model, req.handlers, core),
         "tool_versions": _tool_versions(),
     }
     changes = tuple(
         (field, getattr(pin, field), current[field])
         for field in ("pbml_version", "request_digest", "rules_digest",
-                      "handler_identities", "tool_versions")
+                      "dependency_identities", "tool_versions")
         if getattr(pin, field) != current[field])
     return DriftReport(bool(changes), changes)

@@ -13,7 +13,7 @@ import json
 import warnings
 
 import pytest
-from bigraph_schema.assembly import Absent, ReactionRule
+from bigraph_schema.assembly import Absent, LinkVar, ReactionRule
 from process_bigraph import DraftProcess, Process, allocate_core, draft_process
 
 from viva_compiler import (
@@ -40,10 +40,23 @@ class CellImplV2(Process):                  # same interface, different class id
     def update(self, state, interval): return {"secretion": 2.0 * interval}
 
 
-def _core(cell_impl=CellImpl):
+class Direct(Process):                      # a directly-addressed executable (NOT a draft)
+    def inputs(self):  return {}
+    def outputs(self): return {"secretion": "float"}
+    def update(self, state, interval): return {"secretion": 1.0 * interval}
+
+
+class DirectV2(Process):                     # same interface, different class identity
+    def inputs(self):  return {}
+    def outputs(self): return {"secretion": "float"}
+    def update(self, state, interval): return {"secretion": 9.0 * interval}
+
+
+def _core(cell_impl=CellImpl, direct=Direct):
     c = allocate_core()
     c.register_link("Cell", Cell)
     c.register_link("CellImpl", cell_impl)
+    c.register_link("Direct", direct)
     return c
 
 
@@ -74,7 +87,7 @@ def test_resolved_build_carries_a_pin(core):
     assert isinstance(pin, BuildPin)
     assert pin.pbml_version == "0.1"
     assert pin.request_digest and pin.graph_digest             # content fingerprints present
-    assert pin.handler_identities["Cell"].endswith(":CellImpl")
+    assert pin.dependency_identities["handler:Cell"].endswith(":CellImpl")
     assert pin.tool_versions["bigraph-schema"] and pin.tool_versions["process-bigraph"]
 
 
@@ -103,9 +116,11 @@ def test_every_outcome_is_pinned(core):
 # ── serialization (all compiler outcomes serializable) ─────────────────────────
 
 def _roundtrips(receipt):
-    d = receipt.to_dict()
-    restored = BuildReceipt.from_dict(json.loads(json.dumps(d)))
-    return restored.to_dict() == d
+    # Genuine object-level round-trip: the restored receipt must EQUAL the original (the
+    # receipt is normalized to JSON-safe form at construction, so this holds for every
+    # status — including the blocked counterexample, whose witness is already list-form).
+    restored = BuildReceipt.from_dict(json.loads(json.dumps(receipt.to_dict())))
+    return restored == receipt
 
 def test_resolved_receipt_roundtrips_through_json(core):
     assert _roundtrips(build(_cell_field_request(), core))
@@ -147,12 +162,53 @@ def test_changed_request_is_drift(core):
 
 def test_handler_rebound_to_different_class_is_dependency_drift():
     req = _cell_field_request()
-    receipt = build(req, _core(CellImpl))
+    receipt = build(req, _core(cell_impl=CellImpl))
     # the same handler NAME now resolves to a different class — pinned identity drifts.
-    report = check_drift(receipt.pin, req, _core(CellImplV2))
+    report = check_drift(receipt.pin, req, _core(cell_impl=CellImplV2))
     assert report.drifted
-    field, pinned, current = next(c for c in report.changes if c[0] == "handler_identities")
-    assert pinned["Cell"].endswith(":CellImpl") and current["Cell"].endswith(":CellImplV2")
+    field, pinned, current = next(c for c in report.changes if c[0] == "dependency_identities")
+    assert pinned["handler:Cell"].endswith(":CellImpl")
+    assert current["handler:Cell"].endswith(":CellImplV2")
+
+
+def test_directly_addressed_class_rebind_is_dependency_drift():
+    # A process referenced directly by address (not via a draft handler) is still a pinned
+    # dependency: re-registering its class is caught, not silently missed.
+    req = {"pbml_version": "0.1",
+           "model": {"d": {"_type": "process", "address": "local:Direct", "config": {},
+                           "interval": 1.0, "inputs": {}, "outputs": {"secretion": ["field"]}},
+                     "field": {"_type": "float", "_default": 0.0}},
+           "handlers": {}, "open": {"outputs": {"field": ["field"]}}}
+    receipt = build(req, _core(direct=Direct))
+    assert receipt.status == RESOLVED
+    report = check_drift(receipt.pin, req, _core(direct=DirectV2))
+    assert report.drifted
+    field, pinned, current = next(c for c in report.changes if c[0] == "dependency_identities")
+    assert pinned["address:d:Direct"].endswith(":Direct")
+    assert current["address:d:Direct"].endswith(":DirectV2")
+
+
+def test_pin_stable_for_blocked_elaboration_with_minted_edge(core):
+    # A blocked elaboration that first MINTS an edge: without canonicalizing the minted edge
+    # before pinning, graph_digest would differ every rebuild (global counter). It must not.
+    mint = ReactionRule(
+        redex={"cap": {"_type": "cell_cap"}, "proc": Absent()},
+        reactum={"proc": {"_type": "process", "address": "local:Cell", "config": {},
+                          "interval": 1.0, "inputs": {}, "outputs": {"secretion": LinkVar("e")}}},
+        label="mint")
+    rebuild = ReactionRule(redex={"_type": "cell", "core": {"_type": "a"}},
+                           reactum={"_type": "cell", "core": {"_type": "X"}}, label="rebuild")
+    flip = ReactionRule(redex={"_type": "a"}, reactum={"_type": "Y"}, label="flip")
+    req = {"pbml_version": "0.1",
+           "model": {"cap": {"_type": "cell_cap"}, "cell": {"_type": "cell", "core": {"_type": "a"}}},
+           "handlers": {}}
+    rules = [mint, rebuild, flip]
+    first = build(req, core, rules=rules)
+    build(req, core, rules=rules)              # advance the global edge counter
+    second = build(req, core, rules=rules)
+    assert first.status == BLOCKED
+    assert first.pin.graph_digest == second.pin.graph_digest
+    assert first.pin == second.pin
 
 
 def test_check_drift_accepts_a_serialized_pin(core):
