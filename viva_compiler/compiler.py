@@ -32,6 +32,8 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from process_bigraph import DraftProcess
+
 TypeCompatible = Callable[[object, str, str], bool]
 
 
@@ -39,22 +41,49 @@ class CompileError(Exception):
     """Raised when a handler environment does not conform to the semantic composite."""
 
 
+class IntrospectionError(CompileError):
+    """Raised when a class's ports cannot be introspected. Fail closed: an
+    introspection failure is NOT swallowed into an empty interface, which would let any
+    handler trivially "conform" (and any wiring check pass against no ports)."""
+
+
+_MISSING = object()
+
+
+def _throwaway(cls):
+    try:
+        return cls.__new__(cls)
+    except Exception:  # noqa: BLE001 - the class-level call is tried first anyway
+        return _MISSING
+
+
 # ── port introspection ────────────────────────────────────────────────────────
 def _ports(cls, kind: str) -> dict:
     """A class's ``inputs``/``outputs`` port dict, obtained config-independently.
 
-    Draft processes and workspace handlers declare fixed ports, so we introspect
-    the class uninitialised (calling the method with the class as ``self``); fall
-    back to a throwaway instance for classes whose ports method reads ``self``.
+    Draft processes and workspace handlers declare fixed ports, so we introspect the
+    class uninitialised (calling the method with the class as ``self``); fall back to a
+    throwaway instance for classes whose ports method reads ``self``.
+
+    Fail closed: if there is no callable port method, or every attempt raises (or returns
+    a non-mapping), this raises :class:`IntrospectionError` rather than returning ``{}``.
+    A genuinely empty interface is a successful ``{}`` return, not a swallowed error.
     """
-    fn = getattr(cls, kind)
-    try:
-        return dict(fn(cls))
-    except Exception:
+    fn = getattr(cls, kind, None)
+    if not callable(fn):
+        raise IntrospectionError(
+            f"{getattr(cls, '__name__', cls)!r} has no callable '{kind}' port method")
+    errors = []
+    for receiver in (cls, _throwaway(cls)):
+        if receiver is _MISSING:
+            continue
         try:
-            return dict(fn(cls.__new__(cls)))
-        except Exception:
-            return {}
+            return dict(fn(receiver))
+        except Exception as exc:  # noqa: BLE001 - recorded; re-raised below if all fail
+            errors.append(exc)
+    raise IntrospectionError(
+        f"could not introspect '{kind}' ports of {getattr(cls, '__name__', cls)!r}: "
+        f"{errors[-1] if errors else 'unknown error'}")
 
 
 @dataclass
@@ -200,12 +229,31 @@ def _draft_name(node: dict) -> Optional[str]:
     return addr.split(":")[-1] if addr.startswith("local:") else None
 
 
+def _is_draft(name, core) -> bool:
+    """True iff ``name`` resolves to a :class:`DraftProcess` subclass — a draft that
+    REQUIRES a handler, as opposed to an already-executable ``Process``."""
+    if name is None or core is None:
+        return False
+    cls = core.link_registry.get(name)
+    return isinstance(cls, type) and issubclass(cls, DraftProcess)
+
+
 def _compile_node(node, handler_env, core, refine_ports_by_draft, type_compatible) -> None:
     draft = _draft_name(node)
     if draft is None or draft not in handler_env:
+        # Strict required-handler resolution: a draft process left unbound is a hard
+        # error (it has no dynamics and would silently survive into the executable),
+        # whereas an already-executable node is legitimately left untouched.
+        if _is_draft(draft, core):
+            raise CompileError(
+                f"draft process '{draft}' has no handler in the environment "
+                f"(strict required-handler resolution)")
         return
     spec = handler_env[draft]
     handler = spec["handler"]
+    if core is not None and core.link_registry.get(handler) is None:
+        raise CompileError(
+            f"handler '{handler}' for draft '{draft}' is not registered in the core")
     if is_rewrite(core, handler):
         rep = check_wiring_conformance(core, node, handler)
     else:
@@ -240,46 +288,87 @@ def _refined_ports(semantic_state, handler_env) -> dict:
 
 
 def _iter_processes(state):
-    for val in state.values() if isinstance(state, dict) else []:
-        if isinstance(val, dict):
-            if val.get("_type") == "process":
-                yield val
-            elif "_type" not in val:
-                yield from _iter_processes(val)
+    for _path, node in _iter_processes_with_paths(state):
+        yield node
+
+
+def _iter_processes_with_paths(state, prefix=()):
+    """Yield ``(place_path, process_node)`` for every process in the tree. The place
+    path is stable across compilation (only a node's address/config change), so it is a
+    reliable identity for a wire's owning process."""
+    if not isinstance(state, dict):
+        return
+    for key, val in state.items():
+        if not isinstance(val, dict):
+            continue
+        path = prefix + (key,)
+        if val.get("_type") == "process":
+            yield path, val
+        elif "_type" not in val:
+            yield from _iter_processes_with_paths(val, path)
 
 
 def _apply_store_overrides(state, handler_env) -> None:
-    # NOTE: process-bigraph's realize initialises a typed leaf from ``_default``,
-    # NOT ``_value``. So an ``init`` override sets ``_default`` to take effect at
-    # build. All entries' init/refine blocks are merged across the environment.
-    for spec in handler_env.values():
-        for path, value in (spec.get("init") or {}).items():
-            _set_leaf(state, path.split("."), {"_default": value})
-        for path, schema in (spec.get("refine") or {}).items():
-            _set_leaf(state, path.split("."), schema)
+    # NOTE: process-bigraph's realize initialises a typed leaf from ``_default``, NOT
+    # ``_value``. So an ``init`` override sets ``_default`` to take effect at build.
+    #
+    # Validated, not best-effort: every override path must resolve to an existing store
+    # leaf (an unknown path fails closed in _set_leaf), and two specs must not set the
+    # SAME leaf aspect to DIFFERENT payloads — that is a conflict, not a last-writer-wins
+    # merge. ``init`` (patches ``_default``) and ``refine`` (patches the schema) are
+    # distinct aspects, so they do not conflict with each other on one path.
+    seen: dict = {}   # (path, kind) -> (payload, draft)
+    for draft, spec in handler_env.items():
+        overrides = [("init", p, {"_default": v}, v) for p, v in (spec.get("init") or {}).items()]
+        overrides += [("refine", p, s, s) for p, s in (spec.get("refine") or {}).items()]
+        for kind, path, patch, payload in overrides:
+            prev = seen.get((path, kind))
+            if prev is not None and prev[0] != payload:
+                raise CompileError(
+                    f"conflicting {kind} override for store '{path}': handler for "
+                    f"'{draft}' sets {payload!r}, but '{prev[1]}' already set {prev[0]!r}")
+            seen[(path, kind)] = (payload, draft)
+            _set_leaf(state, path.split("."), patch, path)
 
 
-def _set_leaf(state, path, patch) -> None:
+def _set_leaf(state, path, patch, path_str=None) -> None:
+    path_str = path_str if path_str is not None else ".".join(path)
     node = state
     for key in path[:-1]:
-        node = node.get(key, {}) if isinstance(node, dict) else {}
+        nxt = node.get(key) if isinstance(node, dict) else None
+        if not isinstance(nxt, dict):
+            raise CompileError(
+                f"override path '{path_str}' does not resolve: no store at segment "
+                f"'{key}' (strict override-path validation)")
+        node = nxt
     leaf = node.get(path[-1]) if isinstance(node, dict) else None
-    if isinstance(leaf, dict):
-        leaf.update(patch)
+    if not isinstance(leaf, dict):
+        raise CompileError(
+            f"override path '{path_str}' does not resolve to a store leaf "
+            f"(strict override-path validation)")
+    leaf.update(patch)
 
 
 # ── interface (law #2) ─────────────────────────────────────────────────────────
 def interface_of(state: dict) -> dict:
-    """The EXTERNAL interface: every process's port names + the store paths they
-    wire to. Compilation must leave this identical (schemas may differ only at
-    declared refine paths)."""
-    ports, wired = set(), set()
-    for node in _iter_processes(state):
-        for wiring in (node.get("inputs") or {}), (node.get("outputs") or {}):
+    """The EXTERNAL interface, with exact wire-pair identity.
+
+    ``ports`` and ``wired_store_paths`` are the flattened name/path sets (kept for
+    compatibility). ``wires`` is the precise set of
+    ``(process_place_path, direction, port, store_path)`` tuples: it preserves the
+    identity of EACH wire, so two wires that alias the same port name or the same store
+    path cannot mask a dropped or duplicated wire the flattened sets would silently
+    collapse. Compilation must leave this whole structure identical (schemas may differ
+    only at declared refine paths)."""
+    ports, wired, wires = set(), set(), set()
+    for proc_path, node in _iter_processes_with_paths(state):
+        for direction, wiring in (("input", node.get("inputs") or {}),
+                                  ("output", node.get("outputs") or {})):
             for port, path in wiring.items():
                 ports.add(port)
                 wired.add(tuple(path))
-    return {"ports": ports, "wired_store_paths": wired}
+                wires.add((proc_path, direction, port, tuple(path)))
+    return {"ports": ports, "wired_store_paths": wired, "wires": frozenset(wires)}
 
 
 # ── ergonomic object API ───────────────────────────────────────────────────────
