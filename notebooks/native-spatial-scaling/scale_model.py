@@ -18,7 +18,7 @@ from process_bigraph import Process,Step,allocate_core
 from process_bigraph.composite_spec import CompositeSpec
 from process_bigraph.native import compile_host,execute
 from viva_compiler import build,plan,materialize
-from viva_compiler.native import Provider,compile_native,abi_type
+from viva_compiler.native import Provider,compile_native,compile_native_template,abi_type
 from process_bigraph.native.bridge import Kernel
 
 HERE=Path(__file__).resolve().parent
@@ -32,6 +32,7 @@ PINS={"bigraph-schema":"175dda94e5e40704c2b24f640d94a3dfb9ff399a",
  "spatio-flux-base":"504402cc39a35e5021b2d88ba6e7c774a066f6f6"}
 def leaf(package,relative,vendor):
     local=ROOT/"vendor"/vendor/relative
+    if not local.is_file():local=ROOT.parent/"native-scale"/"vendor"/vendor/relative
     p=local if local.is_file() else distribution(package).locate_file(relative)
     spec=importlib.util.spec_from_file_location(package.replace("-","_")+"_native_leaf",p)
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -53,8 +54,11 @@ class Params:
     rate1:float=.30
     rate2:float=.38
     block:int=BLOCK
+    gain2:float|None=None
     def __post_init__(self):
-        if self.side<4 or self.grid<2 or self.side%2 or self.blocks<1 or self.block<1 or self.gain<0 or self.diffusion<0:raise ValueError("unsupported parameters")
+        if self.side<4 or self.grid<2 or self.side%2 or self.blocks<1 or self.block<1 or self.gain<0 or (self.gain2 is not None and self.gain2<0) or self.diffusion<0:raise ValueError("unsupported parameters")
+    @property
+    def gains(self):return (self.gain,self.gain if self.gain2 is None else self.gain2)
     @property
     def n(self):return self.side**2
     @property
@@ -70,7 +74,7 @@ class Params:
         b=np.exp(2*(np.cos(X-4.2)+np.cos(Y-2.1)));b=.15*b/b.mean()
         fields=np.stack([a,b,np.zeros_like(a)])
         occ=occupancy(pos,types,self.grid,self.L)
-        control=feedback(fields,self.gain)
+        control=feedback(fields,self.gains)
         return dict(fields=fields,positions=pos,types=types,occupancy=occ,control=control,reacted=fields.copy(),md_tick=0,reaction_tick=0,diff_tick=0,conversion=0.,mass_error=0.,particle_count=self.n)
 
 def occupancy(pos,types,g,L):
@@ -78,7 +82,7 @@ def occupancy(pos,types,g,L):
     return np.bincount((types-1)*g*g+xy[:,1]*g+xy[:,0],minlength=2*g*g).reshape(2,g,g).astype(np.int64)
 def feedback(fields,gain):
     g=fields.shape[1];x=(np.arange(g)+.5)*2*np.pi/g;X,Y=np.meshgrid(x,x)
-    return np.array([v for A in fields[:2] for v in (gain*2*np.mean(A*np.sin(X)),-gain*2*np.mean(A*np.cos(X)),gain*2*np.mean(A*np.sin(Y)),-gain*2*np.mean(A*np.cos(Y)))])
+    return np.array([v for A,gain in zip(fields[:2],([gain,gain] if np.isscalar(gain) else gain)) for v in (gain*2*np.mean(A*np.sin(X)),-gain*2*np.mean(A*np.cos(X)),gain*2*np.mean(A*np.sin(Y)),-gain*2*np.mean(A*np.cos(Y)))])
 
 def write_assets(p,folder):
     folder=Path(folder).resolve();folder.mkdir(parents=True,exist_ok=True)
@@ -103,7 +107,7 @@ def write_assets(p,folder):
     configs["md"]=a.prepare_manifest(folder/"md.cfg",script,count=p.n,dt=DT,bounds=[(0,L),(0,L)],controls=controls)
     for role in ("reaction","diffusion","sense"):
         configs[role]=b.prepare_manifest(folder/(role+".cfg"),role,grid=p.grid,count=p.n,length=L,dt=DT,rates=(p.rate1,p.rate2),
-          diffusion=(p.diffusion,p.diffusion*.75,p.diffusion*.6),max_dt=.1,gains=(p.gain,p.gain),total=float(i["fields"].sum()))
+          diffusion=(p.diffusion,p.diffusion*.75,p.diffusion*.6),max_dt=.1,gains=p.gains,total=float(i["fields"].sum()))
     return i,configs,(str(data),str(script))
 
 def shape_type(dt,shape):
@@ -174,21 +178,24 @@ def core_for():
     core=allocate_core(strict=True)
     for role,cls in CLASSES.items():core.register_link(cls.__name__,cls);core.register_contract(cls.__name__,cls.contract)
     return core
-def compile_model(p,folder):
-    core=core_for();initial,cfg,assets=write_assets(p,folder)
+def compile_model(p,folder=None,*,deferred=False):
+    """Build the same graph with inline defaults (legacy) or typed runtime slots."""
+    core=core_for()
+    if deferred:initial=None;cfg={r:"" for r in CLASSES};assets=()
+    else:initial,cfg,assets=write_assets(p,folder)
     lib={r:str((BUILD/("liblammps.so" if r=="md" else "libspatio.so")).resolve()) for r in CLASSES}
     fs={r:face(r,p.grid,p.n) for r in CLASSES};types={}
     def store_name(role,d,k):return {"md":"md_tick","reaction":"reaction_tick","diffusion":"diff_tick"}[role] if d=="outputs" and k=="tick" else k
     for r,f in fs.items():
         for d,ports in f.items():
             for k,t in ports.items():types[store_name(r,d,k)]=shape_type(*t)
-    stores={k:{"_type":t,"_default":initial[k].tolist() if isinstance(initial[k],np.ndarray) else initial[k]} for k,t in types.items()}
+    stores={k:{"_type":t} if deferred else {"_type":t,"_default":initial[k].tolist() if isinstance(initial[k],np.ndarray) else initial[k]} for k,t in types.items()}
     world=checked_fill(core,checked_tensor({"stores":stores},{r:Site() for r in CLASSES}),{r:{"_type":r+"_mechanism"} for r in CLASSES})
     source=CompositeSpec(id="spatial-cascade",name="Two catalysts / three fields",state={"world":world},fidelity="real").to_document(core=core,emit=False)["state"]
     rules=[];bindings={};native={}
     for r,cls in CLASSES.items():
         role="process" if r in ("md","reaction") else "step"
-        f=fs[r];config={"grid":p.grid,"count":p.n,"library":lib[r],"manifest":str(cfg[r]),"block":p.block}
+        f=fs[r];config={"grid":p.grid,"count":p.n,"library":lib[r],"manifest":"@run-config" if deferred else str(cfg[r]),"block":p.block}
         edge={"_type":role,"address":{"_type":"site","_sort":cls.__name__},"config":config,
           **{d:{k:["stores",store_name(r,d,k)] for k in ports} for d,ports in f.items()}}
         if role=="process":edge["interval"]=p.interval
@@ -199,16 +206,37 @@ def compile_model(p,folder):
         edge["address"]["_sort"]=sort
         bindings["world/"+r+"_edge"]={"handler":cls.__name__}
         native["local:"+cls.__name__]=Provider(lib[r],str(cfg[r]),f["inputs"],f["outputs"],DT,assets if r=="md" else ())
-    pins={**PINS,"lammps":version("lammps"),"native_provider_files":{r:sha256(Path(lib[r]).read_bytes()).hexdigest() for r in CLASSES},"config_assets":{str(x):sha256(Path(x).read_bytes()).hexdigest() for x in [*cfg.values(),*assets]}}
+    pins={**PINS,"lammps":version("lammps"),"native_provider_files":{r:sha256(Path(lib[r]).read_bytes()).hexdigest() for r in CLASSES},"config_assets":{} if deferred else {str(x):sha256(Path(x).read_bytes()).hexdigest() for x in [*cfg.values(),*assets]}}
     # Provider files, source and exact configuration are immutable in the receipt.
     start=time.perf_counter()
     result=build(source,bindings,core,rules=rules,abstract_types={r+"_mechanism" for r in CLASSES},store_semantics={("world","stores",k):sem(k) for k in stores},source_pins=pins)
     if result.realization is None:raise RuntimeError(result.receipt.findings)
     scalar=("conversion","mass_error","particle_count","md_tick","reaction_tick","diff_tick")
     snaps=("fields","positions","types","occupancy","control")
-    np_plan=compile_native(result.realization,core,native,blocks=p.blocks,observables={("world","stores",k):k for k in scalar},snapshots={("world","stores",k):k for k in snaps})
+    obs={("world","stores",k):k for k in scalar};snapshots={("world","stores",k):k for k in snaps}
+    if deferred:
+        slots=[("world","stores",k) for k in ("fields","occupancy","control")]
+        np_plan=compile_native_template(result.realization,core,native,initial_slots=slots,observables=obs,snapshots=snapshots)
+    else:np_plan=compile_native(result.realization,core,native,blocks=p.blocks,observables=obs,snapshots=snapshots)
     ct=time.perf_counter()-start
     return core,result,np_plan,ct,initial
+
+def bind_template(p,template,folder,asset_dir,*,transfer="borrow-safe",snapshots=True):
+    # Reject shape/clock changes; these necessarily require a separate template.
+    md=next(m for m in template.plan.modules if m.id=="world.md_edge")
+    re=next(m for m in template.plan.modules if m.id=="world.reaction_edge")
+    if md.outputs["positions"][1]!=(p.n,2) or re.inputs["fields"][1]!=(3,p.grid,p.grid) or template.plan.block_ticks!=p.block:
+        raise ValueError("experiment changes structural face/clock")
+    initial,cfg,assets=write_assets(p,folder)
+    configs={"world."+r+"_edge":(str(cfg[r]),assets if r=="md" else ()) for r in CLASSES}
+    values={path:initial[path[-1]] for path,_,_ in template.slots}
+    plan=template.instantiate(blocks=p.blocks,configs=configs,initial_values=values,asset_dir=asset_dir,transfer=transfer)
+    # Removing snapshots only changes the readout workload, not physics; retain
+    # the requested output set in each execution plan and its content identity.
+    if not snapshots:
+        from dataclasses import replace
+        plan=replace(plan,snapshots=())
+    return plan,initial
 
 def native_run(p,nplan,out):
     start=time.perf_counter();out=Path(out);traj=execute(BUILD/"viva-host",nplan,out)

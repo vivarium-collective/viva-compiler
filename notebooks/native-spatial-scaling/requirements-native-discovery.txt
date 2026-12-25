@@ -1,0 +1,16 @@
+# Experimental stacked branches; use an isolated environment
+bigraph-schema @ git+https://github.com/vivarium-collective/bigraph-schema.git@175dda94e5e40704c2b24f640d94a3dfb9ff399a
+process-bigraph @ git+https://github.com/vivarium-collective/process-bigraph.git@22e3b9eb624b6808bc4d168ff5347207e29e8151
+viva-compiler @ git+https://github.com/vivarium-collective/viva-compiler.git@6c037d64473aaed23217c3f578aa119a672ef8cf
+viva-lammps @ git+https://github.com/vivarium-collective/viva-lammps.git@5bbee07d06aaf36f47f8e9fe6a122981420f5656
+spatio-flux @ git+https://github.com/vivarium-collective/spatio-flux.git@c77ef266ed4f5baf1775a05dae7eeedc231d581d
+viva-discovery-engine @ git+https://github.com/vivarium-collective/discovery-engine.git@40a0a49c538aed1a1f19af2cc748459faafbdd2a
+viva-emitters[parquet]==0.4.8
+lammps==2025.7.22.4.0
+mpich==5.0.3
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+nbformat==5.11.1
+matplotlib-inline==0.2.2
+jupyter

@@ -1,0 +1,74 @@
+[
+  {
+    "filename": "01_Guided_Catalysts.mp4",
+    "cycle": "cycle-1",
+    "scale_transfer": false,
+    "record_id": "d6c7f774ea7516f87ca1170dd98616a8063bf6903a0b4a63674b60dcfc28644c",
+    "execution_id": "sha256:e3c1bd2b659fe9506f29ed0f994cd26f1e9f46232da38eb910543c9ad0251bca",
+    "measure": "alignment1",
+    "selected_value": 1.1571793716563683,
+    "parameters": {
+      "side": 64,
+      "grid": 64,
+      "seed": 506,
+      "blocks": 8,
+      "gain": 10.0,
+      "diffusion": 0.015,
+      "rate1": 0.3,
+      "rate2": 0.38,
+      "block": 50,
+      "gain2": 10.0
+    },
+    "frames": 9,
+    "final_replay_matches_full_original": true,
+    "duration_s": 7.2
+  },
+  {
+    "filename": "02_Reaction_Cascade.mp4",
+    "cycle": "cycle-2",
+    "scale_transfer": false,
+    "record_id": "661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97",
+    "execution_id": "sha256:77721d188d636f82819b1c4d1706fbb48fea3d85a035e4537ee3dadf2461905d",
+    "measure": "conversion",
+    "selected_value": 0.20106666221324418,
+    "parameters": {
+      "side": 64,
+      "grid": 64,
+      "seed": 503,
+      "blocks": 8,
+      "gain": 10.0,
+      "diffusion": 0.015,
+      "rate1": 0.3,
+      "rate2": 0.7,
+      "block": 50,
+      "gain2": 10.0
+    },
+    "frames": 9,
+    "final_replay_matches_full_original": true,
+    "duration_s": 7.2
+  },
+  {
+    "filename": "03_Large_Spatial_Investigation.mp4",
+    "cycle": "cycle-2",
+    "scale_transfer": true,
+    "record_id": "35f43001951d846d95ffdf0b8cf2d696bf1e745cf7fa9eff5fd57d8244459ac7",
+    "execution_id": "sha256:e51d345c989974f0307d31987a6ef940229aeda82c0ac1ef27a00ee45a5486c0",
+    "measure": "conversion",
+    "selected_value": 0.18996586188581763,
+    "parameters": {
+      "side": 128,
+      "grid": 128,
+      "seed": 503,
+      "blocks": 8,
+      "gain": 10.0,
+      "diffusion": 0.015,
+      "rate1": 0.3,
+      "rate2": 0.7,
+      "block": 50,
+      "gain2": 10.0
+    },
+    "frames": 9,
+    "final_replay_matches_full_original": true,
+    "duration_s": 7.2
+  }
+]

@@ -103,3 +103,33 @@ def test_compile_feedback_initial_snapshot(core,tmp_path):
     r=build(d,{},core);assert r.realization
     with pytest.raises(CompileError,match="missing explicit generation-zero"):
         compile_native(r.realization,core,{"local:Loop":p},blocks=2,observables={})
+
+def test_reusable_native_template(core,tmp_path):
+    from viva_compiler.native import Provider,compile_native_template
+    import numpy as np
+    class LoopTemplate(Process):
+        contract=ProcessContract(face={"inputs":{"x":"overwrite[float]"},"outputs":{"y":"overwrite[float]"}})
+        def inputs(self):return self.contract.face["inputs"]
+        def outputs(self):return self.contract.face["outputs"]
+        def update(self,state,interval):return {"y":state["x"]}
+    core.register_link("LoopTemplate",LoopTemplate)
+    d={"x":{"_type":"overwrite[float]"},
+       "p":{"_type":"process","interval":1.,"address":"local:LoopTemplate","inputs":{"x":["x"]},"outputs":{"y":["x"]}}}
+    r=build(d,{},core);assert r.realization,r.receipt.findings
+    lib=tmp_path/"mock.so";lib.touch()
+    providers={"local:LoopTemplate":Provider(str(lib),"",{"x":("f64",())},{"y":("f64",())},.1)}
+    with pytest.raises(CompileError,match="deferred initial slot"):
+        compile_native_template(r.realization,core,providers,initial_slots=[],observables={})
+    t=compile_native_template(r.realization,core,providers,initial_slots=[("x",)],observables={("x",):"x"})
+    args=dict(blocks=2,configs={"p":("",())},asset_dir=tmp_path/"assets")
+    a=t.instantiate(**args,initial_values={("x",):3.0})
+    b=t.instantiate(**args,initial_values={("x",):4.0})
+    assert a.template_id==b.template_id==t.id and a.initials[0].sha256!=b.initials[0].sha256
+    assert a.receipt()["plan_id"]!=b.receipt()["plan_id"]
+    with pytest.raises(CompileError,match="missing or extra initial"):
+        t.instantiate(**args,initial_values={})
+    with pytest.raises(ValueError,match="nonfinite"):
+        t.instantiate(**args,initial_values={("x",):np.nan})
+    lib.write_bytes(b"changed")
+    with pytest.raises(CompileError,match="binary changed"):
+        t.instantiate(**args,initial_values={("x",):1.})
