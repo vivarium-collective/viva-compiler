@@ -1,0 +1,1651 @@
+{
+  "scope": "synthetic reduced-unit scientific inquiry; no empirical discovery",
+  "engine": "viva-discovery-engine 0.9.10 with main Increment 4 planner, budget, utility source overlay",
+  "cycles": [
+    {
+      "id": "cycle-1",
+      "question": {
+        "id": "q-guidance",
+        "question": "When does substrate guidance produce greater catalyst\u2013substrate colocalization than passive thermal motion?",
+        "source": "authored"
+      },
+      "measure": "alignment1",
+      "axis": "diffusion",
+      "prediction_table": [
+        {
+          "hypothesis": "dual_guidance",
+          "diffusion": 0.015,
+          "mean": 1.1129504897718434,
+          "sd": 0.017561821089514797,
+          "n": 4,
+          "values": [
+            1.130865866952546,
+            1.124706820225286,
+            1.0945177263284447,
+            1.1017115455810973
+          ],
+          "uncertainty": 0.017561821089514797,
+          "records": [
+            "015d1d4a3838260d7e6b2e1143e78ef25b2385ac564689d49d6559a3744e064c",
+            "b322de9f168005f2e1f8d5006671e85e2d8b0edf47da8de6e215485a5039575a",
+            "68c827adc632668b06989c20fa0357acdba91ff3679cc619c6c3daac20b7e927",
+            "c2963487bad49ee6c0017a3a63336e6c49b80954549198e28781486b67a9feff"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "diffusion": 0.08,
+          "mean": 1.1229922349830954,
+          "sd": 0.021421265181656036,
+          "n": 4,
+          "values": [
+            1.1393367114241404,
+            1.1436156770433248,
+            1.1051524939588941,
+            1.1038640575060223
+          ],
+          "uncertainty": 0.021421265181656036,
+          "records": [
+            "808d81d50c9d39dbd338b72e12b447ac08ab0f4c176ce6cd513cb2698b110ceb",
+            "b65524316d8124297fc511c15f7f88d45e57e16961566311b8aef567bd24c51a",
+            "81ff2bcfc8ab667dc8384039186d173610cfc756b1d6197e6bc9df13df616a1a",
+            "a843286081784d2d6a709da1745b9b6cfebb170d75b06c43383892e9476ad65d"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "diffusion": 0.35,
+          "mean": 1.142525042234519,
+          "sd": 0.02518415611556045,
+          "n": 4,
+          "values": [
+            1.167455892115281,
+            1.1607727349873478,
+            1.118106785304504,
+            1.1237647565309428
+          ],
+          "uncertainty": 0.02518415611556045,
+          "records": [
+            "48fb889065955ba031f3a249daac2ee425515b1abecfb5a1994bf9c6e3f5f2a1",
+            "c63afddb40f4e433898e4f162df80269d0f72f3705de132c57e62742980754bf",
+            "d5f098041e52b7013ffdcd9cd075ff9010633c1cdbd69dd8e5dac167916bc1e3",
+            "08a4b68852ff3bad895035de73fb6e534b950c3ddbfcbbb0af8af05ba8825bbf"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "diffusion": 0.7,
+          "mean": 1.1648564704542765,
+          "sd": 0.020037626847213757,
+          "n": 4,
+          "values": [
+            1.1858998362353093,
+            1.1779507788231365,
+            1.1497299149975955,
+            1.1458453517610654
+          ],
+          "uncertainty": 0.020037626847213757,
+          "records": [
+            "1277dbc7f68f3ab452a4b95e2a0d46c4cbdf03b532215e147ab12df08bc179c9",
+            "9434417c16d764c6abda958011d156330811667b056a24898af856d3331b1d09",
+            "c21649cf464c9d1aa48193fd7323864ccb0da11720b4d52713a48b84125d66fd",
+            "a851836ae7d97395751b97f2e6ee1355bd0f6b6f4186991f32a0f27c564b633e"
+          ]
+        },
+        {
+          "hypothesis": "passive",
+          "diffusion": 0.015,
+          "mean": 0.597689047840559,
+          "sd": 0.02862602383969392,
+          "n": 4,
+          "values": [
+            0.6158201861134041,
+            0.6276376831412047,
+            0.579848212502745,
+            0.5674501096048823
+          ],
+          "uncertainty": 0.02862602383969392,
+          "records": [
+            "55fc5866662aa2b62514a9346c1d6625b768e1c11ef66150aacff135ceaceb1c",
+            "4352be02fa8457b39eb576c6454215a38dceb5a0273a44bcaa632fe0b55b1839",
+            "1b00bafece705637384a865c9b6aa03d4eeb49e01d74a610f4660012dad79166",
+            "c33bb7fec264c298526c547ca0c9cf3ee7a85ba89197adcc4f28888762b6f637"
+          ]
+        },
+        {
+          "hypothesis": "passive",
+          "diffusion": 0.08,
+          "mean": 0.6759083907230217,
+          "sd": 0.02624101066662184,
+          "n": 4,
+          "values": [
+            0.6918866572805535,
+            0.7037820231842495,
+            0.6599838164674638,
+            0.6479810659598197
+          ],
+          "uncertainty": 0.02624101066662184,
+          "records": [
+            "6eedb7a0a8e59ea872a2fec845271f3b2660366b030e36126942b5cfec075557",
+            "ad79cf41549c29636c6dc0d530dc99ff447b53da1cd7f62dbf157f794fc6be18",
+            "0794c7eda80ad91f2fdcd49ecbac70dcc89a3beec7756f8f357f38393adc2149",
+            "8136c1fa2f0f801495a56752f7befbafd3897885f3a2682dfe07782be57e400f"
+          ]
+        },
+        {
+          "hypothesis": "passive",
+          "diffusion": 0.35,
+          "mean": 0.8326379499068227,
+          "sd": 0.022382139137117642,
+          "n": 4,
+          "values": [
+            0.846063261643181,
+            0.8569485612301592,
+            0.8169033327837985,
+            0.8106366439701521
+          ],
+          "uncertainty": 0.022382139137117642,
+          "records": [
+            "fe7ddf647ce5d8b16c79d9ead696a30c8fd26379b724e0d7679ad40deab8719c",
+            "946e495cfe16b3fb868f851d4fb86d8eb19120eab2bdc1d3cd7aeeb6b6ca9cc2",
+            "f7799631416e8eaf4f2a7c9b1c2715c3939f7aadcb98c8b71888e67fe241544c",
+            "9324cc4cf85be5cb74d414ab0c69dcbfcbf1de8f013ef6ec7476d84f105a9f66"
+          ]
+        },
+        {
+          "hypothesis": "passive",
+          "diffusion": 0.7,
+          "mean": 0.9033968100461419,
+          "sd": 0.020957800511878424,
+          "n": 4,
+          "values": [
+            0.9167873767856444,
+            0.9257342280707963,
+            0.88629970671078,
+            0.8847659286173473
+          ],
+          "uncertainty": 0.020957800511878424,
+          "records": [
+            "7e93bc6d82fde221f820adaf9ae7b76e1a9645b0802ccfc096dc4ef8a1588e3f",
+            "9bb28a645320008ff0613463d03ffcb79a7f90393b5af9facd483848fb891941",
+            "f47211aafd5e7fe54fec7cdaf083879eabdb94ebe533b82ae7a0471c0575f49c",
+            "18ebea2fdb5f27a6b38c93cfcc92ae7a8bb4bdced3ccfd7583cd2efda94f84a3"
+          ]
+        }
+      ],
+      "design": {
+        "design": {
+          "id": "design:cycle-1:invented",
+          "study": "cycle-1",
+          "method": "perturbation-search",
+          "invented_regime": {
+            "diffusion": 0.015
+          },
+          "score": 0.9177346093224529,
+          "n_candidates": 4,
+          "hypothesis_contrast": [
+            "hp:b30397f4c0db",
+            "hp:0aab0a2f9601"
+          ],
+          "interventions": [
+            {
+              "hypothesis": "hp:b30397f4c0db",
+              "when": {
+                "diffusion": 0.015
+              }
+            },
+            {
+              "hypothesis": "hp:0aab0a2f9601",
+              "when": {
+                "diffusion": 0.015
+              }
+            }
+          ],
+          "controls": [
+            {
+              "name": "passive",
+              "role": "matched_baseline"
+            },
+            {
+              "name": "reaction_off",
+              "role": "negative_control"
+            }
+          ],
+          "predictions": [
+            {
+              "hypothesis_id": "hp:b30397f4c0db",
+              "intervention": {
+                "diffusion": 0.015
+              },
+              "predicted": {
+                "value": 1.1129504897718434,
+                "uncertainty": 0.017561821089514797
+              }
+            },
+            {
+              "hypothesis_id": "hp:0aab0a2f9601",
+              "intervention": {
+                "diffusion": 0.015
+              },
+              "predicted": {
+                "value": 0.597689047840559,
+                "uncertainty": 0.02862602383969392
+              }
+            }
+          ],
+          "control_issues": [],
+          "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'diffusion': 0.015} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.918)."
+        },
+        "abstention": null
+      },
+      "model_versions": {
+        "dual_guidance": {
+          "id": "mv:8459d3ccc3829a27",
+          "composite": "spatial-native-cascade",
+          "params": {
+            "side": 64,
+            "grid": 64,
+            "blocks": 8,
+            "gain": 10.0,
+            "diffusion": 0.08,
+            "rate1": 0.3,
+            "rate2": 0.38,
+            "block": 50,
+            "gain2": 10.0,
+            "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+          },
+          "parent_ids": [],
+          "origin": {
+            "kind": "authored",
+            "question": "q-guidance"
+          }
+        },
+        "passive": {
+          "id": "mv:9dd78ab83770ce24",
+          "composite": "spatial-native-cascade",
+          "params": {
+            "side": 64,
+            "grid": 64,
+            "blocks": 8,
+            "gain": 0.0,
+            "diffusion": 0.08,
+            "rate1": 0.3,
+            "rate2": 0.38,
+            "block": 50,
+            "gain2": 0.0,
+            "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+          },
+          "parent_ids": [],
+          "origin": {
+            "kind": "authored",
+            "question": "q-guidance"
+          }
+        }
+      },
+      "candidate_requests": 40,
+      "candidate_runs": 32,
+      "candidate_allocation": 32.0,
+      "status": "completed",
+      "preregistration": {
+        "regime": {
+          "diffusion": 0.015
+        },
+        "registered_predictions": [
+          {
+            "id": "pred:hp:b30397f4c0db:0",
+            "hypothesis_id": "hp:b30397f4c0db",
+            "intervention": {
+              "diffusion": 0.015
+            },
+            "observable": "alignment1",
+            "expected": {
+              "low": 1.0778268475928139,
+              "high": 1.148074131950873
+            },
+            "model_version": "mv:8459d3ccc3829a27",
+            "falsifier": "alignment1 outside {'low': 1.0778268475928139, 'high': 1.148074131950873} under {'diffusion': 0.015}",
+            "label": "dual_guidance"
+          },
+          {
+            "id": "pred:hp:0aab0a2f9601:0",
+            "hypothesis_id": "hp:0aab0a2f9601",
+            "intervention": {
+              "diffusion": 0.015
+            },
+            "observable": "alignment1",
+            "expected": {
+              "low": 0.5404370001611711,
+              "high": 0.6549410955199468
+            },
+            "model_version": "mv:9dd78ab83770ce24",
+            "falsifier": "alignment1 outside {'low': 0.5404370001611711, 'high': 0.6549410955199468} under {'diffusion': 0.015}",
+            "label": "passive"
+          }
+        ],
+        "decision_rule": {
+          "observable": "alignment1",
+          "arms": [
+            {
+              "hypothesis": "hp:b30397f4c0db",
+              "intervention": {
+                "diffusion": 0.015
+              },
+              "supports_if": {
+                "low": 1.0778268475928139,
+                "high": 1.148074131950873
+              }
+            },
+            {
+              "hypothesis": "hp:0aab0a2f9601",
+              "intervention": {
+                "diffusion": 0.015
+              },
+              "supports_if": {
+                "low": 0.5404370001611711,
+                "high": 0.6549410955199468
+              }
+            }
+          ],
+          "rule": "Under each intervention, the hypothesis whose expected band the measured alignment1 satisfies is supported for that regime; a competing hypothesis whose band is violated is weakened. A value outside EVERY predicted band is an anomaly \u2014 neither hypothesis anticipated it; generate a new hypothesis.",
+          "precommitted": true
+        },
+        "arms": {
+          "dual_guidance": {
+            "gain": 10.0,
+            "gain2": 10.0,
+            "diffusion": 0.015
+          },
+          "passive": {
+            "gain": 0.0,
+            "gain2": 0.0,
+            "diffusion": 0.015
+          },
+          "reaction_off": {
+            "gain": 0.0,
+            "gain2": 0.0,
+            "rate1": 0.0,
+            "rate2": 0.0,
+            "diffusion": 0.015
+          }
+        },
+        "reference_arm": "dual_guidance",
+        "seeds": [
+          501,
+          502,
+          503,
+          504,
+          505,
+          506
+        ],
+        "scope": "simulated held-out reference; heuristic +/- 2 sample SD bands, not calibrated CIs; predictions fixed before execution"
+      },
+      "evaluation": {
+        "observed": {
+          "mean": 1.1271351119703465,
+          "sd": 0.01858547248337204,
+          "n": 6,
+          "values": [
+            1.1313115251503822,
+            1.101003581885064,
+            1.116669458022862,
+            1.1307511536038033,
+            1.1258955815035996,
+            1.1571793716563683
+          ]
+        },
+        "verdicts": {
+          "dual_guidance": "provisionally-supported",
+          "passive": "contested"
+        },
+        "arm_statistics": {
+          "dual_guidance": {
+            "conversion": {
+              "mean": 0.13920446282066293,
+              "sd": 0.0006153555554071863,
+              "n": 6,
+              "values": [
+                0.1383726294959268,
+                0.13879600322086136,
+                0.13929053898096994,
+                0.13969017983984064,
+                0.14007151204115298,
+                0.13900591334522588
+              ]
+            },
+            "alignment1": {
+              "mean": 1.1271351119703465,
+              "sd": 0.01858547248337204,
+              "n": 6,
+              "values": [
+                1.1313115251503822,
+                1.101003581885064,
+                1.116669458022862,
+                1.1307511536038033,
+                1.1258955815035996,
+                1.1571793716563683
+              ]
+            },
+            "alignment2": {
+              "mean": 0.9363478413407527,
+              "sd": 0.026689001528272947,
+              "n": 6,
+              "values": [
+                0.9277680027895049,
+                0.9198121531452307,
+                0.9884949948223277,
+                0.9164565355273364,
+                0.9388600177908096,
+                0.9266953439693072
+              ]
+            }
+          },
+          "passive": {
+            "conversion": {
+              "mean": 0.06834151828287392,
+              "sd": 0.0022416243173553024,
+              "n": 6,
+              "values": [
+                0.06982694219542054,
+                0.06697398225380115,
+                0.06944587460941731,
+                0.06827466607909298,
+                0.06466896998498854,
+                0.07085867457452291
+              ]
+            },
+            "alignment1": {
+              "mean": 0.600119811105002,
+              "sd": 0.022659726042567722,
+              "n": 6,
+              "values": [
+                0.6153292824207822,
+                0.5931341200599128,
+                0.5713304149519073,
+                0.5914001726168955,
+                0.5929276777403648,
+                0.6365971988401498
+              ]
+            },
+            "alignment2": {
+              "mean": 0.3097553982365004,
+              "sd": 0.028364944723157245,
+              "n": 6,
+              "values": [
+                0.3518623320630023,
+                0.32141037228772,
+                0.3269425711172664,
+                0.2954779645597624,
+                0.27930577079877944,
+                0.2835333785924719
+              ]
+            }
+          },
+          "reaction_off": {
+            "conversion": {
+              "mean": 1.3618816691071343e-18,
+              "sd": 0.0,
+              "n": 6,
+              "values": [
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18
+              ]
+            },
+            "alignment1": {
+              "mean": 0.9947381725701042,
+              "sd": 0.028474210450805334,
+              "n": 6,
+              "values": [
+                1.0006825062519054,
+                0.9687151946241969,
+                0.9601364547356459,
+                1.0075766262961092,
+                0.992165559545433,
+                1.0391526939673346
+              ]
+            },
+            "alignment2": {
+              "mean": 0.9930833110943835,
+              "sd": 0.02295156218329959,
+              "n": 6,
+              "values": [
+                1.0100717436089195,
+                0.9740767038564928,
+                0.9906646084842473,
+                0.9896287231296901,
+                0.9659236490130223,
+                1.0281344384739293
+              ]
+            }
+          }
+        },
+        "paired_effects": {
+          "conversion": [
+            0.06854568730050625,
+            0.07182202096706021,
+            0.06984466437155262,
+            0.07141551376074766,
+            0.07540254205616444,
+            0.06814723877070297
+          ],
+          "alignment1": [
+            0.5159822427296,
+            0.5078694618251512,
+            0.5453390430709547,
+            0.5393509809869078,
+            0.5329679037632348,
+            0.5205821728162185
+          ],
+          "alignment2": [
+            0.5759056707265026,
+            0.5984017808575106,
+            0.6615524237050614,
+            0.620978570967574,
+            0.6595542469920301,
+            0.6431619653768352
+          ]
+        },
+        "effect": {
+          "conversion": 0.070862944537789,
+          "alignment1": 0.5270153008653445,
+          "alignment2": 0.6265924431042522
+        },
+        "scale_transfer": {
+          "dual_guidance": {
+            "conversion": {
+              "mean": 0.1322362533814475,
+              "sd": 0.0010606168255686873,
+              "n": 3,
+              "values": [
+                0.13262132765836804,
+                0.13103689133188304,
+                0.13305054115409146
+              ]
+            },
+            "alignment1": {
+              "mean": 1.0151227779937309,
+              "sd": 0.015243165482737703,
+              "n": 3,
+              "values": [
+                1.0065880064595396,
+                1.006058909128254,
+                1.0327214183933995
+              ]
+            },
+            "alignment2": {
+              "mean": 0.8528876342341714,
+              "sd": 0.012486581924289655,
+              "n": 3,
+              "values": [
+                0.8653657562473523,
+                0.8403926095591983,
+                0.8529045368959633
+              ]
+            }
+          },
+          "passive": {
+            "conversion": {
+              "mean": 0.06800263521956677,
+              "sd": 0.0008408420326628122,
+              "n": 3,
+              "values": [
+                0.06835941560709749,
+                0.06860625918180986,
+                0.06704223086979297
+              ]
+            },
+            "alignment1": {
+              "mean": 0.6009769055285933,
+              "sd": 0.005883927011163015,
+              "n": 3,
+              "values": [
+                0.6072201543766957,
+                0.6001762679503028,
+                0.5955342942587813
+              ]
+            },
+            "alignment2": {
+              "mean": 0.2977749984902988,
+              "sd": 0.010351831646645377,
+              "n": 3,
+              "values": [
+                0.30761018032377335,
+                0.2987406309389759,
+                0.28697418420814713
+              ]
+            }
+          }
+        },
+        "reference_authority": "simulated",
+        "emitter_readback": {
+          "rows": 8,
+          "last_conversion": 0.1383726294959268,
+          "record_id": "9b9fea0799249658d55e281db85f2a13922c3b1f4486bf346218ee44e273fd30"
+        }
+      },
+      "synthesis": {
+        "explanation": {
+          "claim": "The registered alignment1 predictions distinguish dual_guidance and passive in this simulated system.",
+          "mechanisms": [
+            "mobile catalysts",
+            "occupancy-scaled first-order cascade",
+            "explicit diffusion",
+            "first-harmonic guidance"
+          ],
+          "competing_hypotheses": [
+            "hp:b30397f4c0db",
+            "hp:0aab0a2f9601"
+          ],
+          "model_versions": [
+            {
+              "id": "mv:8459d3ccc3829a27",
+              "composite": "spatial-native-cascade",
+              "params": {
+                "side": 64,
+                "grid": 64,
+                "blocks": 8,
+                "gain": 10.0,
+                "diffusion": 0.08,
+                "rate1": 0.3,
+                "rate2": 0.38,
+                "block": 50,
+                "gain2": 10.0,
+                "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+              },
+              "parent_ids": [],
+              "origin": {
+                "kind": "authored",
+                "question": "q-guidance"
+              }
+            },
+            {
+              "id": "mv:9dd78ab83770ce24",
+              "composite": "spatial-native-cascade",
+              "params": {
+                "side": 64,
+                "grid": 64,
+                "blocks": 8,
+                "gain": 0.0,
+                "diffusion": 0.08,
+                "rate1": 0.3,
+                "rate2": 0.38,
+                "block": 50,
+                "gain2": 0.0,
+                "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+              },
+              "parent_ids": [],
+              "origin": {
+                "kind": "authored",
+                "question": "q-guidance"
+              }
+            }
+          ],
+          "supporting_observations": [
+            "9b9fea0799249658d55e281db85f2a13922c3b1f4486bf346218ee44e273fd30",
+            "763c54124b906a843a7d49cfc3169f5da2f8effa52b9a83a3049a6a4149783ec",
+            "b91583ae732e3292ef90ac8f301b3b9424efc77365ea27e4d46d02e645d94ff8",
+            "cb415d067932225410c2aae6b409e82681d9f7de1ec162b55a7a7d318993d0cb",
+            "3d6077c3a5874b7f5428fb3370371e12213e0680d7103e08c6567a58d9584d92",
+            "d6c7f774ea7516f87ca1170dd98616a8063bf6903a0b4a63674b60dcfc28644c",
+            "b4f26d13662eda2e5948415447c2301f26bf17e983cbc30ed0c33ada6c458516",
+            "4e0167333869386162a2eff21606b2da2d1914be4de22784c2c8643af6a8524d",
+            "47b7f88162f0bcf731d7face0c85601c9b527b048443f476735f2ff0ba3eb02c",
+            "ab5edc500e9d97754f32ec558aaf6a2b6956960bcd30b8c264ce5d1f8bdfba1a",
+            "45a869f78b7076bb25d9a2acabb9f5113139e29bb324e1b67277fd45821ee621",
+            "bc8bd9133075e3e5d9de11cbc23d1087d79431839a726a52324c1ae7fc0ce2c3",
+            "a0b59509fe7ce835e4c6bcae0f08743ecff90c875df977ca6d1a2dd32729dcb3",
+            "9087b33b0cd1d65c8fd25d372760c37e9feef8f47a67270576d24323d011af2f",
+            "46ee7865be3fdc56fc86b5f4e4c7a2b35a6e17eca6311917bf1d8a3e767deb88",
+            "7e4b92e3e208c2882a348f6367cb3b2c9575263fa0500b9fa83c7aa1c3ed671e",
+            "fb498b484ee3dcc8084b95d562210988ca71bc43b3a351ebb56c84478982efc7",
+            "016953e31c31070914ab9e4ade2ecba69ac7ac01b014d8e6374ed3b4b503ddf5",
+            "a1c1ae8c0451c4821a5bb931d6836f5bb062022cbd4a8475a65b077a55d73e00",
+            "a1f9e686563b0d01f9eb06a11850e478f8be501f4fc34ac10cf17c3f9b63a830",
+            "053eb1edf3e3a93279eb1567ab522b30e876d37455269df333cd767f38cfe13b",
+            "957a81b5b40cd8904725cbc8b0134ced5de2ac01c20338e4622da54c4904476e",
+            "889eaed5b76559ca71dfad2f699ac5094c6f35aa6f4a67e43fcd557762e6e9f6",
+            "e93a9b0bea6e321cdd7b5b24331d4db7202ff329a48014601be12803908dc145"
+          ],
+          "refuting_observations": [],
+          "assumptions": [
+            "synthetic reference",
+            "held-out random seeds",
+            "heuristic prediction bands"
+          ],
+          "scope": "in silico only",
+          "unresolved_alternatives": [
+            "coupling convergence",
+            "empirical validity",
+            "other force laws"
+          ]
+        },
+        "validation_issues": [
+          "3 unresolved alternative(s) \u2014 competing explanations are not ruled out"
+        ],
+        "evidence_fingerprint": "ev:b946d05a694c8f9c",
+        "next_question": "Does guidance of the second catalyst independently improve C production, and which second-stage reaction rates reveal its contribution?",
+        "next_question_trigger": "Held-out colocalization distinguished guidance from passive motion; conversion alone does not identify the downstream mechanism.",
+        "policy": "authored conditional closure; actual engine selects experiment"
+      },
+      "heldout_requests": 42,
+      "heldout_runs": 24,
+      "selected_record": "9b9fea0799249658d55e281db85f2a13922c3b1f4486bf346218ee44e273fd30"
+    },
+    {
+      "id": "cycle-2",
+      "question": {
+        "id": "q-downstream",
+        "question": "Does guidance of the second catalyst independently improve C production, and which second-stage reaction rates reveal its contribution?",
+        "source": "ev:b946d05a694c8f9c",
+        "trigger": "Held-out colocalization distinguished guidance from passive motion; conversion alone does not identify the downstream mechanism."
+      },
+      "measure": "conversion",
+      "axis": "rate2",
+      "prediction_table": [
+        {
+          "hypothesis": "dual_guidance",
+          "rate2": 0.08,
+          "mean": 0.038982274698394936,
+          "sd": 0.000900800518261984,
+          "n": 4,
+          "values": [
+            0.04024748813707637,
+            0.038477647087955306,
+            0.03822141296697292,
+            0.03898255060157514
+          ],
+          "uncertainty": 0.001,
+          "records": [
+            "682ef40578404be113103f62a381ff13d3c421191be94eaaea1165351b64da67",
+            "b964e32677ba53e5b47abfff2717d6b7e1eb2367913b02260d2f5a7763f00e38",
+            "b81687ef8360991b67ff85c79ebc1fd3816150c829c0bf2267776c9037c17092",
+            "871ca00c6c545c98b90f9c0a5e267095276516a07d51bbdf48f5798a246532d2"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "rate2": 0.2,
+          "mean": 0.08605103959895687,
+          "sd": 0.0020687254579844438,
+          "n": 4,
+          "values": [
+            0.08888837508584431,
+            0.08487735640507738,
+            0.08421248591215771,
+            0.0862259409927481
+          ],
+          "uncertainty": 0.0020687254579844438,
+          "records": [
+            "26d1612d09815dc7c6f62c9376c35665cccfdea3e6950c593fcb2e1aadf6f253",
+            "d1fff0f989c1f49147dce985224a599083417147adc00670c9158a5ba98cf3df",
+            "76f116f5e2355cf0976fbcd9f37f98a830e21cf0866232e1a63e4418573e820f",
+            "90e292281b23bb8219aa007b11be0cb2150b8fdfa3ca3821ee56157018de5c87"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "rate2": 0.38,
+          "mean": 0.1381758082408652,
+          "sd": 0.002609766926956682,
+          "n": 4,
+          "values": [
+            0.14196555572041603,
+            0.1374992133814137,
+            0.13600002919402523,
+            0.1372384346676059
+          ],
+          "uncertainty": 0.002609766926956682,
+          "records": [
+            "b3b40d35cbac176d86e2b26daad31b8de5bf149c8e45c705a2b7df71d810f49b",
+            "c5588b3a416d97943645fb7657529e9712280074afa3381f1cda173b49444096",
+            "a85690cf5be8963d3ae2b0bbb1e82c1281ca6c171d6544e8979497c4cc9e4a48",
+            "923deb0112949c875d1eccfe527574819a4a85ae530366f62d320691fd72cf90"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "rate2": 0.7,
+          "mean": 0.197071387987152,
+          "sd": 0.003471118237098543,
+          "n": 4,
+          "values": [
+            0.2016385409428798,
+            0.19619260579353656,
+            0.19326343050328923,
+            0.1971909747089024
+          ],
+          "uncertainty": 0.003471118237098543,
+          "records": [
+            "1b4c09c6d1a4fdf8ee370dc6e865b22c209f47d136239c2364038cdc8fb7f82c",
+            "320e6a30494b1db1b4f032c09bdfd1ad34d4e0d8e9f1f30fceb06cb55e34bd92",
+            "acc0e8518e433d0a5f0da4be333f1edbe19f04889bd873045da24674bbdb381a",
+            "6e8fe9a10b2787afeac265fa2a5efe20ceed80c8773996b9955fd2e4d80f86ce"
+          ]
+        },
+        {
+          "hypothesis": "dual_guidance",
+          "rate2": 1.2,
+          "mean": 0.2467653821540598,
+          "sd": 0.005247033097400973,
+          "n": 4,
+          "values": [
+            0.2537542266350785,
+            0.24359124672108712,
+            0.24199455216407562,
+            0.247721503095998
+          ],
+          "uncertainty": 0.005247033097400973,
+          "records": [
+            "5d9ca4e925b8c4804dfe2e12d169f235a0b2ae9c49dd6ad1d0f64bce53e00e40",
+            "ae21dcf4100a07d838596b348ca7b812085319393dfd8ab2ac4aa414d274ff2b",
+            "c71c4a9759a22e17cda670846844800e974cbe9b7d6cbfff4cd1f89708f18528",
+            "50229eedc0583651ef122a00a704c4156fca5567995c3eba29b6bcbdaacec35b"
+          ]
+        },
+        {
+          "hypothesis": "first_only",
+          "rate2": 0.08,
+          "mean": 0.035916426784041056,
+          "sd": 0.0008012648941559641,
+          "n": 4,
+          "values": [
+            0.03686289163519334,
+            0.03537380731628886,
+            0.035142534187659336,
+            0.0362864739970227
+          ],
+          "uncertainty": 0.001,
+          "records": [
+            "6e55c78afcce498d0cdd4e178421f2e313830ef68b6b085e1dbcd3aadec639b7",
+            "27150dae6955c348cea05a5259a97c4b912fea2e67e5eec10b0c4ba3f1af62c4",
+            "445f47ede2b88fc3d9f048a7f0e0f576a929704938c3b87487c27acf134fdb94",
+            "3daea129f743cdd614963f4dafc0272f5965ddb4c1d9cda8489f4bc07958234b"
+          ]
+        },
+        {
+          "hypothesis": "first_only",
+          "rate2": 0.2,
+          "mean": 0.07906580225880985,
+          "sd": 0.0017226570552701056,
+          "n": 4,
+          "values": [
+            0.08109938794818518,
+            0.0778244195497944,
+            0.07746298053947664,
+            0.07987642099778317
+          ],
+          "uncertainty": 0.0017226570552701056,
+          "records": [
+            "a25cce45c57339ccf6dce96c680ff99d3db831314267964c9c9bf843e6a286e1",
+            "d014fa9ecc20aceea9dd85a5656b987f3611274198df848d677b769849e6ce8b",
+            "ba0f86943a1e1de66bb9a07d8c4d50143fe57b8e54583dbf8732db9294a2de0f",
+            "375f990ba9b7ecaeb31bd14ca7c91f978ccd5085eb05141667f4da0c37d3ef44"
+          ]
+        },
+        {
+          "hypothesis": "first_only",
+          "rate2": 0.38,
+          "mean": 0.12665866691474842,
+          "sd": 0.0026862269555626545,
+          "n": 4,
+          "values": [
+            0.1298305926625141,
+            0.12454044917359916,
+            0.12432289940597453,
+            0.12794072641690585
+          ],
+          "uncertainty": 0.0026862269555626545,
+          "records": [
+            "686f2f1fe6a0c12be1f3b44a2045bd044c6d5820ec0a336045cb355dc570af0f",
+            "972cfa2353efb498bd9406785418433e4a85b5984faf6ef085ac4699b3ec1bcb",
+            "3cd088fdcb20c3807557d67605dbbd249a395f076cd9a27b4e6f3ee64f9fbbf1",
+            "d3b9094bf3c794d0fe8eee691d250e76242ea72834e6dffdd890874e8dc03692"
+          ]
+        },
+        {
+          "hypothesis": "first_only",
+          "rate2": 0.7,
+          "mean": 0.18067285337313593,
+          "sd": 0.0037294833124934907,
+          "n": 4,
+          "values": [
+            0.18506648226590156,
+            0.17730054486208396,
+            0.17786772699900336,
+            0.18245665936555486
+          ],
+          "uncertainty": 0.0037294833124934907,
+          "records": [
+            "23fb4e3bb27da6fc2072254cb9fb327acef3635fec438a00b47f5cc129487cb7",
+            "2c0aeb4f519b05b21e404b63dd32ca2395ad20595924a4e07c1ede11975ccef4",
+            "c680a1a8c0ecd8cb64288e6c839f97c379fa52f7ebc84942443a8d4be90161c9",
+            "bdf92b166c0528d1b3a45e9e0d92d318d6111a540423bc499282e25fd0c64991"
+          ]
+        },
+        {
+          "hypothesis": "first_only",
+          "rate2": 1.2,
+          "mean": 0.22637290360660353,
+          "sd": 0.004634638707986308,
+          "n": 4,
+          "values": [
+            0.23173731326237024,
+            0.22151419714086823,
+            0.22367793811913422,
+            0.22856216590404146
+          ],
+          "uncertainty": 0.004634638707986308,
+          "records": [
+            "e3c72899a8a060bb2e48d4b6868136b9ab0aa2238a45722eeb763e279c3844f4",
+            "788e16088cc058b7bdf0cdde953cde4b7fab282d2a4ed6a4d5ea305663069d4b",
+            "ba1663d6276cc32d67ecdc812a9566ff837fb2732891ab325a11a7abbc34ae88",
+            "633b917dff232cb92e5a9ac3f1a7e9d6fee8993527080f067ba54babdd1fb00c"
+          ]
+        }
+      ],
+      "design": {
+        "design": {
+          "id": "design:cycle-2:invented",
+          "study": "cycle-2",
+          "method": "perturbation-search",
+          "invented_regime": {
+            "rate2": 0.7
+          },
+          "score": 0.6948785964167631,
+          "n_candidates": 5,
+          "hypothesis_contrast": [
+            "hp:3ffbf37312aa",
+            "hp:3b0f203d7c06"
+          ],
+          "interventions": [
+            {
+              "hypothesis": "hp:3ffbf37312aa",
+              "when": {
+                "rate2": 0.7
+              }
+            },
+            {
+              "hypothesis": "hp:3b0f203d7c06",
+              "when": {
+                "rate2": 0.7
+              }
+            }
+          ],
+          "controls": [
+            {
+              "name": "passive",
+              "role": "matched_baseline"
+            },
+            {
+              "name": "reaction_off",
+              "role": "negative_control"
+            }
+          ],
+          "predictions": [
+            {
+              "hypothesis_id": "hp:3ffbf37312aa",
+              "intervention": {
+                "rate2": 0.7
+              },
+              "predicted": {
+                "value": 0.197071387987152,
+                "uncertainty": 0.003471118237098543
+              }
+            },
+            {
+              "hypothesis_id": "hp:3b0f203d7c06",
+              "intervention": {
+                "rate2": 0.7
+              },
+              "predicted": {
+                "value": 0.18067285337313593,
+                "uncertainty": 0.0037294833124934907
+              }
+            }
+          ],
+          "control_issues": [],
+          "analysis_plan": "Run every hypothesis arm under the INVENTED regime {'rate2': 0.7} (plus the declared controls); measure the observable; the regime was chosen to maximize prediction separation (score 0.695)."
+        },
+        "abstention": null
+      },
+      "model_versions": {
+        "dual_guidance": {
+          "id": "mv:0c584f86f7423c11",
+          "composite": "spatial-native-cascade",
+          "params": {
+            "side": 64,
+            "grid": 64,
+            "blocks": 8,
+            "gain": 10.0,
+            "diffusion": 0.015,
+            "rate1": 0.3,
+            "rate2": 0.38,
+            "block": 50,
+            "gain2": 10.0,
+            "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+          },
+          "parent_ids": [
+            "mv:8459d3ccc3829a27",
+            "mv:9dd78ab83770ce24"
+          ],
+          "origin": {
+            "kind": "authored",
+            "question": "q-downstream"
+          }
+        },
+        "first_only": {
+          "id": "mv:ebea39a44f406750",
+          "composite": "spatial-native-cascade",
+          "params": {
+            "side": 64,
+            "grid": 64,
+            "blocks": 8,
+            "gain": 10.0,
+            "diffusion": 0.015,
+            "rate1": 0.3,
+            "rate2": 0.38,
+            "block": 50,
+            "gain2": 0.0,
+            "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+          },
+          "parent_ids": [
+            "mv:8459d3ccc3829a27",
+            "mv:9dd78ab83770ce24"
+          ],
+          "origin": {
+            "kind": "authored",
+            "question": "q-downstream"
+          }
+        }
+      },
+      "candidate_requests": 48,
+      "candidate_runs": 44,
+      "candidate_allocation": 44.0,
+      "status": "completed",
+      "preregistration": {
+        "regime": {
+          "rate2": 0.7
+        },
+        "registered_predictions": [
+          {
+            "id": "pred:hp:3ffbf37312aa:0",
+            "hypothesis_id": "hp:3ffbf37312aa",
+            "intervention": {
+              "rate2": 0.7
+            },
+            "observable": "conversion",
+            "expected": {
+              "low": 0.19012915151295492,
+              "high": 0.2040136244613491
+            },
+            "model_version": "mv:0c584f86f7423c11",
+            "falsifier": "conversion outside {'low': 0.19012915151295492, 'high': 0.2040136244613491} under {'rate2': 0.7}",
+            "label": "dual_guidance"
+          },
+          {
+            "id": "pred:hp:3b0f203d7c06:0",
+            "hypothesis_id": "hp:3b0f203d7c06",
+            "intervention": {
+              "rate2": 0.7
+            },
+            "observable": "conversion",
+            "expected": {
+              "low": 0.17321388674814894,
+              "high": 0.18813181999812292
+            },
+            "model_version": "mv:ebea39a44f406750",
+            "falsifier": "conversion outside {'low': 0.17321388674814894, 'high': 0.18813181999812292} under {'rate2': 0.7}",
+            "label": "first_only"
+          }
+        ],
+        "decision_rule": {
+          "observable": "conversion",
+          "arms": [
+            {
+              "hypothesis": "hp:3ffbf37312aa",
+              "intervention": {
+                "rate2": 0.7
+              },
+              "supports_if": {
+                "low": 0.19012915151295492,
+                "high": 0.2040136244613491
+              }
+            },
+            {
+              "hypothesis": "hp:3b0f203d7c06",
+              "intervention": {
+                "rate2": 0.7
+              },
+              "supports_if": {
+                "low": 0.17321388674814894,
+                "high": 0.18813181999812292
+              }
+            }
+          ],
+          "rule": "Under each intervention, the hypothesis whose expected band the measured conversion satisfies is supported for that regime; a competing hypothesis whose band is violated is weakened. A value outside EVERY predicted band is an anomaly \u2014 neither hypothesis anticipated it; generate a new hypothesis.",
+          "precommitted": true
+        },
+        "arms": {
+          "dual_guidance": {
+            "gain": 10.0,
+            "gain2": 10.0,
+            "rate2": 0.7
+          },
+          "first_only": {
+            "gain": 10.0,
+            "gain2": 0.0,
+            "rate2": 0.7
+          },
+          "passive": {
+            "gain": 0.0,
+            "gain2": 0.0,
+            "rate2": 0.7
+          },
+          "reaction_off": {
+            "gain": 0.0,
+            "gain2": 0.0,
+            "rate1": 0.0,
+            "rate2": 0.0
+          }
+        },
+        "reference_arm": "dual_guidance",
+        "seeds": [
+          501,
+          502,
+          503,
+          504,
+          505,
+          506
+        ],
+        "scope": "simulated held-out reference; heuristic +/- 2 sample SD bands, not calibrated CIs; predictions fixed before execution"
+      },
+      "evaluation": {
+        "observed": {
+          "mean": 0.1988451748300194,
+          "sd": 0.0014911430051874784,
+          "n": 6,
+          "values": [
+            0.19907447379677298,
+            0.19724371902085597,
+            0.20106666221324418,
+            0.19891493343022162,
+            0.19963824027544624,
+            0.19713302024357546
+          ]
+        },
+        "verdicts": {
+          "dual_guidance": "provisionally-supported",
+          "first_only": "contested"
+        },
+        "arm_statistics": {
+          "dual_guidance": {
+            "conversion": {
+              "mean": 0.1988451748300194,
+              "sd": 0.0014911430051874784,
+              "n": 6,
+              "values": [
+                0.19907447379677298,
+                0.19724371902085597,
+                0.20106666221324418,
+                0.19891493343022162,
+                0.19963824027544624,
+                0.19713302024357546
+              ]
+            },
+            "alignment1": {
+              "mean": 1.1214899243719665,
+              "sd": 0.022519312680475023,
+              "n": 6,
+              "values": [
+                1.1235618540334642,
+                1.0843076963500529,
+                1.1156614966097684,
+                1.1485472982628424,
+                1.1164646441351518,
+                1.1403965568405185
+              ]
+            },
+            "alignment2": {
+              "mean": 0.8462117605163776,
+              "sd": 0.03137825509422747,
+              "n": 6,
+              "values": [
+                0.8583649579359574,
+                0.8295480811712819,
+                0.9041619554362302,
+                0.8379317463563166,
+                0.8286872608307446,
+                0.818576561367735
+              ]
+            }
+          },
+          "first_only": {
+            "conversion": {
+              "mean": 0.18163495994204135,
+              "sd": 0.002344070183010768,
+              "n": 6,
+              "values": [
+                0.18049497281742835,
+                0.1859656259975949,
+                0.18031028272607538,
+                0.181750691412818,
+                0.18200190211254372,
+                0.17928628458578771
+              ]
+            },
+            "alignment1": {
+              "mean": 1.066778777433537,
+              "sd": 0.020789614235300156,
+              "n": 6,
+              "values": [
+                1.083060211161316,
+                1.0537360051685443,
+                1.0443452364447696,
+                1.0645280988691503,
+                1.0552804402660299,
+                1.0997226726914127
+              ]
+            },
+            "alignment2": {
+              "mean": 0.7135460680548319,
+              "sd": 0.03636483804363367,
+              "n": 6,
+              "values": [
+                0.6930880794632461,
+                0.7421697458067494,
+                0.7681865738954418,
+                0.6897972743791166,
+                0.7170589887081128,
+                0.6709757460763244
+              ]
+            }
+          },
+          "passive": {
+            "conversion": {
+              "mean": 0.08966118812061079,
+              "sd": 0.003088756594242448,
+              "n": 6,
+              "values": [
+                0.09191329840607745,
+                0.08800677874237109,
+                0.09134733111389197,
+                0.08981458843960279,
+                0.08431604654409049,
+                0.09256908547763094
+              ]
+            },
+            "alignment1": {
+              "mean": 0.600119811105002,
+              "sd": 0.022659726042567722,
+              "n": 6,
+              "values": [
+                0.6153292824207822,
+                0.5931341200599128,
+                0.5713304149519073,
+                0.5914001726168955,
+                0.5929276777403648,
+                0.6365971988401498
+              ]
+            },
+            "alignment2": {
+              "mean": 0.2395691119989332,
+              "sd": 0.027596813247646176,
+              "n": 6,
+              "values": [
+                0.2778959705953895,
+                0.2536512076206133,
+                0.2572565226053262,
+                0.2274558881766395,
+                0.2107646171318364,
+                0.21039046586379415
+              ]
+            }
+          },
+          "reaction_off": {
+            "conversion": {
+              "mean": 1.3618816691071343e-18,
+              "sd": 0.0,
+              "n": 6,
+              "values": [
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18,
+                1.3618816691071343e-18
+              ]
+            },
+            "alignment1": {
+              "mean": 0.9947381725701042,
+              "sd": 0.028474210450805334,
+              "n": 6,
+              "values": [
+                1.0006825062519054,
+                0.9687151946241969,
+                0.9601364547356459,
+                1.0075766262961092,
+                0.992165559545433,
+                1.0391526939673346
+              ]
+            },
+            "alignment2": {
+              "mean": 0.9930833110943835,
+              "sd": 0.02295156218329959,
+              "n": 6,
+              "values": [
+                1.0100717436089195,
+                0.9740767038564928,
+                0.9906646084842473,
+                0.9896287231296901,
+                0.9659236490130223,
+                1.0281344384739293
+              ]
+            }
+          }
+        },
+        "paired_effects": {
+          "conversion": [
+            0.018579500979344632,
+            0.011278093023261077,
+            0.020756379487168797,
+            0.01716424201740363,
+            0.017636338162902526,
+            0.017846735657787743
+          ],
+          "alignment1": [
+            0.0405016428721483,
+            0.030571691181508598,
+            0.07131626016499881,
+            0.08401919939369207,
+            0.061184203869121934,
+            0.04067388414910589
+          ],
+          "alignment2": [
+            0.16527687847271122,
+            0.08737833536453243,
+            0.13597538154078848,
+            0.14813447197719998,
+            0.11162827212263182,
+            0.14760081529141067
+          ]
+        },
+        "effect": {
+          "conversion": 0.017210214887978054,
+          "alignment1": 0.05471114693842938,
+          "alignment2": 0.1326656924615457
+        },
+        "scale_transfer": {
+          "dual_guidance": {
+            "conversion": {
+              "mean": 0.18903809345816217,
+              "sd": 0.0014964292433408515,
+              "n": 3,
+              "values": [
+                0.18983664133708636,
+                0.18731177715158254,
+                0.18996586188581763
+              ]
+            },
+            "alignment1": {
+              "mean": 1.0118500521043756,
+              "sd": 0.0157562978187065,
+              "n": 3,
+              "values": [
+                1.0138879418829658,
+                0.9951739626832855,
+                1.0264882517468752
+              ]
+            },
+            "alignment2": {
+              "mean": 0.776949919150041,
+              "sd": 0.014126573048679997,
+              "n": 3,
+              "values": [
+                0.7727586865742184,
+                0.7653932373449125,
+                0.7926978335309919
+              ]
+            }
+          },
+          "first_only": {
+            "conversion": {
+              "mean": 0.17562581588265114,
+              "sd": 0.0010904090880886625,
+              "n": 3,
+              "values": [
+                0.17640131814702667,
+                0.1743790308990654,
+                0.1760970986018614
+              ]
+            },
+            "alignment1": {
+              "mean": 0.9652378229434232,
+              "sd": 0.005483650034338368,
+              "n": 3,
+              "values": [
+                0.9639310081934844,
+                0.9605256367719052,
+                0.9712568238648798
+              ]
+            },
+            "alignment2": {
+              "mean": 0.6578471196641542,
+              "sd": 0.012046868069351836,
+              "n": 3,
+              "values": [
+                0.666313855980983,
+                0.6440553618722117,
+                0.6631721411392679
+              ]
+            }
+          },
+          "passive": {
+            "conversion": {
+              "mean": 0.08903066066488415,
+              "sd": 0.0012888120165185934,
+              "n": 3,
+              "values": [
+                0.08947015095347476,
+                0.09004224513876533,
+                0.08757958590241237
+              ]
+            },
+            "alignment1": {
+              "mean": 0.6009769055285933,
+              "sd": 0.005883927011163015,
+              "n": 3,
+              "values": [
+                0.6072201543766957,
+                0.6001762679503028,
+                0.5955342942587813
+              ]
+            },
+            "alignment2": {
+              "mean": 0.2286859753787768,
+              "sd": 0.009264399151905906,
+              "n": 3,
+              "values": [
+                0.2381356221722693,
+                0.2283036424258326,
+                0.21961866153822845
+              ]
+            }
+          }
+        },
+        "reference_authority": "simulated",
+        "emitter_readback": {
+          "rows": 8,
+          "last_conversion": 0.19907447379677298,
+          "record_id": "a8eae74f8900d9143a214da2aee22efac5469d00798ca69586d1027101cb072a"
+        }
+      },
+      "synthesis": {
+        "explanation": {
+          "claim": "The registered conversion predictions distinguish dual_guidance and first_only in this simulated system.",
+          "mechanisms": [
+            "mobile catalysts",
+            "occupancy-scaled first-order cascade",
+            "explicit diffusion",
+            "first-harmonic guidance"
+          ],
+          "competing_hypotheses": [
+            "hp:3ffbf37312aa",
+            "hp:3b0f203d7c06"
+          ],
+          "model_versions": [
+            {
+              "id": "mv:0c584f86f7423c11",
+              "composite": "spatial-native-cascade",
+              "params": {
+                "side": 64,
+                "grid": 64,
+                "blocks": 8,
+                "gain": 10.0,
+                "diffusion": 0.015,
+                "rate1": 0.3,
+                "rate2": 0.38,
+                "block": 50,
+                "gain2": 10.0,
+                "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+              },
+              "parent_ids": [
+                "mv:8459d3ccc3829a27",
+                "mv:9dd78ab83770ce24"
+              ],
+              "origin": {
+                "kind": "authored",
+                "question": "q-downstream"
+              }
+            },
+            {
+              "id": "mv:ebea39a44f406750",
+              "composite": "spatial-native-cascade",
+              "params": {
+                "side": 64,
+                "grid": 64,
+                "blocks": 8,
+                "gain": 10.0,
+                "diffusion": 0.015,
+                "rate1": 0.3,
+                "rate2": 0.38,
+                "block": 50,
+                "gain2": 0.0,
+                "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9"
+              },
+              "parent_ids": [
+                "mv:8459d3ccc3829a27",
+                "mv:9dd78ab83770ce24"
+              ],
+              "origin": {
+                "kind": "authored",
+                "question": "q-downstream"
+              }
+            }
+          ],
+          "supporting_observations": [
+            "a8eae74f8900d9143a214da2aee22efac5469d00798ca69586d1027101cb072a",
+            "d90b811730e90f365a8bf77d6ee8c9fc59addffb2f5ac68e70a0c53d4756e41a",
+            "661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97",
+            "ec71b2cda55ad6c60d3a8aca0af937ed90630a7176af9a557bb72e4fe9c118fc",
+            "8afc076022a268b17ad8211bf5cd5a973d74dee241ac1be9f78683b1e3ad70f2",
+            "c1f11a25960c6d1d20cb2b5c81a01673a992313655b39e599003d1324a8972dc",
+            "4b960d68b16e8bf30b93adf17ebb65b7db1b58edba29f082ac513fe9c0e4f851",
+            "f0f933e4279813d24c72cc0e90632882986ee2e2071bf2bd56b68e2ef80ae6ea",
+            "a18735ab69a6e2edb58c35770eb9523d4c34bcf9249c6d0b3d7341676ffeb5d0",
+            "1e404f2d0b93b3d67ed5443114ddbca6c11607560cb85a53ae93f44a17959b26",
+            "ca31402ab11066e9fec52f4d239158ea522ba10d00939d7696bf36fd3fcc0f3e",
+            "ef7f7fe468a3545579df4ba8eb1bfaa533cbdc09c307ce745fbc31e1c560dacb",
+            "0393dc2c93c3d7ccec20320860825a62154995dd657bbaf382ec6fe2cf1b21fb",
+            "cd6e1daf6fb30a0c1cb23fbc59439d6a77eabaec2ae354052bdb512268fb3616",
+            "e41948a73e850997d2ee4c7e534ff022d159e9e549dfdf713a4fd69dfde615f2",
+            "b0dcae63ef91c41293e84b273ce01b38f548fc42ae1b9fb2e5337d8173a2ac3f",
+            "c6dca9126d3df73a639739f4d2299fd2173d05c789c087fd43fd40b423358da5",
+            "ca07a2ed728e0454b2b64d7201f8b3ef8192cd1b7a7d0fd5f3775475c99ee1b1",
+            "677d6968c8013f23845792ce104b5cd20f6d9343427a00e29f0926f536226754",
+            "28426f83cf2e71273994afc79f368dc799e0376187c1c144d7eda75a8665d4ca",
+            "67dcf6ee4160e68acec1e5310b43c49b607854845209eca9715b22f9b538f22c",
+            "d3c09d54c8500bff65c9b917d8d98b77bbf159c97b1a09ba3c5824e5a717ad16",
+            "4fb6753e0afe9380c109e7d8e824bbc2d7713bc23b3e6b47edf7c7cc01e457d7",
+            "9f89f5f23b5221eb332093639bfa52d83dadf64d2300f43ecf9d3095a224b4b3",
+            "83d026ff6d0c003de155a288f0f0abdf88386799f62e7ad077471967c8cc7d70",
+            "6e3923f5b548d83a55e7a08edc8625a9d8b09482c9365c3206d25c010d387bdd",
+            "24fea03e10e3698966934eddc9897552586f12862923af8fac6b955d5d8f8967",
+            "02ef4e4d1062365db4fb30c3a358a5aac72c83b78a6ac947190ed2b2d766e39f",
+            "a954e3f98195c9b00715d758dd0d5439c039178014a87d84c4777cbe218cf2a9",
+            "a8b3a926fe1474514fc3a0b512c03b2e2203e5e42d20b02d52abdf736b96fecc"
+          ],
+          "refuting_observations": [],
+          "assumptions": [
+            "synthetic reference",
+            "held-out random seeds",
+            "heuristic prediction bands"
+          ],
+          "scope": "in silico only",
+          "unresolved_alternatives": [
+            "coupling convergence",
+            "empirical validity",
+            "other force laws"
+          ]
+        },
+        "validation_issues": [
+          "3 unresolved alternative(s) \u2014 competing explanations are not ruled out"
+        ],
+        "evidence_fingerprint": "ev:9ce6c9cbe79d76c2",
+        "next_question": "Do the predicted guidance effects survive a change in exchange interval, spatial resolution, and independent experimental observations?",
+        "next_question_trigger": "Numerical sensitivity and empirical validity remain unresolved regardless of synthetic discrimination.",
+        "policy": "authored conditional closure; actual engine selects experiment"
+      },
+      "heldout_requests": 54,
+      "heldout_runs": 30,
+      "selected_record": "a8eae74f8900d9143a214da2aee22efac5469d00798ca69586d1027101cb072a"
+    }
+  ],
+  "templates": [
+    {
+      "particles": 4096,
+      "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9",
+      "realization_id": "sha256:03730b6a34f689f7ce82038f96d4222272c2694dcc5f0c4e305b2dee8497737a",
+      "compile_seconds": 0.04314528199995493,
+      "elapsed_seconds": 5.340515580999977,
+      "structural_bytes": 4959
+    },
+    {
+      "particles": 16384,
+      "template_id": "sha256:f2c2f6ef21d771c118fc94e4d468946b9d3adf26e11b97922ed6fb9da2334079",
+      "realization_id": "sha256:e0c17a0503c135621589b9c113d4103628f9aed3f4fd73c5e24c0691ed1daf82",
+      "compile_seconds": 0.01611150000002226,
+      "elapsed_seconds": 0.018884117000027345,
+      "structural_bytes": 4975
+    }
+  ],
+  "actual_runs": 151,
+  "unique_record_ids": 151,
+  "unique_execution_ids": 151,
+  "max_relative_mass_error": 2.181829596219873e-14,
+  "total_seconds": 153.273959317,
+  "publication_correction": "Corrected held-out request counts from recorded preregistration (the original summary reused the scale-transfer request variable). No runs, observations, decisions or receipt identities changed.",
+  "source_pins": {
+    "bigraph-schema": "175dda94e5e40704c2b24f640d94a3dfb9ff399a",
+    "process-bigraph": "22e3b9eb624b6808bc4d168ff5347207e29e8151",
+    "viva-compiler": "6c037d64473aaed23217c3f578aa119a672ef8cf",
+    "discovery-engine-adapter": "40a0a49c538aed1a1f19af2cc748459faafbdd2a",
+    "discovery-engine-planner": "68ae227f0042f755dd851048321e70bca09b47b0",
+    "viva-lammps": "5bbee07d06aaf36f47f8e9fe6a122981420f5656",
+    "spatio-flux": "c77ef266ed4f5baf1775a05dae7eeedc231d581d"
+  },
+  "run_count_by_batch": {
+    "cycle-1/candidate": 32,
+    "cycle-1/heldout": 24,
+    "cycle-1/scale-transfer": 9,
+    "cycle-2/candidate": 44,
+    "cycle-2/heldout": 30,
+    "cycle-2/scale-transfer": 12
+  },
+  "mean_per_run_bind_s": 0.018884948874171824,
+  "mean_per_run_execute_s": 0.9567073236953626,
+  "native_host_frozen_bytes": 0,
+  "previous_borrowed_bytes": 245499968
+}
