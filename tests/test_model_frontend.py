@@ -38,12 +38,19 @@ class NoOutput(Process):
     def update(self, state, interval): return {}
 
 
+class Sensor(Process):                      # a directly-addressed executable (no draft)
+    def inputs(self):  return {"level": "float"}
+    def outputs(self): return {"reading": "float"}
+    def update(self, state, interval): return {"reading": state["level"]}
+
+
 @pytest.fixture
 def core():
     c = allocate_core()
     c.register_link("Cell", Cell)
     c.register_link("CellImpl", CellImpl)
     c.register_link("NoOutput", NoOutput)
+    c.register_link("Sensor", Sensor)
     return c
 
 
@@ -119,6 +126,46 @@ def test_explicit_path_wire_is_preserved():
     assert load_model(doc).request["model"]["cell"]["outputs"]["secretion"] == ["field"]
 
 
+def test_derivation_records_store_default_and_handler_binding():
+    deriv = {(d["source"], d["kind"]): d for d in load_model(_pbml_cell_field()).derivation}
+    assert deriv[("stores.field", "store")]["default"] == 0.0
+    assert deriv[("processes.cell.handler", "handler")]["binds_kind"] == "Cell"
+    assert deriv[("processes.cell.handler", "handler")]["handler"] == "CellImpl"
+
+
+def test_loaded_request_does_not_alias_the_input_document():
+    doc = _pbml_cell_field()
+    loaded = load_model(doc)
+    # mutating the lowered request must not reach back into the source document.
+    loaded.request["model"]["cell"]["config"]["injected"] = True
+    loaded.request["model"]["field"]["_default"] = 99.0
+    assert "injected" not in doc["processes"]["cell"].get("config", {})
+    assert doc["stores"]["field"]["default"] == 0.0
+
+
+def test_multi_store_multi_process_with_inputs_wiring_builds(core):
+    # two stores, two processes, a process whose INPUT reads a store another writes.
+    doc = {
+        "pbml_model": "0.1",
+        "stores": {"field": {"type": "float", "default": 0.0},
+                   "reading": {"type": "float", "default": 0.0}},
+        "processes": {
+            "cell": {"kind": "Cell", "handler": "CellImpl",
+                     "outputs": {"secretion": "field"}},
+            "sensor": {"kind": "Sensor",                       # direct-address, no handler
+                       "inputs": {"level": "field"}, "outputs": {"reading": "reading"}},
+        },
+        "expose": {"outputs": {"reading": "reading"}},
+    }
+    loaded, receipt = build_model(doc, core)
+    assert receipt.status == RESOLVED
+    assert receipt.graph["cell"]["address"] == "local:CellImpl"   # draft bound
+    assert receipt.graph["sensor"]["address"] == "local:Sensor"   # direct, left as-is
+    assert receipt.graph["sensor"]["inputs"]["level"] == ["field"]
+    # the direct-address process is pinned as a dependency (no handler entry needed).
+    assert any("Sensor" in v for v in receipt.pin.dependency_identities.values())
+
+
 # ── fails closed: an AST that cannot lower is rejected, not reinterpreted ──────
 
 def test_unsupported_version_rejected():
@@ -170,6 +217,36 @@ def test_conflicting_handler_for_same_kind_rejected():
 def test_unknown_process_key_rejected():
     doc = _pbml_cell_field()
     doc["processes"]["cell"]["speed"] = 3
+    with pytest.raises(PBMLModelError, match="unknown key"):
+        load_model(doc)
+
+
+def test_wire_to_undeclared_store_rejected():
+    # a typo'd store name must be rejected at lowering, not silently wired to a phantom store.
+    doc = _pbml_cell_field()
+    doc["processes"]["cell"]["outputs"]["secretion"] = "feild"   # typo
+    with pytest.raises(PBMLModelError, match="not a declared store"):
+        load_model(doc)
+
+
+def test_expose_to_undeclared_store_rejected():
+    doc = _pbml_cell_field()
+    doc["expose"]["outputs"]["field"] = "ghost"
+    with pytest.raises(PBMLModelError, match="not a declared store"):
+        load_model(doc)
+
+
+def test_non_mapping_inputs_rejected():
+    doc = _pbml_cell_field()
+    doc["processes"]["cell"]["inputs"] = "not-a-map"
+    with pytest.raises(PBMLModelError, match="must be a mapping"):
+        load_model(doc)
+
+
+def test_init_refine_not_expressible_in_v01():
+    # per-process store overrides are a native per-kind concept; reject, don't mis-lower.
+    doc = _pbml_cell_field()
+    doc["processes"]["cell"]["init"] = {"field": {"_default": 3.0}}
     with pytest.raises(PBMLModelError, match="unknown key"):
         load_model(doc)
 

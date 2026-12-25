@@ -9,7 +9,8 @@ construct to its native fragment, and returns a :class:`LoadedModel` carrying th
 ``BuildRequest`` plus a **derivation** — the reference-path mapping from every source element
 to the native path it produced. It does no binding or execution; hand the ``request`` to
 :func:`~viva_compiler.build_request.build` to resolve it to the same open native graph and a
-content-addressed receipt (ADR-PBML-A3). Lowering is pure data→data and deterministic.
+content-addressed receipt (ADR-PBML-A3). Lowering is pure data→data and deterministic, and
+the returned ``request`` shares no mutable state with the input document.
 
 A PBML v0.1 model document::
 
@@ -23,13 +24,18 @@ A PBML v0.1 model document::
     }
 
 Sugar it removes: a wire is written as a bare store *name* (lowered to a ``[name]`` path) or
-an explicit path list; ``stores``/``processes`` sections instead of a flat typed dict; a
-process's ``kind`` becomes a ``local:<kind>`` address and its ``handler`` becomes the build's
-handler binding. Everything else — binding, contracts, determinism, receipts — is the native
-pipeline's job, unchanged.
+an explicit path list whose head must be a declared store; ``stores``/``processes`` sections
+instead of a flat typed dict; a process's ``kind`` becomes a ``local:<kind>`` address and its
+``handler`` becomes the build's handler binding. Defaults it supplies (so the lowered request
+is a canonical, runnable native form): a process ``interval`` of ``1.0`` and an empty
+``config`` when omitted. Everything else — binding, contracts, determinism, receipts — is the
+native pipeline's job, unchanged. Not expressible in v0.1 (and rejected, not ignored):
+per-process store overrides (``init``/``refine``), nested store declarations, and a wire to
+an undeclared store.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from typing import Optional
 
@@ -37,8 +43,7 @@ from .build_request import build
 
 SUPPORTED_MODEL_VERSIONS = frozenset({"0.1"})
 
-_PROCESS_KEYS = frozenset(
-    {"kind", "handler", "config", "interval", "inputs", "outputs", "init", "refine"})
+_PROCESS_KEYS = frozenset({"kind", "handler", "config", "interval", "inputs", "outputs"})
 _STORE_KEYS = frozenset({"type", "default"})
 _TOP_KEYS = frozenset({"pbml_model", "name", "stores", "processes", "expose"})
 
@@ -57,7 +62,7 @@ class LoadedModel:
     - ``version``: the document's ``pbml_model`` version.
     - ``name``: the document's ``name`` (``None`` if absent).
     - ``request``: the lowered ``BuildRequest`` dict, ready for
-      :func:`~viva_compiler.build_request.build`.
+      :func:`~viva_compiler.build_request.build`; shares no state with the input document.
     - ``derivation``: the inspectable reference-path mapping — one record per lowered
       source element, ``{source, kind, native_path?, ...}`` — so a reviewer can read *how*
       each PBML construct became native structure, not just that it did.
@@ -68,19 +73,35 @@ class LoadedModel:
     derivation: tuple
 
 
-def _lower_wire(value, where: str):
-    """A domain wire is a bare store name (→ a one-step path) or an explicit path list."""
+def _require_mapping(value, where: str) -> dict:
+    if not isinstance(value, dict):
+        raise PBMLModelError(f"{where} must be a mapping, got {type(value).__name__}")
+    return value
+
+
+def _lower_wire(value, where: str, stores: set):
+    """A domain wire is a bare store name (→ a one-step path) or an explicit path list; its
+    head must be a declared store, so a typo'd target is rejected, not silently wired to a
+    phantom store."""
     if isinstance(value, str):
-        return [value]
-    if isinstance(value, list):
-        return list(value)
-    raise PBMLModelError(
-        f"{where}: a wire must be a store name or a path list, got {type(value).__name__}")
+        path = [value]
+    elif isinstance(value, list):
+        if not value:
+            raise PBMLModelError(f"{where}: wire path must not be empty")
+        path = list(value)
+    else:
+        raise PBMLModelError(
+            f"{where}: a wire must be a store name or a path list, got {type(value).__name__}")
+    head = path[0]
+    if head not in stores:
+        raise PBMLModelError(
+            f"{where}: wire targets {head!r}, which is not a declared store "
+            f"(declared: {sorted(stores)})")
+    return path
 
 
 def _lower_store(name: str, spec, derivation: list) -> dict:
-    if not isinstance(spec, dict):
-        raise PBMLModelError(f"store {name!r} must be a mapping")
+    _require_mapping(spec, f"store {name!r}")
     unknown = set(spec) - _STORE_KEYS
     if unknown:
         raise PBMLModelError(f"store {name!r} has unknown key(s): {sorted(unknown)}")
@@ -88,62 +109,59 @@ def _lower_store(name: str, spec, derivation: list) -> dict:
     if not isinstance(typ, str) or not typ:
         raise PBMLModelError(f"store {name!r} must declare a string 'type'")
     node = {"_type": typ}
+    record = {"source": f"stores.{name}", "native_path": name, "kind": "store", "type": typ}
     if "default" in spec:
-        node["_default"] = spec["default"]
-    derivation.append(
-        {"source": f"stores.{name}", "native_path": name, "kind": "store", "type": typ})
+        node["_default"] = copy.deepcopy(spec["default"])
+        record["default"] = copy.deepcopy(spec["default"])
+    derivation.append(record)
     return node
 
 
-def _lower_process(name: str, spec, derivation: list):
-    if not isinstance(spec, dict):
-        raise PBMLModelError(f"process {name!r} must be a mapping")
+def _lower_process(name: str, spec, stores: set, derivation: list):
+    _require_mapping(spec, f"process {name!r}")
     unknown = set(spec) - _PROCESS_KEYS
     if unknown:
         raise PBMLModelError(f"process {name!r} has unknown key(s): {sorted(unknown)}")
     kind = spec.get("kind")
     if not isinstance(kind, str) or not kind:
         raise PBMLModelError(f"process {name!r} must declare a string 'kind'")
+    inputs = _require_mapping(spec.get("inputs") or {}, f"process {name!r} 'inputs'")
+    outputs = _require_mapping(spec.get("outputs") or {}, f"process {name!r} 'outputs'")
+    config = _require_mapping(spec.get("config") or {}, f"process {name!r} 'config'")
     node = {
         "_type": "process",
         "address": f"local:{kind}",
-        "config": spec.get("config") or {},
+        "config": copy.deepcopy(config),
         "interval": spec.get("interval", 1.0),
-        "inputs": {p: _lower_wire(w, f"processes.{name}.inputs.{p}")
-                   for p, w in (spec.get("inputs") or {}).items()},
-        "outputs": {p: _lower_wire(w, f"processes.{name}.outputs.{p}")
-                    for p, w in (spec.get("outputs") or {}).items()},
+        "inputs": {p: _lower_wire(w, f"processes.{name}.inputs.{p}", stores)
+                   for p, w in inputs.items()},
+        "outputs": {p: _lower_wire(w, f"processes.{name}.outputs.{p}", stores)
+                    for p, w in outputs.items()},
     }
-    handler_spec = None
-    if "handler" in spec:
-        handler_spec = {"handler": spec["handler"]}
-        for key in ("init", "refine"):
-            if key in spec:
-                handler_spec[key] = spec[key]
-    for p, w in node["inputs"].items():
-        derivation.append({"source": f"processes.{name}.inputs.{p}",
-                           "native_path": f"{name}.inputs.{p}", "kind": "wire", "wire": w})
-    for p, w in node["outputs"].items():
-        derivation.append({"source": f"processes.{name}.outputs.{p}",
-                           "native_path": f"{name}.outputs.{p}", "kind": "wire", "wire": w})
+    handler_spec = {"handler": spec["handler"]} if "handler" in spec else None
+    for role in ("inputs", "outputs"):
+        for p, w in node[role].items():
+            derivation.append({"source": f"processes.{name}.{role}.{p}",
+                               "native_path": f"{name}.{role}.{p}", "kind": "wire", "wire": w})
     derivation.append({"source": f"processes.{name}", "native_path": name, "kind": "process",
                        "address": node["address"],
                        "handler": handler_spec["handler"] if handler_spec else None})
+    if handler_spec is not None:
+        derivation.append({"source": f"processes.{name}.handler", "kind": "handler",
+                           "binds_kind": kind, "handler": handler_spec["handler"]})
     return node, kind, handler_spec
 
 
-def _lower_expose(expose, derivation: list) -> dict:
+def _lower_expose(expose, stores: set, derivation: list) -> dict:
     unknown = set(expose) - {"inputs", "outputs"}
     if unknown:
         raise PBMLModelError(f"'expose' has unknown key(s): {sorted(unknown)}")
     out = {}
     for role in ("inputs", "outputs"):
-        role_map = expose.get(role) or {}
-        if not isinstance(role_map, dict):
-            raise PBMLModelError(f"'expose.{role}' must be a mapping")
+        role_map = _require_mapping(expose.get(role) or {}, f"'expose.{role}'")
         lowered = {}
         for name, wire in role_map.items():
-            w = _lower_wire(wire, f"expose.{role}.{name}")
+            w = _lower_wire(wire, f"expose.{role}.{name}", stores)
             lowered[name] = w
             derivation.append({"source": f"expose.{role}.{name}", "kind": "open",
                                "role": role, "name": name, "wire": w})
@@ -155,11 +173,11 @@ def _lower_expose(expose, derivation: list) -> dict:
 def load_model(doc) -> LoadedModel:
     """Lower a PBML v0.1 model document to a :class:`LoadedModel`. Fails closed
     (:class:`PBMLModelError`) on an unsupported ``pbml_model`` version, an unknown top-level
-    section, a store/process name collision, two processes of the same ``kind`` bound to
-    different handlers, or any construct that cannot lower. Pure: it does not bind,
-    execute, or mutate the document."""
-    if not isinstance(doc, dict):
-        raise PBMLModelError("PBML model must be a mapping")
+    section or store/process key, a non-mapping section/container, a store/process name
+    collision, a wire to an undeclared store, or two processes of the same ``kind`` bound to
+    different handlers. Pure: it does not bind, execute, or mutate the document, and the
+    returned request shares no mutable state with it."""
+    _require_mapping(doc, "PBML model")
     version = doc.get("pbml_model")
     if version not in SUPPORTED_MODEL_VERSIONS:
         raise PBMLModelError(
@@ -169,16 +187,14 @@ def load_model(doc) -> LoadedModel:
     if unknown:
         raise PBMLModelError(f"unknown PBML section(s): {sorted(unknown)}")
 
-    stores = doc.get("stores") or {}
-    processes = doc.get("processes") or {}
-    expose = doc.get("expose") or {}
-    for section, val in (("stores", stores), ("processes", processes), ("expose", expose)):
-        if not isinstance(val, dict):
-            raise PBMLModelError(f"'{section}' must be a mapping")
+    stores = _require_mapping(doc.get("stores") or {}, "'stores'")
+    processes = _require_mapping(doc.get("processes") or {}, "'processes'")
+    expose = _require_mapping(doc.get("expose") or {}, "'expose'")
     overlap = set(stores) & set(processes)
     if overlap:
         raise PBMLModelError(f"name(s) used by both a store and a process: {sorted(overlap)}")
 
+    declared_stores = set(stores)
     model: dict = {}
     handlers: dict = {}
     derivation: list = []
@@ -186,7 +202,7 @@ def load_model(doc) -> LoadedModel:
     for sname, sspec in stores.items():
         model[sname] = _lower_store(sname, sspec, derivation)
     for pname, pspec in processes.items():
-        node, kind, handler_spec = _lower_process(pname, pspec, derivation)
+        node, kind, handler_spec = _lower_process(pname, pspec, declared_stores, derivation)
         model[pname] = node
         if handler_spec is not None:
             if kind in handlers and handlers[kind] != handler_spec:
@@ -195,7 +211,7 @@ def load_model(doc) -> LoadedModel:
                     f"{handlers[kind]} vs {handler_spec}")
             handlers[kind] = handler_spec
 
-    open_interface = _lower_expose(expose, derivation)
+    open_interface = _lower_expose(expose, declared_stores, derivation)
     request = {"pbml_version": "0.1", "model": model,
                "handlers": handlers, "open": open_interface}
     return LoadedModel(version=version, name=doc.get("name"),

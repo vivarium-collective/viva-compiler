@@ -358,6 +358,10 @@ def _set_leaf(state, path, patch, path_str=None) -> None:
         raise CompileError(
             f"override path '{path_str}' does not resolve to a store leaf "
             f"(a typed, non-process store); strict override-path validation")
+    if not isinstance(patch, dict):
+        raise CompileError(
+            f"override at '{path_str}' must be a mapping, got {type(patch).__name__} "
+            f"(strict override validation)")
     leaf.update(patch)
 
 
