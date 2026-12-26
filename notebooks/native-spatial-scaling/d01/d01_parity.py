@@ -5,12 +5,7 @@ a frozen-positions mock MD) is compiled through the real viva-compiler native
 pipeline and run TWO ways on the same plan: the Python `Composite` executor and
 the compiled native C host. The gate asserts they agree per-row and per-snapshot
 within tolerance, that the conservation ledger holds, and that the build is
-deterministic (stable realization_id / plan_id).
-
-This is the C06 exit gate ("native Composite runs the pilot with no standalone
-scheduler and no hidden reinterpretation; exact trajectory parity") on real
-kernels -- the toy-doubler parity demo promoted to the spatial reference, minus
-the LAMMPS/Linux dependency (that is D01.2).
+deterministic (stable realization_id / plan_id). Real LAMMPS MD is D01.2.
 
 Run:  python d01/d01_parity.py          (prints the gate result)
    or: pytest d01/d01_parity.py         (runs it as a test)
@@ -120,9 +115,7 @@ def d01_compile(p, folder):
     return core, result, np_plan, initial
 
 
-# Two pinned 48-h-style scenarios (the plan asks for two). "base" is the mild
-# default; "perturbed" drives a different point of the reaction/diffusion/feedback
-# space so the kernels are exercised on more than one regime.
+# Two pinned scenarios so the kernels run on more than one regime.
 SCENARIOS = {
     "base":      dict(side=8, grid=8, blocks=3),
     "perturbed": dict(side=8, grid=8, blocks=3, seed=7, gain=1.5, diffusion=.04, rate1=.5, rate2=.2),
@@ -227,5 +220,4 @@ def test_d01_spatial_parity():
 
 
 if __name__ == "__main__":
-    import sys
     run_gate(bless="--bless" in sys.argv)
