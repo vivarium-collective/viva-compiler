@@ -42,33 +42,61 @@ from pathlib import Path
 from scale_model import Params, compare
 
 
-def _median_trials(tag, *, side, grid, blocks, block, seeds, out):
-    """Paired Python-vs-native trials over seeds, order alternated to cancel
-    ordering bias (as the pilot's sweep does); median the timing, max the error."""
+def _median_trials(tag, *, side, grid, blocks, block, seeds, reps=6, out):
+    """Two variances kept separate, because they answer different questions:
+
+    * TIMING noise -- `reps` repeated runs at ONE fixed seed (``seeds[0]``), so the
+      physics is identical and only wall-clock jitter (GC, scheduler, cold dlopen)
+      varies. ``speedup_stdev`` / the CI half-width come from these: this is what
+      lets us locate a crossover with confidence.
+    * PHYSICS robustness -- the remaining seeds, one shot each, guard against a
+      result that is an artifact of one random initial condition. They are NOT a
+      timing CI (changing the seed changes the workload), so they are reported
+      only as a min/max envelope and folded into the parity check.
+
+    Run order is alternated to cancel first-vs-second ordering bias.
+    """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    trials = []
-    for j, seed in enumerate(seeds):
+    fixed = seeds[0]
+    timing = []
+    for k in range(reps):
+        p = Params(side=side, grid=grid, blocks=blocks, block=block, seed=fixed)
+        order = "native-first" if k % 2 == 0 else "python-first"
+        timing.append(compare(p, out / f"{tag}_s{side}_blk{block}_nb{blocks}_rep{k}", order=order))
+    physics = []
+    for j, seed in enumerate(seeds[1:]):
         p = Params(side=side, grid=grid, blocks=blocks, block=block, seed=seed)
         order = "native-first" if j % 2 == 0 else "python-first"
-        trials.append(compare(p, out / f"{tag}_s{side}_blk{block}_nb{blocks}_{seed}", order=order))
-    speedups = [t["speedup"] for t in trials]
+        physics.append(compare(p, out / f"{tag}_s{side}_blk{block}_nb{blocks}_seed{seed}", order=order))
+    speedups = [t["speedup"] for t in timing]          # fixed seed -> timing CI
+    allt = timing + physics
+    sd = statistics.stdev(speedups) if len(speedups) > 1 else 0.0
+    nat_med = statistics.median(t["native_seconds"] for t in timing)
     return {
         "side": side, "grid": grid, "blocks": blocks, "block": block,
         "total_ticks": blocks * block, "particles": side * side, "field_values": 3 * grid * grid,
+        # Dimensionless comm/compute proxy for THIS sweep (barriers per tick = 1/block),
+        # plus the measured per-tick kernel cost that dimensionalizes it -- so the
+        # crossover can be read against the ratio, not just this one kernel size.
+        "barriers_per_tick": blocks / (blocks * block),
+        "native_seconds_per_tick": nat_med / (blocks * block),
         "speedup_median": statistics.median(speedups),
-        "speedup_min": min(speedups), "speedup_max": max(speedups),
-        "native_seconds_median": statistics.median(t["native_seconds"] for t in trials),
-        "python_seconds_median": statistics.median(t["python_seconds"] for t in trials),
-        "compile_seconds_median": statistics.median(t["compile_seconds"] for t in trials),
-        "max_array_error": max(max(t["max_array_error"].values()) for t in trials),
-        "n_trials": len(trials),
+        "speedup_stdev": sd,
+        "speedup_ci95_halfwidth": 1.96 * sd / (len(speedups) ** 0.5) if len(speedups) > 1 else 0.0,
+        "speedup_seed_min": min(t["speedup"] for t in allt),
+        "speedup_seed_max": max(t["speedup"] for t in allt),
+        "native_seconds_median": nat_med,
+        "python_seconds_median": statistics.median(t["python_seconds"] for t in timing),
+        "compile_seconds_median": statistics.median(t["compile_seconds"] for t in timing),
+        "max_array_error": max(max(t["max_array_error"].values()) for t in allt),
+        "timing_reps": len(timing), "physics_seeds": len(physics),
     }
 
 
 def experiment_a_granularity(out, *, grid=128, total_ticks=256,
                              blocks_values=(1, 2, 4, 8, 16, 32, 64, 128, 256),
-                             seeds=(201, 202, 203)):
+                             seeds=(201, 202, 203), reps=6):
     """Fixed per-tick kernel + fixed (large) store; refine barrier granularity."""
     side = grid
     rows = []
@@ -79,26 +107,30 @@ def experiment_a_granularity(out, *, grid=128, total_ticks=256,
         if block < 1:
             continue
         rows.append(_median_trials("A", side=side, grid=grid, blocks=nb, block=block,
-                                    seeds=seeds, out=Path(out) / "A"))
+                                    seeds=seeds, reps=reps, out=Path(out) / "A"))
     return rows
 
 
 def experiment_b_store_size(out, *, block=2, blocks=16,
-                            sides=(16, 32, 64, 128, 256), seeds=(201, 202, 203)):
+                            sides=(16, 32, 64, 128, 256), seeds=(201, 202, 203), reps=6):
     """Fixed fine granularity; grow the marshalled store (store AND kernel grow)."""
     rows = []
     for side in sides:
         rows.append(_median_trials("B", side=side, grid=side, blocks=blocks, block=block,
-                                   seeds=seeds, out=Path(out) / "B"))
+                                   seeds=seeds, reps=reps, out=Path(out) / "B"))
     return rows
 
 
 def crossover_block(rows):
-    """The coarsest barrier (largest block) at which native still wins, and the
-    finest at which it has collapsed: report the block where speedup crosses 1.0."""
-    ordered = sorted(rows, key=lambda r: r["block"])  # fine -> coarse
-    below = [r["block"] for r in ordered if r["speedup_median"] <= 1.0]
-    return below[0] if below else None
+    """Finest barrier (smallest block) from which native has collapsed to <=1.0x
+    and STAYS there for every coarser barrier. Requiring the collapse to persist
+    guards against a single noisy dip tripping the crossover early -- with the
+    fixed-seed CI now reported, a lone point within noise of 1.0 should not count."""
+    ordered = sorted(rows, key=lambda r: r["block"])  # fine -> coarse; speedup decreases
+    for i, r in enumerate(ordered):
+        if all(q["speedup_median"] <= 1.0 for q in ordered[i:]):
+            return r["block"]
+    return None
 
 
 def main():
@@ -112,7 +144,12 @@ def main():
     result = {
         "description": ("Comm-bound upper bound for native composite execution. Speedup is executor "
                         "overhead only: the SAME provider .so runs in both the Python-Composite and "
-                        "native-host paths, so this is not a simulator speedup."),
+                        "native-host paths, so this is not a simulator speedup. python_seconds and "
+                        "native_seconds are both compute-only (output serialization excluded from both "
+                        "timed spans). speedup_stdev/ci95 are timing noise at a FIXED seed; the seed "
+                        "min/max envelope is physics robustness, not a timing CI. The crossover is read "
+                        "against barriers_per_tick but its absolute value is specific to this kernel's "
+                        "native_seconds_per_tick -- a cheaper/costlier per-barrier kernel shifts it."),
         "experiment_a_granularity": a,
         "experiment_b_store_size": b,
         "crossover_block_A": crossover_block(a),
@@ -121,19 +158,22 @@ def main():
 
     def table(title, rows, xkey):
         print("\n" + title)
-        print(f"{'blocks':>7} {'block':>6} {'particles':>10} {'fieldvals':>10} "
-              f"{'speedup':>9} {'nat_s':>8} {'py_s':>8} {'maxerr':>9}")
+        print(f"{'blocks':>7} {'block':>6} {'b/tick':>8} {'particles':>10} "
+              f"{'speedup':>9} {'±95ci':>7} {'nat_s':>8} {'py_s':>8} {'maxerr':>9}")
         for r in sorted(rows, key=lambda r: r[xkey]):
-            print(f"{r['blocks']:>7} {r['block']:>6} {r['particles']:>10} {r['field_values']:>10} "
-                  f"{r['speedup_median']:>9.3f} {r['native_seconds_median']:>8.3f} "
-                  f"{r['python_seconds_median']:>8.3f} {r['max_array_error']:>9.1e}")
+            print(f"{r['blocks']:>7} {r['block']:>6} {r['barriers_per_tick']:>8.4f} {r['particles']:>10} "
+                  f"{r['speedup_median']:>9.3f} {r['speedup_ci95_halfwidth']:>7.3f} "
+                  f"{r['native_seconds_median']:>8.3f} {r['python_seconds_median']:>8.3f} {r['max_array_error']:>9.1e}")
 
     table("Experiment A - barrier granularity (fixed kernel + store; refine barriers)", a, "block")
     table("Experiment B - store size (fixed fine granularity; kernel grows too)", b, "side")
     co = result["crossover_block_A"]
-    print(f"\nCrossover (A, grid=128, T=256 ticks): native speedup drops to <=1.0x at "
-          f"block = {co} ticks/barrier." if co else
+    ktick = statistics.median(r["native_seconds_per_tick"] for r in a) if a else float("nan")
+    print(f"\nCrossover (A, grid=128, T=256 ticks; kernel ~{ktick:.2e}s/tick): native speedup stays "
+          f"<=1.0x from block = {co} ticks/barrier and coarser." if co else
           "\nCrossover (A): native still >1.0x across the whole granularity range tested.")
+    print("  NB this crossover is specific to this kernel's per-tick cost; read speedup against "
+          "barriers_per_tick to transfer it to another composite.")
     all_err = max(r["max_array_error"] for r in a + b) if (a + b) else float("nan")
     print(f"Parity: max array error across all trials = {all_err:.1e} (must be ~0; same .so both paths).")
 
