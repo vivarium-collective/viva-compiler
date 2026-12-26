@@ -128,8 +128,54 @@ def test_reusable_native_template(core,tmp_path):
     assert a.receipt()["plan_id"]!=b.receipt()["plan_id"]
     with pytest.raises(CompileError,match="missing or extra initial"):
         t.instantiate(**args,initial_values={})
-    with pytest.raises(ValueError,match="nonfinite"):
+    # A nonfinite or wrong-shape slot value is a native-lowering rejection, so it
+    # surfaces as CompileError (ADR-A1), not a bare ValueError from write_initial_file.
+    with pytest.raises(CompileError,match="nonfinite"):
         t.instantiate(**args,initial_values={("x",):np.nan})
+    with pytest.raises(CompileError,match="invalid initial slot"):
+        t.instantiate(**args,initial_values={("x",):np.array([1.,2.])})  # wrong shape for a scalar slot
     lib.write_bytes(b"changed")
     with pytest.raises(CompileError,match="binary changed"):
         t.instantiate(**args,initial_values={("x",):1.})
+
+
+def _loop(core):
+    class Loop(Process):
+        contract=ProcessContract(face={"inputs":{"x":"overwrite[float]"},"outputs":{"y":"overwrite[float]"}})
+        def inputs(self):return {"x":"overwrite[float]"}
+        def outputs(self):return {"y":"overwrite[float]"}
+        def update(self,state,interval):return {"y":state["x"]}
+    core.register_link("Loop",Loop)
+
+def test_compile_omitted_interval_defaults_not_keyerror(core,tmp_path):
+    """A process node without an explicit interval defaults to 1.0 (as the audit
+    does) and lowers, rather than raising a bare KeyError."""
+    from viva_compiler.native import Provider,compile_native
+    _loop(core)
+    d={"x":{"_type":"overwrite[float]","_default":3.0},
+       "p":{"_type":"process","address":"local:Loop","inputs":{"x":["x"]},"outputs":{"y":["x"]}}}  # no interval
+    r=build(d,{},core);assert r.realization,r.receipt.findings
+    lib=tmp_path/"mock.so";lib.touch()
+    p=Provider(str(lib),"",{"x":("f64",())},{"y":("f64",())},.1)
+    plan=compile_native(r.realization,core,{"local:Loop":p},blocks=2,
+                        observables={("x",):"x"},snapshots={("x",):"x"})
+    assert plan.block_ticks==10  # default interval 1.0 / dt 0.1
+
+def test_observation_order_is_canonical(core,tmp_path):
+    """The same observations registered in a different caller-dict order lower to
+    the same plan (stable content address)."""
+    from viva_compiler.native import Provider,compile_native
+    _loop(core)
+    d={"x1":{"_type":"overwrite[float]","_default":3.0},
+       "x2":{"_type":"overwrite[float]","_default":5.0},
+       "p1":{"_type":"process","interval":1.,"address":"local:Loop","inputs":{"x":["x1"]},"outputs":{"y":["x1"]}},
+       "p2":{"_type":"process","interval":1.,"address":"local:Loop","inputs":{"x":["x2"]},"outputs":{"y":["x2"]}}}
+    r=build(d,{},core);assert r.realization,r.receipt.findings
+    lib=tmp_path/"mock.so";lib.touch()
+    p=Provider(str(lib),"",{"x":("f64",())},{"y":("f64",())},.1)
+    prov={"local:Loop":p}
+    snaps={("x1",):"x1",("x2",):"x2"}
+    a=compile_native(r.realization,core,prov,blocks=2,observables={("x1",):"a",("x2",):"b"},snapshots=snaps)
+    b=compile_native(r.realization,core,prov,blocks=2,observables={("x2",):"b",("x1",):"a"},snapshots=snaps)
+    assert a.observations==b.observations
+    assert a.receipt()["plan_id"]==b.receipt()["plan_id"]

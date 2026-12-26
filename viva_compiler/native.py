@@ -59,7 +59,9 @@ def _compile_native(realization,core,providers,*,blocks,observables,snapshots=No
         module_id=".".join(path);ids[path]=module_id
         if sig.kind=="process":
             if p.dt<=0:raise CompileError("native timestep must be positive")
-            ratio=node["interval"]/p.dt
+            # interval is optional in the audited document (defaults to 1.0); read
+            # it the same way so an omitted interval fails closed, not with KeyError.
+            ratio=node.get("interval",1.0)/p.dt
             if not isclose(ratio,round(ratio),rel_tol=0,abs_tol=1e-9) or round(ratio)<1:raise CompileError("noninteger native block")
             if block_ticks is not None and (block_ticks!=round(ratio) or not isclose(base_dt,p.dt)):raise CompileError("mixed-clock plan not supported")
             block_ticks,base_dt=round(ratio),p.dt
@@ -92,13 +94,15 @@ def _compile_native(realization,core,providers,*,blocks,observables,snapshots=No
             initials[(source,output)]=Initial(source,output,vals)
         wires.append(Wire(source,output,edge,port,epoch))
     obs=[]
-    for path,label in observables.items():
+    # Sort by path so an identical set of observations registered in a different
+    # caller-dict order lowers to the same plan (stable content address).
+    for path,label in sorted(observables.items()):
         if tuple(path) not in writer:raise CompileError(f"unwired observation {path}")
         source,port=writer[tuple(path)]
         obs.append(Observation(label,source,port))
     if block_ticks is None:raise CompileError("no native process")
     snaps=[]
-    for path,label in (snapshots or {}).items():
+    for path,label in sorted((snapshots or {}).items()):
         if tuple(path) not in writer:raise CompileError(f"unwired snapshot {path}")
         source,port=writer[tuple(path)];snaps.append(Snapshot(label,source,port))
     plan=NativePlan(realization.id,block_ticks,blocks,tuple(modules),tuple(wires),tuple(obs),tuple(initials.values()),tuple(snaps))
@@ -138,8 +142,16 @@ class NativeTemplate:
             # API shape and clock checks remain authoritative in the host.
             modules.append(replace(m,config=str(config),assets=tuple(map(str,assets))))
         by_id={m.id:m for m in self.plan.modules}
-        initials=tuple(write_initial_file(source,port,by_id[source].outputs[port],initial_values[path],asset_dir)
-                       for path,source,port in self.slots)
+        initials=[]
+        for path,source,port in self.slots:
+            # A wrong-shape/dtype slot value is rejected by write_initial_file as a
+            # ValueError; surface it as CompileError like every other native-lowering
+            # rejection (ADR-A1), not as a bare ValueError.
+            try:
+                initials.append(write_initial_file(source,port,by_id[source].outputs[port],initial_values[path],asset_dir))
+            except ValueError as e:
+                raise CompileError(f"invalid initial slot {path}: {e}") from e
+        initials=tuple(initials)
         plan=replace(self.plan,blocks=blocks,modules=tuple(modules),initials=initials,transfer=transfer,template_id=self.id)
         plan.validated_order()
         return plan
