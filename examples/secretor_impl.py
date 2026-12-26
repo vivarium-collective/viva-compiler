@@ -1,10 +1,4 @@
-"""The reusable IMPLEMENTATION a PBML library points at — not per-model glue.
-
-A real simulator/process lives in a package like this; a library manifest pins
-it by ``module:Attribute`` so any model that names ``Secretor`` can use it
-without the model carrying Python. (Contrast the old ``secreting_cell.py``,
-which had to define AND register this inline.)
-"""
+"""A reusable process implementation a PBML library can pin by ``module:Attribute``."""
 from process_bigraph import Process
 
 

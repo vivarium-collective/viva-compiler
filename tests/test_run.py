@@ -1,5 +1,4 @@
-"""The general PBML runner: one method runs any model file; the library manifest
-is the trust boundary; the model file never triggers an import."""
+"""Tests for the general PBML runner."""
 import json
 from pathlib import Path
 
@@ -26,8 +25,7 @@ def test_runs_the_example_file_no_per_model_python():
 
 
 def test_same_runner_and_library_different_model_data():
-    # Change only DATA (default + rate) and reuse the same runner + library:
-    # different result, no new code -> the method is general, not per-model.
+    # Same runner + library, different model data -> different result.
     model = json.loads(MODEL.read_text())
     model["stores"]["field"]["default"] = 1.0
     model["processes"]["cell"]["config"]["rate"] = 5.0
@@ -37,8 +35,7 @@ def test_same_runner_and_library_different_model_data():
 
 
 def test_model_naming_an_unprovided_handler_fails_without_importing():
-    # The model is DATA: naming a handler the library did not provide must fail
-    # at resolution, never by importing something the manifest didn't declare.
+    # A handler the library didn't provide fails at resolution, not by importing.
     model = json.loads(MODEL.read_text())
     model["processes"]["cell"]["handler"] = "NotInLibrary"
     with pytest.raises(Exception):
