@@ -237,11 +237,17 @@ def python_run(p,core,result,nplan,out,initial):
             row={"ticks":expected,**{k:(int(s[k]) if k.endswith("tick") or k=="particle_count" else float(s[k])) for k in labels}}
             if any(row[k]!=expected for k in ("md_tick","reaction_tick","diff_tick")):raise RuntimeError("clock mismatch "+str(row))
             rows.append(row)
+        # Stop the clock at the end of the compute loop. Output serialization
+        # (snapshot copy + trajectory.csv + .bin writes) is OUTSIDE the timed span,
+        # so python_seconds is compute-only and apples-to-apples with the native
+        # host's execution_seconds (which must likewise bracket compute only -- the
+        # host, not Python, writes the native trajectory). Per-barrier observation
+        # row-building stays inside: it is genuine Python-executor overhead.
+        sec=time.perf_counter()-start
         snaps={o.label:np.asarray(comp.state["world"]["stores"][o.label]).copy() for o in nplan.snapshots}
         with (out/"trajectory.csv").open("w") as f:
             w=csv.DictWriter(f,fieldnames=["ticks",*labels]);w.writeheader();w.writerows(rows)
         for k,v in snaps.items():v.tofile(out/f"snapshot-{k}.bin")
-        sec=time.perf_counter()-start
         return rows,snaps,sec,setup+sec
     finally:
         for m in instances:m.close()
