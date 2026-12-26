@@ -1,0 +1,34 @@
+{
+  "base": {
+    "conversion": [
+      0.008207788841,
+      0.015525039194,
+      0.022425007386
+    ],
+    "field_component_sums": [
+      51.224269921,
+      20.725249535,
+      1.650480544
+    ],
+    "native_vs_python_array_error": 0.0,
+    "plan_id": "sha256:0fdb9d6d3b2262ec90bc66b3acb2e0250e8213fbd48af531dee8808210bec8ee",
+    "realization_id": "sha256:29c5df22ba16c64326ea9e4bebdcadc9356c14552d3167c93a0ed320263174b0",
+    "relative_mass_error": 7.723290606088043e-16
+  },
+  "perturbed": {
+    "conversion": [
+      0.008644442192,
+      0.01661803364,
+      0.024106639824
+    ],
+    "field_component_sums": [
+      48.02127853,
+      23.804472779,
+      1.774248691
+    ],
+    "native_vs_python_array_error": 0.0,
+    "plan_id": "sha256:e7c4d51df19414c0b127c2ef1c5d495807a1ec6905bbebeadeb5dbe73ea481cb",
+    "realization_id": "sha256:4530650f10d4f14c5fda971b619c144a2272f3f15da4fde270b04cd7278baed1",
+    "relative_mass_error": 1.9308226515220108e-16
+  }
+}
