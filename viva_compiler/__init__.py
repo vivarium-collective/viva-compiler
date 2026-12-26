@@ -18,6 +18,8 @@ Public API
 """
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version
+
 from .compiler import (
     Compiler,
     CompileError,
@@ -92,4 +94,7 @@ __all__ = [
     "signature_of",
 ]
 
-__version__ = "0.2.0"
+try:
+    __version__ = version("viva-compiler")
+except PackageNotFoundError:  # editable/source checkout without metadata
+    __version__ = "0.0.0+unknown"
