@@ -15,7 +15,7 @@ from bigraph_schema.schema import Overwrite, Array, Float, Integer
 from process_bigraph.document_audit import audit_document, iter_edge_nodes, at_path
 from process_bigraph.native import Module, Wire, Observation, Initial, Snapshot, NativePlan
 from viva_compiler.compiler import CompileError
-from viva_compiler.checked import _provider_fingerprints
+from viva_compiler.checked import _provider_fingerprints, plan as plan_of, materialize
 
 @dataclass(frozen=True)
 class Provider:
@@ -73,6 +73,27 @@ def _compile_native(realization,core,providers,*,blocks,observables,snapshots=No
             writer[key]=(edge,port)
         else:consumers.append((key,edge,port))
     wires=[];initials={};by_id={m.id:m for m in modules}
+    cascade={}  # lazily-materialized post-init-cascade state, for step-sourced gen-0
+    def gen_zero(key,source,declaration):
+        # The gen-0 value a process reads on its first `previous` input is the store
+        # AFTER the zero-time step cascade. A Step writer runs at composite init, so
+        # its store's gen-0 is the step's output, NOT the raw _default; seeding from
+        # _default would diverge from the authoritative Python executor (ADR-A1). A
+        # Process writer does not advance at t=0, so its store's gen-0 IS _default --
+        # use it directly and skip materialization. Compute the cascade state once,
+        # only when a step actually sources a `previous` wire.
+        if by_id[source].role!="step":
+            return declaration["_default"]
+        if "state" not in cascade:
+            try:
+                comp=materialize(realization,plan_of(realization),core)
+                comp.run(0.0)  # settle reactive steps; processes do not advance at t=0
+            except Exception as e:
+                raise CompileError(f"cannot compute generation-zero step cascade: {e}") from e
+            cascade["state"]=comp.state
+        node=cascade["state"]
+        for k in key:node=node[k]
+        return node
     for key,edge,port in consumers:
         if key not in writer:raise CompileError("native external or unbound store input")
         source,output=writer[key]
@@ -86,7 +107,7 @@ def _compile_native(realization,core,providers,*,blocks,observables,snapshots=No
                 continue
             if "_default" not in declaration:raise CompileError(f"missing explicit generation-zero snapshot {key}")
             dtype,shape=by_id[source].outputs[output]
-            value=np.asarray(declaration["_default"])
+            value=np.asarray(gen_zero(key,source,declaration))
             if value.shape!=shape or value.dtype.kind not in ("iuf" if dtype=="f64" else "iu"):
                 raise CompileError(f"invalid initial snapshot {key}")
             if not np.isfinite(value).all():raise CompileError("nonfinite native initial")

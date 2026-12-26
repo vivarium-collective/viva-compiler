@@ -179,3 +179,37 @@ def test_observation_order_is_canonical(core,tmp_path):
     b=compile_native(r.realization,core,prov,blocks=2,observables={("x2",):"b",("x1",):"a"},snapshots=snaps)
     assert a.observations==b.observations
     assert a.receipt()["plan_id"]==b.receipt()["plan_id"]
+
+
+def test_step_sourced_gen_zero_uses_init_cascade_not_default(core,tmp_path):
+    """A process reading a `previous` input from a Step-written store must seed its
+    gen-0 from the post-init-cascade value (the Step runs at composite init), not
+    the raw store _default -- otherwise native diverges from the Python executor at
+    the first barrier (ADR-A1)."""
+    from process_bigraph import Step
+    from viva_compiler.native import Provider,compile_native
+    class A(Process):   # process: reads s1 (previous), writes s2
+        contract=ProcessContract(face={"inputs":{"x":"overwrite[integer]"},"outputs":{"y":"overwrite[integer]"}})
+        def inputs(self):return {"x":"overwrite[integer]"}
+        def outputs(self):return {"y":"overwrite[integer]"}
+        def update(self,state,interval):return {"y":state["x"]*2}
+    class B(Step):      # step: at init sets s1 = x+100 (x from s2), != s1._default
+        contract=ProcessContract(face={"inputs":{"x":"overwrite[integer]"},"outputs":{"y":"overwrite[integer]"}})
+        def inputs(self):return {"x":"overwrite[integer]"}
+        def outputs(self):return {"y":"overwrite[integer]"}
+        def update(self,state):return {"y":state["x"]+100}
+    core.register_link("A",A);core.register_link("B",B)
+    d={"s1":{"_type":"overwrite[integer]","_default":0},"s2":{"_type":"overwrite[integer]","_default":5},
+       "a":{"_type":"process","interval":1.,"address":"local:A","inputs":{"x":["s1"]},"outputs":{"y":["s2"]}},
+       "b":{"_type":"step","address":"local:B","inputs":{"x":["s2"]},"outputs":{"y":["s1"]}}}
+    r=build(d,{},core);assert r.realization,r.receipt.findings
+    # the authoritative gen-0 after the zero-time step cascade
+    comp=materialize(r.realization,plan(r.realization),core);comp.run(0.0)
+    cascade_s1=int(comp.state["s1"])
+    assert cascade_s1==105 and cascade_s1!=d["s1"]["_default"]   # the step actually moved it
+    lib=tmp_path/"mock.so";lib.touch()
+    provs={"local:A":Provider(str(lib),"",{"x":("i64",())},{"y":("i64",())},1.0),
+           "local:B":Provider(str(lib),"",{"x":("i64",())},{"y":("i64",())},1.0)}
+    np_plan=compile_native(r.realization,core,provs,blocks=2,observables={("s2",):"s2"})
+    s1_initial=[i.values for i in np_plan.initials if i.source=="b"][0]
+    assert s1_initial==(cascade_s1,)   # lowering seeds gen-0 from the cascade, not _default (0)
