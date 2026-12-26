@@ -15,7 +15,7 @@ the LAMMPS/Linux dependency (that is D01.2).
 Run:  python d01/d01_parity.py          (prints the gate result)
    or: pytest d01/d01_parity.py         (runs it as a test)
 """
-import sys, shutil, tempfile
+import sys, shutil, json
 from pathlib import Path
 from hashlib import sha256
 
@@ -120,60 +120,112 @@ def d01_compile(p, folder):
     return core, result, np_plan, initial
 
 
-def run_gate(p=None, out=None, verbose=True):
-    if not (shutil.which("g++") and shutil.which("gcc")):
-        raise RuntimeError("native toolchain (gcc/g++) missing")
-    p = p or sm.Params(side=8, grid=8, blocks=3)
-    out = Path(out or (HERE / "evidence" / "d01")); out.mkdir(parents=True, exist_ok=True)
-    build_libraries()
+# Two pinned 48-h-style scenarios (the plan asks for two). "base" is the mild
+# default; "perturbed" drives a different point of the reaction/diffusion/feedback
+# space so the kernels are exercised on more than one regime.
+SCENARIOS = {
+    "base":      dict(side=8, grid=8, blocks=3),
+    "perturbed": dict(side=8, grid=8, blocks=3, seed=7, gain=1.5, diffusion=.04, rate1=.5, rate2=.2),
+}
+GOLDEN = HERE / "d01_golden.json"
+ATOL = 1e-9          # absolute tolerance for the golden regression lock (arch-robust)
 
-    # Rebuild in place to prove the build is a deterministic function of its
-    # inputs: same source + pins -> same realization_id and plan_id (ADR-A3).
+
+def _parity_record(name, out):
+    """Compile one scenario with the mock MD, run native vs Python on the same
+    plan, assert parity + conservation + deterministic rebuild, and return a
+    compact, arch-robust record for the golden drift-lock."""
+    p = sm.Params(**SCENARIOS[name])
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+
+    # Deterministic rebuild in place: same inputs -> same realization_id/plan_id (ADR-A3).
     _, r1, plan1, _ = d01_compile(p, out / "model")
     core, result, np_plan, initial = d01_compile(p, out / "model")
     pid1, pid = plan1.receipt()["plan_id"], np_plan.receipt()["plan_id"]
-    assert pid1 == pid, (pid1, pid)
-    assert r1.realization.id == result.realization.id
+    assert pid1 == pid, (name, pid1, pid)
+    assert r1.realization.id == result.realization.id, name
 
-    # Run the SAME plan two ways (native host vs Python Composite) and compare.
+    # Same plan, two engines.
     an, sn, _, _ = sm.native_run(p, np_plan, out / "native")
     ap, sp, _, _ = sm.python_run(p, core, result, np_plan, out / "python", initial)
     total = float(initial["fields"].sum())
 
     # (1) per-snapshot array parity; (2) per-row scalar + conservation ledger.
-    err = {k: float(np.max(np.abs(sn[k] - sp[k]))) for k in sn}
+    array_err = max(float(np.max(np.abs(sn[k] - sp[k]))) for k in sn)
     for a, b in zip(an, ap):
-        assert a["ticks"] == b["ticks"], (a["ticks"], b["ticks"])
-        assert a["particle_count"] == b["particle_count"] == p.n
-        assert abs(a["conversion"] - b["conversion"]) < 1e-9
-        assert max(a["mass_error"], b["mass_error"]) < 1e-8 * total   # conservation ledger
-    assert max(err.values()) < 1e-8, err
+        assert a["ticks"] == b["ticks"], (name, a["ticks"], b["ticks"])
+        assert a["particle_count"] == b["particle_count"] == p.n, name
+        assert abs(a["conversion"] - b["conversion"]) < 1e-9, name
+        assert max(a["mass_error"], b["mass_error"]) < 1e-8 * total, name   # conservation
+    assert array_err < 1e-8, (name, array_err)
 
-    max_array_error = max(err.values())
-    rel_mass = max(x["mass_error"] for x in an) / total
-    summary = {"max_array_error": max_array_error, "per_snapshot_error": err,
-               "relative_mass_error": rel_mass, "conversion": an[-1]["conversion"],
-               "realization_id": result.realization.id, "plan_id": pid,
-               "blocks": p.blocks, "grid": p.grid, "particles": p.n}
+    fields = sn["fields"].reshape(3, -1)
+    return {
+        "plan_id": pid,
+        "realization_id": result.realization.id,
+        "native_vs_python_array_error": array_err,
+        "relative_mass_error": max(x["mass_error"] for x in an) / total,
+        "conversion": [round(float(x["conversion"]), 12) for x in an],      # per block
+        "field_component_sums": [round(float(fields[c].sum()), 9) for c in range(3)],
+    }
+
+
+def _check_golden(name, rec, golden):
+    """Catch ABSOLUTE drift: both engines could move together (a kernel change),
+    which native-vs-python parity alone would miss. Compare against the committed
+    reference trajectory within tolerance."""
+    g = golden[name]
+    assert len(rec["conversion"]) == len(g["conversion"]), (name, "trajectory length")
+    for i, (a, b) in enumerate(zip(rec["conversion"], g["conversion"])):
+        assert abs(a - b) <= ATOL, (name, "conversion drift at block", i, a, b)
+    for c, (a, b) in enumerate(zip(rec["field_component_sums"], g["field_component_sums"])):
+        assert abs(a - b) <= 1e-6 * max(1.0, abs(b)), (name, "field-sum drift", c, a, b)
+    assert rec["plan_id"] == g["plan_id"], (name, "plan_id drift", rec["plan_id"], g["plan_id"])
+
+
+def run_gate(bless=False, verbose=True):
+    if not (shutil.which("g++") and shutil.which("gcc")):
+        raise RuntimeError("native toolchain (gcc/g++) missing")
+    out = HERE / "evidence" / "d01"; out.mkdir(parents=True, exist_ok=True)
+    build_libraries()
+
+    records = {name: _parity_record(name, out / name) for name in SCENARIOS}
+
+    if bless:
+        GOLDEN.write_text(json.dumps(records, indent=2, sort_keys=True) + "\n")
+        print(f"blessed golden -> {GOLDEN}")
+        return records
+
+    golden = json.loads(GOLDEN.read_text()) if GOLDEN.exists() else None
     if verbose:
-        print("=" * 64)
+        print("=" * 68)
         print("D01.1 native-vs-Python parity gate  (frozen-MD, real spatio-flux kernels)")
-        print("=" * 64)
-        print(f"  grid {p.grid}x{p.grid}   particles {p.n}   blocks {p.blocks}")
-        print(f"  realization_id : {result.realization.id[:34]}  (stable on rebuild)")
-        print(f"  plan_id        : {pid[:34]}  (stable on rebuild)")
-        print(f"  per-snapshot max |native - python| : {max_array_error:.3e}   (< 1e-8)")
-        print(f"  conversion (final, both engines)   : {an[-1]['conversion']:.6f}")
-        print(f"  max mass_error / total fields      : {rel_mass:.3e}   (conservation)")
-        print(f"  >>> PARITY HOLDS on real spatio-flux kernels, no LAMMPS")
-    return summary
+        print("=" * 68)
+    for name, rec in records.items():
+        if golden is not None:
+            _check_golden(name, rec, golden)          # absolute drift-lock
+        if verbose:
+            tag = "parity + golden" if golden is not None else "parity (no golden yet)"
+            print(f"  [{name:9}] grid {SCENARIOS[name]['grid']}  "
+                  f"native-vs-python {rec['native_vs_python_array_error']:.1e}  "
+                  f"mass_err {rec['relative_mass_error']:.1e}  "
+                  f"conv[-1] {rec['conversion'][-1]:.6f}  -> {tag}")
+    if verbose:
+        if golden is None:
+            print("  (no d01_golden.json; run with --bless to record the reference)")
+        else:
+            print("  >>> PARITY + ABSOLUTE DRIFT-LOCK HOLD across both scenarios, no LAMMPS")
+    return records
 
 
 def test_d01_spatial_parity():
-    s = run_gate(verbose=False)
-    assert s["max_array_error"] < 1e-8
-    assert s["relative_mass_error"] < 1e-8
+    recs = run_gate(verbose=False)
+    assert GOLDEN.exists(), "d01_golden.json must be committed (run --bless once)"
+    for name, rec in recs.items():
+        assert rec["native_vs_python_array_error"] < 1e-8, name
+        assert rec["relative_mass_error"] < 1e-8, name
 
 
 if __name__ == "__main__":
-    run_gate()
+    import sys
+    run_gate(bless="--bless" in sys.argv)

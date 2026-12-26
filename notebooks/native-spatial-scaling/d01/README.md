@@ -19,12 +19,18 @@ viva-compiler native pipeline (`build` → `compile_native`) and run two ways on
 - the Python `Composite` executor, and
 - the compiled native C host (`viva-host`).
 
-The gate asserts they agree **per-row** (ticks, particle count, conversion) and
-**per-snapshot** (`fields/positions/types/occupancy/control`, byte-level), that the
-**conservation ledger** holds (`mass_error / Σfields`), and that the build is
-**deterministic** (stable `realization_id` / `plan_id` on rebuild). Observed on
-macOS (grid 8×8, 64 particles): per-snapshot error `0.0`, relative mass error
-`~8e-16`.
+The gate asserts, across **two pinned scenarios** (`base`, `perturbed`), that they
+agree **per-row** (ticks, particle count, conversion) and **per-snapshot**
+(`fields/positions/types/occupancy/control`, byte-level), that the **conservation
+ledger** holds (`mass_error / Σfields`), and that the build is **deterministic**
+(stable `realization_id` / `plan_id` on rebuild). Observed on macOS (grid 8×8):
+per-snapshot error `0.0`, relative mass error `~1e-16`.
+
+It also carries a committed **golden drift-lock** (`d01_golden.json`): the reference
+conversion trajectory, field-component sums and `plan_id`, compared within tolerance.
+Native-vs-Python parity alone cannot catch a kernel change that moves *both* engines
+together; the golden does. Re-bless it deliberately with `python d01/d01_parity.py
+--bless` when the kernels or model are intentionally changed.
 
 This is the C06 exit gate — *"native Composite runs the pilot with no standalone
 scheduler and no hidden reinterpretation; exact trajectory parity"* — on real
