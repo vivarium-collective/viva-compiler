@@ -1,0 +1,149 @@
+{
+  "local_runs": 130,
+  "hosted_runs": 130,
+  "exact_trajectory_matches": 130,
+  "local_calls": [
+    {
+      "tool": "execute_experiment_plan",
+      "runs": 32
+    },
+    {
+      "tool": "execute_experiment_plan",
+      "runs": 24
+    },
+    {
+      "tool": "execute_experiment_plan",
+      "runs": 44
+    },
+    {
+      "tool": "execute_experiment_plan",
+      "runs": 30
+    }
+  ],
+  "hosted_calls": [
+    {
+      "tool": "run_simulation \u2192 simulation_status \u2192 fetch_results",
+      "simulation_id": 1,
+      "runs": 32
+    },
+    {
+      "tool": "run_simulation \u2192 simulation_status \u2192 fetch_results",
+      "simulation_id": 2,
+      "runs": 24
+    },
+    {
+      "tool": "run_simulation \u2192 simulation_status \u2192 fetch_results",
+      "simulation_id": 3,
+      "runs": 44
+    },
+    {
+      "tool": "run_simulation \u2192 simulation_status \u2192 fetch_results",
+      "simulation_id": 4,
+      "runs": 30
+    }
+  ],
+  "compose_api_calls": [
+    [
+      "POST",
+      "/simulation/run"
+    ],
+    [
+      "GET",
+      "/results/simulation/status"
+    ],
+    [
+      "GET",
+      "/simulations/1"
+    ],
+    [
+      "GET",
+      "/results/simulation/results/file"
+    ],
+    [
+      "POST",
+      "/simulation/run"
+    ],
+    [
+      "GET",
+      "/results/simulation/status"
+    ],
+    [
+      "GET",
+      "/simulations/2"
+    ],
+    [
+      "GET",
+      "/results/simulation/results/file"
+    ],
+    [
+      "POST",
+      "/simulation/run"
+    ],
+    [
+      "GET",
+      "/results/simulation/status"
+    ],
+    [
+      "GET",
+      "/simulations/3"
+    ],
+    [
+      "GET",
+      "/results/simulation/results/file"
+    ],
+    [
+      "POST",
+      "/simulation/run"
+    ],
+    [
+      "GET",
+      "/results/simulation/status"
+    ],
+    [
+      "GET",
+      "/simulations/4"
+    ],
+    [
+      "GET",
+      "/results/simulation/results/file"
+    ]
+  ],
+  "local_mass_error": 5.985550219718236e-15,
+  "hosted_mass_error": 5.985550219718236e-15,
+  "cycles": [
+    {
+      "id": "cycle-1",
+      "regime": {
+        "diffusion": 0.015
+      },
+      "effect": {
+        "conversion": 0.08231136684454765,
+        "alignment1": 0.6650431228992765,
+        "alignment2": 0.7241406995399862
+      },
+      "verdicts": {
+        "dual_guidance": "provisionally-supported",
+        "passive": "contested"
+      },
+      "fingerprint": "ev:6fb580493b4ed753",
+      "next_question": "Does guidance of the second catalyst independently improve C production, and which second-stage reaction rates reveal its contribution?"
+    },
+    {
+      "id": "cycle-2",
+      "regime": {
+        "rate2": 0.2
+      },
+      "effect": {
+        "conversion": 0.008812534730707838,
+        "alignment1": 0.058263873742028016,
+        "alignment2": 0.19354454088874185
+      },
+      "verdicts": {
+        "dual_guidance": "contested",
+        "first_only": "contested"
+      },
+      "fingerprint": "ev:1085cd0c15f43085",
+      "next_question": "Do the predicted guidance effects survive a change in exchange interval, spatial resolution, and independent experimental observations?"
+    }
+  ]
+}

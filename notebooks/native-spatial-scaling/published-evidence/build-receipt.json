@@ -1,0 +1,157 @@
+{
+  "status": "realized",
+  "source_digest": "sha256:fa67ef209ff12dffb3957cb458f1a01c75fd52ad4e722762eeabea85ef91bb8b",
+  "trace": [
+    {
+      "operation": "rewrite",
+      "rule": "elaborate md",
+      "path": [
+        "world"
+      ],
+      "key_map": {
+        "md": "md"
+      },
+      "before": "sha256:fa67ef209ff12dffb3957cb458f1a01c75fd52ad4e722762eeabea85ef91bb8b",
+      "after": "sha256:0ea9ef2afae54d8f05949740d38d75c245929ba0f447a881082d769ac57ae113"
+    },
+    {
+      "operation": "rewrite",
+      "rule": "elaborate reaction",
+      "path": [
+        "world"
+      ],
+      "key_map": {
+        "reaction": "reaction"
+      },
+      "before": "sha256:0ea9ef2afae54d8f05949740d38d75c245929ba0f447a881082d769ac57ae113",
+      "after": "sha256:c232226ec044c966293f61a85ccc5a3d9853e9f76f9d9fcddaf0822d28c359b5"
+    },
+    {
+      "operation": "rewrite",
+      "rule": "elaborate diffusion",
+      "path": [
+        "world"
+      ],
+      "key_map": {
+        "diffusion": "diffusion"
+      },
+      "before": "sha256:c232226ec044c966293f61a85ccc5a3d9853e9f76f9d9fcddaf0822d28c359b5",
+      "after": "sha256:ce9cb475527cd01f47ac2e80bc6cb31c045dd2cb963f42e9086850183be2be6d"
+    },
+    {
+      "operation": "rewrite",
+      "rule": "elaborate sense",
+      "path": [
+        "world"
+      ],
+      "key_map": {
+        "sense": "sense"
+      },
+      "before": "sha256:ce9cb475527cd01f47ac2e80bc6cb31c045dd2cb963f42e9086850183be2be6d",
+      "after": "sha256:f5f296b5cf69c2ce15e1e740dbc1625df3f48f7b27e2737a4052d3076d025bfd"
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "world",
+        "md_edge"
+      ],
+      "signature": "site:world/md_edge",
+      "handler": "local:MD",
+      "config": {
+        "grid": 256,
+        "count": 65536,
+        "library": "/workspace/scratch/961fa9add390/native-scale/demo/build/liblammps.so",
+        "manifest": "/workspace/scratch/961fa9add390/native-scale/demo/evidence/stress/256-0/assets/md.cfg",
+        "block": 50
+      }
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "world",
+        "reaction_edge"
+      ],
+      "signature": "site:world/reaction_edge",
+      "handler": "local:Reaction",
+      "config": {
+        "grid": 256,
+        "count": 65536,
+        "library": "/workspace/scratch/961fa9add390/native-scale/demo/build/libspatio.so",
+        "manifest": "/workspace/scratch/961fa9add390/native-scale/demo/evidence/stress/256-0/assets/reaction.cfg",
+        "block": 50
+      }
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "world",
+        "diffusion_edge"
+      ],
+      "signature": "site:world/diffusion_edge",
+      "handler": "local:Diffusion",
+      "config": {
+        "grid": 256,
+        "count": 65536,
+        "library": "/workspace/scratch/961fa9add390/native-scale/demo/build/libspatio.so",
+        "manifest": "/workspace/scratch/961fa9add390/native-scale/demo/evidence/stress/256-0/assets/diffusion.cfg",
+        "block": 50
+      }
+    },
+    {
+      "operation": "bind",
+      "path": [
+        "world",
+        "sense_edge"
+      ],
+      "signature": "site:world/sense_edge",
+      "handler": "local:Sense",
+      "config": {
+        "grid": 256,
+        "count": 65536,
+        "library": "/workspace/scratch/961fa9add390/native-scale/demo/build/libspatio.so",
+        "manifest": "/workspace/scratch/961fa9add390/native-scale/demo/evidence/stress/256-0/assets/sense.cfg",
+        "block": 50
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "world",
+        "md_edge"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    },
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "world",
+        "reaction_edge"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    },
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "world",
+        "diffusion_edge"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    },
+    {
+      "code": "BEHAVIOR_UNPROVEN",
+      "path": [
+        "world",
+        "sense_edge"
+      ],
+      "message": "no executable guarantees declared",
+      "severity": "warning"
+    }
+  ],
+  "realization_id": "sha256:e6884b2f487e557846e1833a39d6d35982a51d44e18e0a7b9e168ad12f19e821"
+}

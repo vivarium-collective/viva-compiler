@@ -1,0 +1,8 @@
+{
+  "existing_viva_lammps_max_position_error": 0.0,
+  "scipy_matrix_exp_max_error": 8.326672684688674e-16,
+  "existing_viva_tellurium_max_error_3_voxels": 1.8281195307556786e-10,
+  "released_spatio_flux_explicit_max_error": 2.220446049250313e-16,
+  "released_spatio_flux_version": "1.5.5",
+  "scope": "Current Spatio-Flux main uses implicit FiPy; native explicit is not a substitute for its general solver."
+}

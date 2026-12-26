@@ -1,0 +1,369 @@
+{
+  "realization_id": "sha256:03730b6a34f689f7ce82038f96d4222272c2694dcc5f0c4e305b2dee8497737a",
+  "block_ticks": 50,
+  "blocks": 8,
+  "modules": [
+    {
+      "id": "world.md_edge",
+      "role": "process",
+      "library": "/workspace/scratch/961fa9add390/native-discovery/demo/build/liblammps.so",
+      "config": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/md.cfg",
+      "inputs": {
+        "control": [
+          "f64",
+          [
+            8
+          ]
+        ]
+      },
+      "outputs": {
+        "positions": [
+          "f64",
+          [
+            4096,
+            2
+          ]
+        ],
+        "types": [
+          "i64",
+          [
+            4096
+          ]
+        ],
+        "tick": [
+          "i64",
+          []
+        ]
+      },
+      "assets": [
+        "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/atoms.data",
+        "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/model.in"
+      ]
+    },
+    {
+      "id": "world.reaction_edge",
+      "role": "process",
+      "library": "/workspace/scratch/961fa9add390/native-discovery/demo/build/libspatio.so",
+      "config": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/reaction.cfg",
+      "inputs": {
+        "fields": [
+          "f64",
+          [
+            3,
+            64,
+            64
+          ]
+        ],
+        "occupancy": [
+          "i64",
+          [
+            2,
+            64,
+            64
+          ]
+        ]
+      },
+      "outputs": {
+        "reacted": [
+          "f64",
+          [
+            3,
+            64,
+            64
+          ]
+        ],
+        "tick": [
+          "i64",
+          []
+        ]
+      },
+      "assets": []
+    },
+    {
+      "id": "world.diffusion_edge",
+      "role": "step",
+      "library": "/workspace/scratch/961fa9add390/native-discovery/demo/build/libspatio.so",
+      "config": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/diffusion.cfg",
+      "inputs": {
+        "reacted": [
+          "f64",
+          [
+            3,
+            64,
+            64
+          ]
+        ],
+        "reaction_tick": [
+          "i64",
+          []
+        ]
+      },
+      "outputs": {
+        "fields": [
+          "f64",
+          [
+            3,
+            64,
+            64
+          ]
+        ],
+        "tick": [
+          "i64",
+          []
+        ]
+      },
+      "assets": []
+    },
+    {
+      "id": "world.sense_edge",
+      "role": "step",
+      "library": "/workspace/scratch/961fa9add390/native-discovery/demo/build/libspatio.so",
+      "config": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/sense.cfg",
+      "inputs": {
+        "positions": [
+          "f64",
+          [
+            4096,
+            2
+          ]
+        ],
+        "types": [
+          "i64",
+          [
+            4096
+          ]
+        ],
+        "fields": [
+          "f64",
+          [
+            3,
+            64,
+            64
+          ]
+        ],
+        "md_tick": [
+          "i64",
+          []
+        ],
+        "diff_tick": [
+          "i64",
+          []
+        ]
+      },
+      "outputs": {
+        "occupancy": [
+          "i64",
+          [
+            2,
+            64,
+            64
+          ]
+        ],
+        "control": [
+          "f64",
+          [
+            8
+          ]
+        ],
+        "conversion": [
+          "f64",
+          []
+        ],
+        "mass_error": [
+          "f64",
+          []
+        ],
+        "particle_count": [
+          "i64",
+          []
+        ]
+      },
+      "assets": []
+    }
+  ],
+  "wires": [
+    {
+      "source": "world.sense_edge",
+      "output": "control",
+      "target": "world.md_edge",
+      "input": "control",
+      "epoch": "previous"
+    },
+    {
+      "source": "world.diffusion_edge",
+      "output": "fields",
+      "target": "world.reaction_edge",
+      "input": "fields",
+      "epoch": "previous"
+    },
+    {
+      "source": "world.sense_edge",
+      "output": "occupancy",
+      "target": "world.reaction_edge",
+      "input": "occupancy",
+      "epoch": "previous"
+    },
+    {
+      "source": "world.reaction_edge",
+      "output": "reacted",
+      "target": "world.diffusion_edge",
+      "input": "reacted",
+      "epoch": "current"
+    },
+    {
+      "source": "world.reaction_edge",
+      "output": "tick",
+      "target": "world.diffusion_edge",
+      "input": "reaction_tick",
+      "epoch": "current"
+    },
+    {
+      "source": "world.diffusion_edge",
+      "output": "tick",
+      "target": "world.sense_edge",
+      "input": "diff_tick",
+      "epoch": "current"
+    },
+    {
+      "source": "world.diffusion_edge",
+      "output": "fields",
+      "target": "world.sense_edge",
+      "input": "fields",
+      "epoch": "current"
+    },
+    {
+      "source": "world.md_edge",
+      "output": "tick",
+      "target": "world.sense_edge",
+      "input": "md_tick",
+      "epoch": "current"
+    },
+    {
+      "source": "world.md_edge",
+      "output": "positions",
+      "target": "world.sense_edge",
+      "input": "positions",
+      "epoch": "current"
+    },
+    {
+      "source": "world.md_edge",
+      "output": "types",
+      "target": "world.sense_edge",
+      "input": "types",
+      "epoch": "current"
+    }
+  ],
+  "observations": [
+    {
+      "label": "conversion",
+      "source": "world.sense_edge",
+      "port": "conversion"
+    },
+    {
+      "label": "mass_error",
+      "source": "world.sense_edge",
+      "port": "mass_error"
+    },
+    {
+      "label": "particle_count",
+      "source": "world.sense_edge",
+      "port": "particle_count"
+    },
+    {
+      "label": "md_tick",
+      "source": "world.md_edge",
+      "port": "tick"
+    },
+    {
+      "label": "reaction_tick",
+      "source": "world.reaction_edge",
+      "port": "tick"
+    },
+    {
+      "label": "diff_tick",
+      "source": "world.diffusion_edge",
+      "port": "tick"
+    }
+  ],
+  "initials": [
+    {
+      "source": "world.sense_edge",
+      "port": "control",
+      "path": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/initial-assets/5b6f7acc2538aae157f5a362edd8918c9ad216649d9da0dd51c20b3dda62b7e4.bin",
+      "sha256": "5b6f7acc2538aae157f5a362edd8918c9ad216649d9da0dd51c20b3dda62b7e4"
+    },
+    {
+      "source": "world.diffusion_edge",
+      "port": "fields",
+      "path": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/initial-assets/0dfae0d2f16972227980ff84bc7ac773f49095002966f02692bb1a5c022528d8.bin",
+      "sha256": "0dfae0d2f16972227980ff84bc7ac773f49095002966f02692bb1a5c022528d8"
+    },
+    {
+      "source": "world.sense_edge",
+      "port": "occupancy",
+      "path": "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/initial-assets/8949b1c4408b69c73e1b5439334b22cec4d3e2a42d6cfdec7e90dce971edb73d.bin",
+      "sha256": "8949b1c4408b69c73e1b5439334b22cec4d3e2a42d6cfdec7e90dce971edb73d"
+    }
+  ],
+  "snapshots": {
+    "fields": {
+      "sha256": "d55935ff573806c0c5452c2c05ce32ec21b1a1cff0cf663f68e1aa3342ebca7a",
+      "bytes": 98304
+    },
+    "positions": {
+      "sha256": "1ce881a956a0259c734a0fd98af600dc12dcda5f949724b4dccd84399fb788b6",
+      "bytes": 65536
+    },
+    "types": {
+      "sha256": "357ec80670b313c9393245409c30ad0bfc1bffcc3b243ac8b0f18d0cd7c9295c",
+      "bytes": 32768
+    },
+    "occupancy": {
+      "sha256": "e7e82b3af62bb8b12e3845e17510c9fee2a3787b11a118256ff15e051bb617e3",
+      "bytes": 65536
+    },
+    "control": {
+      "sha256": "3c370a98b84adb3b1aaafae1a8d07d8aea85e54fefa07f3d73c1ebe8aa94aa11",
+      "bytes": 64
+    }
+  },
+  "transfer": "borrow-safe",
+  "template_id": "sha256:2ba3e3ad84e3ec74a1bd392b7cff6d29d00922d49cd1fc82ad02c6dc7c0f3fb9",
+  "provider_files": {
+    "world.md_edge": {
+      "library_sha256": "8ea1a2750acfb13bde6cda1e35c06be088cb87ef52c5c535ddac132c115a98e8",
+      "config_sha256": "c6d51ad9722e75acaf99dea8f7a446ad121d0111234b24526cb29ff21d228d8f",
+      "assets": {
+        "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/atoms.data": "e671fd885584dfc9b7df8897d199e2556f2b62da9a021f84a81e2ffb5dc5a845",
+        "/workspace/scratch/961fa9add390/native-discovery/demo/evidence/investigation/cycle-2/heldout/runs/661c83d1be666805c7016c4b38282d282e32df12a0c2ca23549fca4f5f21ab97/assets/model.in": "0307f897bd1e1316266077fbd02d222466da677f3250cef7ba13b89da6758bbd"
+      }
+    },
+    "world.reaction_edge": {
+      "library_sha256": "305e663c97a73a58726eebb992fa8d21519bd93d6c6d3379907f69a62356509c",
+      "config_sha256": "c6f8f1f03c1b226067c1e319f4dbc646945cf0672653bcfb2ed57b9e9bc2a535",
+      "assets": {}
+    },
+    "world.diffusion_edge": {
+      "library_sha256": "305e663c97a73a58726eebb992fa8d21519bd93d6c6d3379907f69a62356509c",
+      "config_sha256": "c6fa1ff607c0f685357cf8b990b9bf1818db99b521e5792939679f389bc07341",
+      "assets": {}
+    },
+    "world.sense_edge": {
+      "library_sha256": "305e663c97a73a58726eebb992fa8d21519bd93d6c6d3379907f69a62356509c",
+      "config_sha256": "042561bab9f20838806089236acdbe35b06add37073f63a85556a5e3a894cc8a",
+      "assets": {}
+    }
+  },
+  "plan_id": "sha256:d850b3e938ef39b4442217f1e4d905b59e6cb2cd6b7c85c9007265c0a8bee1d8",
+  "host_sha256": "ee6efe30954225fc7c4c524de474ec9beb941a8988ea4d5c90f3a825b71ff0db",
+  "execution_id": "sha256:77721d188d636f82819b1c4d1706fbb48fea3d85a035e4537ee3dadf2461905d",
+  "status": "completed",
+  "transfer_metrics": {
+    "host_frozen_bytes": 0,
+    "host_previous_borrowed_bytes": 1147328,
+    "previous_bind_bytes": 1311232,
+    "current_bind_bytes": 2359488
+  },
+  "returncode": 0,
+  "trajectory_sha256": "f6f755c64e0a6500272318735985378f7aa6280bd99b8df6577f259a3c67db1e"
+}
