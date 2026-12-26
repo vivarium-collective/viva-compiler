@@ -23,7 +23,6 @@ jobs:
         with:
           python-version: '3.12'
           enable-cache: true
-          cache-dependency-glob: "**/uv.lock"
 
       - name: Verify tag matches pyproject version
         run: |
